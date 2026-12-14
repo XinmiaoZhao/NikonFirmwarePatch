@@ -17,6 +17,10 @@ on:
       regression_version:
         description: 'Full-selection firmware version from the reference build'
         type: string
+      regression_tag:
+        description: 'Firmware tag paired with the regression version'
+        type: string
+        default: 'p0'
       regression_sha256:
         description: 'Full-selection firmware SHA-256 from the reference build'
         type: string
@@ -61,17 +65,18 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -B tests/validate_gui_catalog.py
+      - run: python -B tests/validate_desktop.py
       - run: swift test --package-path macos
 
   windows-toolkit:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.firmware_smoke
+    if: github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/tags/v') && inputs.firmware_smoke
     needs: paths
     strategy:
       fail-fast: false
       matrix:
         python: ['3.12', '3.13']
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -81,6 +86,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Verify the exact release toolkit and obtain official input
         env:
+          REGRESSION_TAG: ${{ inputs.regression_tag }}
           REGRESSION_VERSION: ${{ inputs.regression_version }}
           REGRESSION_SHA256: ${{ inputs.regression_sha256 }}
           TOOLKIT_SHA256: ${{ inputs.toolkit_sha256 }}
@@ -93,7 +99,9 @@ jobs:
           from tools.check_release import check_release
           work = Path(os.environ['RUNNER_TEMP']) / 'nikon-smoke'
           work.mkdir(exist_ok=False)
-          tag = 'v0.5.1'
+          tag = os.environ['GITHUB_REF_NAME']
+          if not re.fullmatch(r'v[0-9]+\.[0-9]+\.[0-9]+', tag):
+              raise ValueError('Select a stable release tag')
           prefix = 'NikonFirmwarePatch-' + tag
           filename = prefix + '-toolkit.zip'
           url = 'https://github.com/XinmiaoZhao/NikonFirmwarePatch/releases/download/' + tag + '/' + filename
@@ -128,6 +136,10 @@ jobs:
           if received != expected['bytes'] or digest.hexdigest() != expected['sha256']:
               raise ValueError('Official input digest mismatch')
           with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              suffix = os.environ['REGRESSION_TAG']
+              if not re.fullmatch(r'[a-z][0-9]', suffix):
+                  raise ValueError('Invalid internal tag')
+              env.write('REGRESSION_TAG=' + suffix + '\n')
               version = os.environ['REGRESSION_VERSION']
               reference = os.environ['REGRESSION_SHA256']
               if not re.fullmatch(r'[0-9]{2}\.[0-9]{2}', version) or not re.fullmatch(r'[0-9a-f]{64}', reference):
@@ -140,7 +152,32 @@ jobs:
       - name: Test matching source and prebuilt units on Windows
         run: python -B "$env:TOOLKIT_ROOT/tests/test_compiled_paths.py"
       - name: Build reported and all-feature selections without a compiler
-        run: python -B "$env:TOOLKIT_ROOT/tests/validate_prebuilt_cli.py" --stock "$env:RUNNER_TEMP/nikon-smoke/Z_8_0311.bin" --report "$env:RUNNER_TEMP/nikon-smoke/report.json" --all-version "$env:REGRESSION_VERSION" --all-sha256 "$env:REGRESSION_SHA256"
+        run: python -B "$env:TOOLKIT_ROOT/tests/validate_prebuilt_cli.py" --stock "$env:RUNNER_TEMP/nikon-smoke/Z_8_0311.bin" --report "$env:RUNNER_TEMP/nikon-smoke/report.json" --all-version "$env:REGRESSION_VERSION" --all-tag "$env:REGRESSION_TAG" --all-sha256 "$env:REGRESSION_SHA256"
+      - name: Check the Windows desktop ZIP against the same toolkit and CLI
+        if: matrix.python == '3.12'
+        timeout-minutes: 35
+        env:
+          TOOLKIT_SHA256: ${{ inputs.toolkit_sha256 }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $work = Join-Path $env:RUNNER_TEMP 'nikon-smoke'
+          $deps = New-Item -ItemType Directory -Path "$work\dependencies"
+          $inputs = Get-Content -Raw windows/Packaging/dependencies.json | ConvertFrom-Json
+          foreach ($item in $inputs.PSObject.Properties.Value) {
+            $file = Join-Path $deps.FullName $item.file
+            Invoke-WebRequest -Uri $item.url -OutFile $file -TimeoutSec 120
+            if ((Get-FileHash -LiteralPath $file).Hash -ne $item.sha256) { throw 'Dependency mismatch' }
+          }
+          $py = (Get-Command python.exe).Source
+          $archive = ($env:TOOLKIT_ROOT + '-toolkit.zip')
+          & ./windows/Build.ps1 -Python $py -Deps $deps.FullName -Toolkit $archive -Commit $env:GITHUB_SHA -ToolkitSha256 $env:TOOLKIT_SHA256 -Output "$work\desktop"
+          & $py -I -B windows/Packaging/runtime.py negative $deps.FullName "$work\wrong\runtime"
+          if ($LASTEXITCODE) { throw 'Cannot prepare negative control' }
+          Copy-Item -LiteralPath $env:TOOLKIT_ROOT -Destination "$work\wrong\toolkit" -Recurse
+          foreach ($case in 'matrix','negative') {
+            & ./windows/Packaging/Test.ps1 -Build "$work\desktop" -Work "$work\work-$case" -Stock "$work\Z_8_0311.bin" -CliPython $py -CliKit $env:TOOLKIT_ROOT -WrongCap "$work\wrong" -Evidence "$work\$case" -Mode $case
+          }
       - name: Preserve only the small verification report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -149,6 +186,8 @@ jobs:
           path: |
             ${{ runner.temp }}/nikon-smoke/report.json
             ${{ runner.temp }}/nikon-smoke/host-inputs.json
+            ${{ runner.temp }}/nikon-smoke/matrix/matrix.json
+            ${{ runner.temp }}/nikon-smoke/desktop/release.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Remove temporary input and outputs

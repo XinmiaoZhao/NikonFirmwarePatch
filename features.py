@@ -3,11 +3,11 @@ import binascii
 import json
 import re
 from pathlib import Path
-from z8prores.package import require, sha
-from z8prores.patcher import public_words
-from z8prores.menu import Image
-from z8patch.compiled import load
-from z8patch.shared import Strings, VideoMenu, loader
+from patches.z8prores.package import require, sha
+from patches.z8prores.patcher import public_words
+from patches.z8prores.menu import Image
+from patches.z8patch.compiled import load
+from patches.z8patch.shared import Strings, VideoMenu, loader
 
 FEATURES = ('video-recording','log-colour','still-photo-tools','raw-precapture')
 ROOT = Path(__file__).resolve().parent
@@ -56,7 +56,7 @@ def compose(eg, features, compiler='clang', code_source='prebuilt', *, check_rec
             if pc == 0x41184D8C and feature == 'photo-areas':
                 continue  # final loader includes this area's private zero-filled buffers
             if joint and pc == 0x403A036C and feature in ('opengate-nraw','sdr-heif'):
-                from z8patch.photo_shared import branch_target
+                from patches.z8patch.photo_shared import branch_target
                 condition_sources[feature] = branch_target(e)
                 continue
             if joint and pc in (0x4032DC64,0x4032DD34) and feature == 'stars':
@@ -77,82 +77,85 @@ def compose(eg, features, compiler='clang', code_source='prebuilt', *, check_rec
                 img.put(e['offset'],e['new'],feature+': '+e['purpose'])
 
     if 'framing' in modules:
-        from z8opengate.patcher import build_main
+        from patches.z8opengate.patcher import build_main
         code,og_entries=unit('opengate')
         part,detail['opengate-nraw']=build_main(eg,code,og_entries,strings)
         menu.collect(part,0x2FC1)       # E2: "Video file type" row help id
         merge('opengate-nraw',part)
-        from z8anamorphic.patcher import build_main
+        from patches.z8anamorphic.patcher import build_main
         code,entries=unit('anamorphic')
         ap,detail['anamorphic']=build_main(bytes(part.new),code,entries,strings)
         menu.collect(ap,0x310F)
         merge('anamorphic',ap,(0x40960C98,0x40962B58,0x409616A4,0x407138D0))
         callbacks['anamorphic']=entries['ap_menu_refresh_hook']
-        from z8opengate.fix_sites import build_main as framing_fixes, REFINED
+        from patches.z8opengate.fix_sites import build_main as framing_fixes, REFINED
         fix_code,fix_entries=unit('framing-fixes')
         fixes,detail['framing-fixes']=framing_fixes(bytes(img.new),fix_code,fix_entries,og_entries,entries)
         merge('framing-fixes',fixes,REFINED)
     if 'video-quality' in modules:
         star,star_entries=unit('quality')
         if 'opengate-e1' in strings.groups:
-            from z8prores.help_text import family_help
+            from patches.z8prores.help_text import family_help
             for translations in strings.groups['opengate-e1']:
                 translations[-1] = family_help(translations[-1])
-        from z8prores.menu import build_main
+        from patches.z8prores.menu import build_main
         part,detail['prores']=build_main(eg,strings,star_entries['tier_hq_ok'])
         menu.collect(part,0x311B);merge('prores',part)
         callbacks['prores']=int(detail['prores']['entries']['refresh'],16)
         prores_ok=int(detail['prores']['entries']['ok'],16)
-        from z8h265.patcher import build_main
+        from patches.z8h265.patcher import build_main
         code,entries=unit('h265')
         part,detail['h265']=build_main(eg,code,entries,strings,star_entries['tier_ok_star'])
         m=detail['h265']['menu']
         menu.add(0x315A,bytes.fromhex(m['row_hex']),int(m['row_table'],16))
         merge('h265',part);callbacks['h265']=entries['tier_refresh_hook']
-        from z8quality.patcher import build_main
+        from patches.z8quality.patcher import build_main
         part,detail['stars']=build_main(eg,star,star_entries,entries['tier_ok_hook'],prores_ok)
         merge('stars',part)
     if 'log-colour' in chosen:
-        from z8log.patcher import build_main
+        from patches.z8log.patcher import build_main
         code,entries=unit('log')
         part,detail['log']=build_main(eg,code,entries,strings)
         menu.collect(part,0x2E38);merge('log',part)
         callbacks['log']=entries['lg_menu_refresh_hook']
     if 'raw-precapture' in chosen:
-        from z8precapture.patcher import edits
+        from patches.z8precapture.patcher import edits
         code,meta=load('precapture',code_source,compiler)
-        for e in edits(code,meta['symbols']):img.put(e['offset'],e['new'],e['purpose'])
-        from z8precapture.menu.sites import apply as raw_menu
+        for e in edits(code,meta['symbols']):img.put(e['offset'],e['new'],e['purpose'],expect=e.get('expect'))
+        from patches.z8precapture.menu.sites import apply as raw_menu
         code_menu,entries=unit('precapture-menu')
-        require(0x409F0000+len(code)<=0x409F9000,'Pre-capture code reaches RAW menu')
+        require(0x409F0000+len(code)<=0x409FE000,'Pre-capture code reaches its private page 0x409FE000 (RAM alias 0xA0FFFE000)')
         for site,old,new in raw_menu(eg,code_menu,entries):
             img.put(site-0x40160000,new,'pre-capture RAW recording menu',expect=old)
         detail['precapture']=dict(code_sha256=meta['sha256'],code_bytes=len(code),diagnostics=False,
                                   space_fallback=True,remaining_count=True,dx=True,lossless_fallback='HE*')
     if photo:
-        from z8pixelshift.patcher import build_main
+        from patches.z8pixelshift.patcher import build_main
         code,meta=load('pixelshift',code_source,compiler)
         af,_=load('pixelshift-af',code_source,compiler)
         part,detail['pixelshift']=build_main(eg,code,meta['symbols'],af,strings)
         merge('pixelshift',part)
-        from z8heif.patcher import build_main as heif
+        from patches.z8heif.patcher import build_main as heif
         part, detail['sdr-heif'] = heif(eg,strings,unit)
         merge('sdr-heif',part)
-        from z8area.patcher import build_main as crop
+        from patches.z8area.patcher import build_main as crop
         part, detail['photo-areas'] = crop(eg,strings,unit,star_entries if joint else None)
         merge('photo-areas',part)
         if joint:
-            from z8patch.photo_shared import emit_condition
+            from patches.z8patch.photo_shared import emit_condition
             emit_condition(img,condition_sources)
     if 'framing' in modules:
-        from z8opengate.e1 import refresh_file_type_rows
+        from patches.z8opengate.e1 import refresh_file_type_rows
         detail['opengate-nraw']['e1']['file_type_page']['rows_rebuilt_after_groups']=refresh_file_type_rows(img)
+    from patches.z8patch import about_page
+    detail['about']=about_page.emit(img,strings,chosen,unit)
     detail['strings']=strings.emit(img)
     if callbacks:
         code,entries=unit('shared')
         detail['menu']=menu.emit(img,modules,code,entries,callbacks)
     else:detail['menu']=None
     detail['loader']=loader(img,modules + (['still-photo-tools'] if photo else []))
+    require(detail['loader']['end']=='0x40ba3000', 'Copy boundary would reach About NFP state')
     rows = [dict(offset=hex(e['offset']),bytes=len(e['new']),purpose=e['purpose'],
                  old_sha256=sha(e['old']),new_sha256=sha(e['new'])) for e in sorted(img.edits,key=lambda r:r['offset'])]
     if check_recipe:
@@ -167,7 +170,9 @@ def build(eg, version, tag, features, compiler='clang', code_source='prebuilt'):
     public_words(version)
     require(re.fullmatch(r'[a-z][0-9]',tag), 'Tag must be a lowercase letter and digit')
     img, detail, _ = compose(eg,chosen,compiler,code_source)
+    from patches.z8patch import about_page
     text = f'{version}.{tag}'.encode()
+    detail['about'].update(about_page.stamp(img,text.decode(),(ROOT/'resources/combinations.json').read_bytes()))
     for at, raw, why in [(0xEB29FC,public_words(version),'public version'),
                          (0x14EAA90,text,'runtime identity'),(len(eg)-11,text,'trailer identity')]:
         img.put(at,raw,why)

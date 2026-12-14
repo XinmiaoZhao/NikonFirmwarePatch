@@ -59,7 +59,8 @@ enum Toolkit {
     static func isRuntimeMember(_ name: String) -> Bool {
         ["patch.py", "features.py", "verify.py", "LICENSE", "NOTICE.md"].contains(name)
             || name.hasPrefix("resources/")
-            || name.range(of: #"^z8[a-z0-9]+/"#, options: .regularExpression) != nil
+            || name == "patches/__init__.py"
+            || name.range(of: #"^patches/z8[a-z0-9]+/"#, options: .regularExpression) != nil
     }
 
     /// Checks every bundled toolkit file against release-manifest.json and loads the catalog.
@@ -70,7 +71,10 @@ enum Toolkit {
             return (status, nil)
         }
         let fm = FileManager.default
-        let root = layout.toolkit.standardizedFileURL
+        // FileManager enumerates using the real path on macOS. Normalize the root
+        // before deriving manifest keys when the enclosing folder is an alias.
+        let root = layout.toolkit.resolvingSymlinksInPath().standardizedFileURL
+        let prefix = root.path + "/"
         guard let data = try? Data(contentsOf: root.appendingPathComponent("release-manifest.json")),
               let manifest = try? JSONDecoder().decode(ReleaseManifest.self, from: data), manifest.schema == 2 else {
             status.problems = ["release-manifest.json missing or unreadable"]
@@ -82,7 +86,12 @@ enum Toolkit {
         if let walker = fm.enumerator(at: root, includingPropertiesForKeys: [.isRegularFileKey], options: []) {
             for case let url as URL in walker {
                 guard (try? url.resourceValues(forKeys: [.isRegularFileKey]))?.isRegularFile == true else { continue }
-                let rel = String(url.standardizedFileURL.path.dropFirst(root.path.count + 1))
+                let path = url.standardizedFileURL.path
+                guard path.hasPrefix(prefix) else {
+                    status.problems.append("Path outside the toolkit: " + url.lastPathComponent)
+                    continue
+                }
+                let rel = String(path.dropFirst(prefix.count))
                 if rel == "release-manifest.json" { continue }
                 seen.insert(rel)
                 guard let expected = manifest.files[rel] else {

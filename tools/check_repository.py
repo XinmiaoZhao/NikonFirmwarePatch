@@ -9,6 +9,7 @@ import sys
 import zlib
 
 MAX_BYTES = 512 * 1024
+RECIPE, RECIPE_MAX_BYTES = 'resources/combinations.json', 1024 * 1024   # generated recipe; user decision 2026-11-23
 SCREENSHOTS = {
     'docs/images/prores-quality-options.png',
     'docs/images/log-settings.png',
@@ -26,22 +27,46 @@ SCREENSHOTS = {
     'docs/images/photo-menu-values.png',
 }
 SCREENSHOTS.update({
-    'z8area/icons/0-7100_menu_36x36_2.39x1.png',
-    'z8area/icons/1-7101_menu_36x36_XPan.png',
-    'z8area/icons/2-7102_lv_36x32_2.39x1.png',
-    'z8area/icons/3-7103_lv_36x32_XPan.png',
-    'z8area/icons/4-7104_pb_28x28_2.39x1.png',
-    'z8area/icons/5-7105_pb_28x28_XPan.png',
-    'z8area/icons/new/059f_43.png',
-    'z8area/icons/new/05a0_43.png',
-    'z8area/icons/new/084a_43.png',
-    'z8area/icons/new/0d22_43.png',
-    'z8area/icons/new/13c8_43.png',
+    'patches/z8area/icons/0-7100_menu_36x36_2.39x1.png',
+    'patches/z8area/icons/1-7101_menu_36x36_XPan.png',
+    'patches/z8area/icons/2-7102_lv_36x32_2.39x1.png',
+    'patches/z8area/icons/3-7103_lv_36x32_XPan.png',
+    'patches/z8area/icons/4-7104_pb_28x28_2.39x1.png',
+    'patches/z8area/icons/5-7105_pb_28x28_XPan.png',
+    'patches/z8area/icons/6-7116_pb_28x28_uncropped_DX.png',
+    'patches/z8area/icons/7-7117_pb_28x28_uncropped_4x3.png',
+    'patches/z8area/icons/8-7118_pb_28x28_uncropped_2.39.png',
+    'patches/z8area/icons/9-7119_pb_28x28_uncropped_16x9.png',
+    'patches/z8area/icons/10-711a_pb_28x28_uncropped_XPan.png',
+    'patches/z8area/icons/11-711b_pb_28x28_uncropped_1x1.png',
+    'patches/z8area/icons/12-711c_menu_36x36_uncropped_DX.png',
+    'patches/z8area/icons/13-711d_menu_36x36_uncropped_4x3.png',
+    'patches/z8area/icons/14-711e_menu_36x36_uncropped_2.39.png',
+    'patches/z8area/icons/15-711f_menu_36x36_uncropped_16x9.png',
+    'patches/z8area/icons/16-7120_menu_36x36_uncropped_XPan.png',
+    'patches/z8area/icons/17-7121_menu_36x36_uncropped_1x1.png',
+    'patches/z8area/icons/18-7122_lv_36x32_uncropped_DX.png',
+    'patches/z8area/icons/19-7123_lv_36x32_uncropped_4x3.png',
+    'patches/z8area/icons/20-7124_lv_36x32_uncropped_2.39.png',
+    'patches/z8area/icons/21-7125_lv_36x32_uncropped_16x9.png',
+    'patches/z8area/icons/22-7126_lv_36x32_uncropped_XPan.png',
+    'patches/z8area/icons/23-7127_lv_36x32_uncropped_1x1.png',
+    'patches/z8area/icons/24-7128_f2_72x36_uncropped_DX.png',
+    'patches/z8area/icons/25-7129_f2_72x36_uncropped_4x3.png',
+    'patches/z8area/icons/26-712a_f2_72x36_uncropped_2.39.png',
+    'patches/z8area/icons/27-712b_f2_72x36_uncropped_16x9.png',
+    'patches/z8area/icons/28-712c_f2_72x36_uncropped_XPan.png',
+    'patches/z8area/icons/29-712d_f2_72x36_uncropped_1x1.png',
+    'patches/z8area/icons/new/059f_43.png',
+    'patches/z8area/icons/new/05a0_43.png',
+    'patches/z8area/icons/new/084a_43.png',
+    'patches/z8area/icons/new/0d22_43.png',
+    'patches/z8area/icons/new/13c8_43.png',
 })
 # Reviewed small UI source assets, not firmware inputs.
-SCREENSHOTS.update({'z8opengate/icons/og32_menu.png', 'z8opengate/icons/og32_lv_solid.png', 'z8opengate/icons/og32_lv_outline.png',
-                    'z8opengate/icons/og32_blank.png'})
-SCREENSHOTS.update({'z8log/icons/slog3_fill.png', 'z8quality/icons/fill_0a5e.png', 'z8quality/icons/menu_1289.png', 'z8log/icons/slog3_outline.png', 'z8quality/icons/outline_0769.png', 'z8quality/icons/fill_0a5b.png', 'z8quality/icons/fill_0a5c.png', 'z8quality/icons/fill_0a5d.png', 'z8log/icons/log3g10_fill.png', 'z8quality/icons/menu_1288.png', 'z8quality/icons/outline_0aa1.png', 'z8quality/icons/outline_0a9e.png', 'z8quality/icons/menu_1285.png', 'z8quality/icons/menu_1286.png', 'z8quality/icons/menu_10f4.png', 'z8quality/icons/outline_0765.png', 'z8quality/icons/menu_1287.png', 'z8quality/icons/outline_0a9f.png', 'z8quality/icons/fill_0a5f.png', 'z8log/icons/log3g10_outline.png', 'z8quality/icons/menu_10f0.png', 'z8quality/icons/menu_10f2.png', 'z8quality/icons/outline_0a9d.png', 'z8quality/icons/outline_0aa0.png', 'z8quality/icons/outline_0761.png'})
+SCREENSHOTS.update({'patches/z8opengate/icons/og32_menu.png', 'patches/z8opengate/icons/og32_lv_solid.png', 'patches/z8opengate/icons/og32_lv_outline.png',
+                    'patches/z8opengate/icons/og32_blank.png'})
+SCREENSHOTS.update({'patches/z8log/icons/slog3_fill.png', 'patches/z8quality/icons/fill_0a5e.png', 'patches/z8quality/icons/menu_1289.png', 'patches/z8log/icons/slog3_outline.png', 'patches/z8quality/icons/outline_0769.png', 'patches/z8quality/icons/fill_0a5b.png', 'patches/z8quality/icons/fill_0a5c.png', 'patches/z8quality/icons/fill_0a5d.png', 'patches/z8log/icons/log3g10_fill.png', 'patches/z8quality/icons/menu_1288.png', 'patches/z8quality/icons/outline_0aa1.png', 'patches/z8quality/icons/outline_0a9e.png', 'patches/z8quality/icons/menu_1285.png', 'patches/z8quality/icons/menu_1286.png', 'patches/z8quality/icons/menu_10f4.png', 'patches/z8quality/icons/outline_0765.png', 'patches/z8quality/icons/menu_1287.png', 'patches/z8quality/icons/outline_0a9f.png', 'patches/z8quality/icons/fill_0a5f.png', 'patches/z8log/icons/log3g10_outline.png', 'patches/z8quality/icons/menu_10f0.png', 'patches/z8quality/icons/menu_10f2.png', 'patches/z8quality/icons/outline_0a9d.png', 'patches/z8quality/icons/outline_0aa0.png', 'patches/z8quality/icons/outline_0761.png'})
 
 
 SCREENSHOTS.update({'docs/images/log-slog3-errors.png', 'docs/images/log-slog3-chromaticity.png', 'docs/images/log-slog3-errors-zh.png', 'docs/images/log-rwg-conditions-zh.png', 'docs/images/log-rwg-conditions.png', 'docs/images/log-colour-spaces-zh.png', 'docs/images/log-rwg-prediction.png', 'docs/images/log-colour-spaces.png', 'docs/images/log-slog3-chromaticity-zh.png', 'docs/images/log-rwg-prediction-zh.png'})
@@ -72,6 +97,12 @@ SCREENSHOTS.update({
 # Exact public colour-transform asset; never a general exemption for .cube inputs.
 PUBLIC_LUT = "luts/RWG_Log3G10_F_v1_65.cube"
 PUBLIC_LUT_SHA = "2862a0c6ee17f73d9e83fcee04a706413742b00d53bc538d224a6a70bb3f93da"
+
+# Windows application icon resources. Only the reviewed streams qualify.
+WPF_ICONS = {
+    "windows/Builder/Assets/Z8.ico": "2edb7284e9e3e0629ee26c4ac313fdadd7bf9e328cc5a52705a9b62890733846",
+    "windows/Builder/Assets/Z8.png": "52223a652f0655141b4306c52734cdb8c0b56379a98fa3c9d0171feeeea90024"
+}
 
 def plain_png(data):
     """Accept small screenshots with valid chunks and no embedded metadata."""
@@ -163,12 +194,16 @@ def main():
             blocked = False
         if blocked:
             issues.append((path, 'excluded input, private record, or runtime path'))
-        if size > (8 * 1024 * 1024 if public_lut else MAX_BYTES):
-            issues.append((path, 'file exceeds the 512 KiB source-resource limit'))
+        limit = 8 * 1024 * 1024 if public_lut else RECIPE_MAX_BYTES if path == RECIPE else MAX_BYTES
+        if size > limit:
+            issues.append((path, f'file exceeds the {limit // 1024} KiB source-resource limit'))
         screenshot = path in SCREENSHOTS and plain_png(content)
         if path in SCREENSHOTS and not screenshot:
             issues.append((path, 'invalid screenshot or embedded PNG metadata'))
-        if not screenshot:
+        app_icon = path in WPF_ICONS and hashlib.sha256(content).hexdigest() == WPF_ICONS[path]
+        if path in WPF_ICONS and not app_icon:
+            issues.append((path, 'Windows application icon differs from the reviewed resource'))
+        if not screenshot and not app_icon:
             try:
                 content.decode('utf-8')
             except UnicodeDecodeError:

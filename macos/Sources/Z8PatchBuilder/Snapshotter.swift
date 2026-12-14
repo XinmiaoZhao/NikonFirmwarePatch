@@ -101,6 +101,7 @@ enum Snapshotter {
             }
         }
 
+        guideTime = 7.2
         model.showAdvanced = false
         await shot("13-minimum-size", width: 1040) { WindowMock(model: model, width: 980, height: 660) }
         let savedInput = model.input
@@ -120,7 +121,7 @@ enum Snapshotter {
         await shot("07-risk-expanded", width: 1300) { WindowMock(model: model, height: 1000, sheet: AnyView(RiskConfirmView(model: model))) }
 
         if stock != nil {
-            // A real build of all four groups as 04.08.p0 (the README example), into the temporary folder.
+            // A real build of all four groups as 04.09.p0 (the README example), into the temporary folder.
             await ready(model, FeatureID.allCases, focus: .videoRecording, stock: stock)
             model.beginBuild()
             model.showFlow = false
@@ -150,8 +151,8 @@ enum Snapshotter {
         let times: [FeatureID: [Double]] = [
             .videoRecording: [1.0, 3.5, 4.9, 6.6, 9.4, 11.5, 12.9, 15.5, 17.0, 19.4, 21.7, 23.4],
             .logColour: [0.9, 3.5, 4.8, 7.0, 9.0, 11.2],
-            .stillPhotoTools: [1.0, 3.5, 4.6, 6.8, 8.8, 11.5, 13.0, 15.5, 16.8, 19.0, 21.0, 23.4],
-            .rawPrecapture: [1.2, 3.6, 5.5, 7.6, 9.0, 11.5],
+            .stillPhotoTools: [1.0, 3.5, 4.6, 6.8, 8.8, 11.5, 14.1, 15.6, 16.8, 19.0, 21.0, 23.4],
+            .rawPrecapture: [1.8, 3.6, 5.5, 7.6, 9.0, 11.5],
         ]
         for f in FeatureID.allCases {
             await shot("guide-\(f.rawValue)", width: 1300) { GuideStrip(id: f, times: times[f]!) }

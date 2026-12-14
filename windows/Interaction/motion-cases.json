@@ -1,0 +1,250 @@
+{
+  "schema": 1,
+  "units": "seconds from start of feature",
+  "canvas": [
+    480,
+    320
+  ],
+  "features": [
+    {
+      "id": "video-recording",
+      "duration": 24,
+      "steps": [
+        {
+          "index": 1,
+          "from": 0,
+          "to": 4,
+          "keyTime": 3.55,
+          "samples": [
+            0.35,
+            0.55,
+            0.75
+          ],
+          "observe": "黄色光标从视频菜单第 2 行移至第 4 行，按下闪烁，换页后选择 N-RAW 3:2"
+        },
+        {
+          "index": 2,
+          "from": 4,
+          "to": 8,
+          "keyTime": 7.55,
+          "samples": [
+            5.95,
+            6.3,
+            6.65
+          ],
+          "observe": "帧尺寸列表滚动且光标移至 4.1K 120p，菜单内容在移动"
+        },
+        {
+          "index": 3,
+          "from": 8,
+          "to": 12,
+          "keyTime": 11.55,
+          "samples": [
+            8.8,
+            9.4,
+            10
+          ],
+          "observe": "取景框由 16:9 扩至 3:2，画面高度约 270、295、320，标签更新"
+        },
+        {
+          "index": 4,
+          "from": 12,
+          "to": 16,
+          "keyTime": 15.55,
+          "samples": [
+            12.95,
+            13.15,
+            13.35
+          ],
+          "observe": "N-RAW 品质光标先从高品质移至精细，后续逐级移至标准和基本"
+        },
+        {
+          "index": 5,
+          "from": 16,
+          "to": 20,
+          "keyTime": 19.55,
+          "samples": [
+            18.1,
+            18.55,
+            19
+          ],
+          "observe": "选择 1.33×，画面及角标连续还原，倍率由 1.00× 走到 1.33×"
+        },
+        {
+          "index": 6,
+          "from": 20,
+          "to": 24,
+          "keyTime": 23.55,
+          "samples": [
+            20.65,
+            20.925,
+            21.2
+          ],
+          "observe": "ProRes 光标滑到 LT，22 秒起换页到 H.265 并继续移动"
+        }
+      ]
+    },
+    {
+      "id": "log-colour",
+      "duration": 12,
+      "steps": [
+        {
+          "index": 1,
+          "from": 0,
+          "to": 4,
+          "keyTime": 3.55,
+          "samples": [
+            2.05,
+            2.25,
+            2.45
+          ],
+          "observe": "Log 设定依次选 N-Log、S-Log3、Log3G10，观察第一段光标移动"
+        },
+        {
+          "index": 2,
+          "from": 4,
+          "to": 8,
+          "keyTime": 7.55,
+          "samples": [
+            5.3,
+            5.7,
+            6.1
+          ],
+          "observe": "取景画面从灰平过渡到正常显示，辅助标志同步"
+        },
+        {
+          "index": 3,
+          "from": 8,
+          "to": 12,
+          "keyTime": 11.55,
+          "samples": [
+            9.9,
+            10.15,
+            10.4
+          ],
+          "observe": "S-Log3 和 Log3G10 回放画面水平切换，文件名随各自画面移动"
+        }
+      ]
+    },
+    {
+      "id": "still-photo-tools",
+      "duration": 24,
+      "steps": [
+        {
+          "index": 1,
+          "from": 0,
+          "to": 4,
+          "keyTime": 3.55,
+          "samples": [
+            2.75,
+            2.95,
+            3.15
+          ],
+          "observe": "照片菜单经色调模式到 SDR 文件格式，光标由 JPEG 滑向 HEIF"
+        },
+        {
+          "index": 2,
+          "from": 4,
+          "to": 8,
+          "keyTime": 7.55,
+          "samples": [
+            5.4,
+            5.55,
+            5.7
+          ],
+          "observe": "从 SDR-H 菜单过渡到取景，6.1 秒快门闪白，随后回放 .HIF"
+        },
+        {
+          "index": 3,
+          "from": 8,
+          "to": 12,
+          "keyTime": 11.55,
+          "samples": [
+            8.6,
+            9,
+            9.4
+          ],
+          "observe": "选图像区域时列表与光标移动到 2.39:1"
+        },
+        {
+          "index": 4,
+          "from": 12,
+          "to": 16,
+          "keyTime": 15.55,
+          "samples": [
+            12.65,
+            14.1,
+            15.55
+          ],
+          "observe": "画幅从 2.39:1 过渡到 XPan。HEIF 保留画框，RAW 不裁切出现后虚线保留，NEF 恢复 FX，显示 8256×5504。"
+        },
+        {
+          "index": 5,
+          "from": 16,
+          "to": 20,
+          "keyTime": 19.55,
+          "samples": [
+            18.2,
+            18.45,
+            18.7
+          ],
+          "observe": "17.35 秒勾选组并更新计数，光标再上移到合成所选组"
+        },
+        {
+          "index": 6,
+          "from": 20,
+          "to": 24,
+          "keyTime": 23.55,
+          "samples": [
+            20.3,
+            20.95,
+            21.6
+          ],
+          "observe": "四张图叠合，观察图层几何位置和透明度，进度推进后出现 NEFX 16512×11008"
+        }
+      ]
+    },
+    {
+      "id": "raw-precapture",
+      "duration": 12,
+      "steps": [
+        {
+          "index": 1,
+          "from": 0,
+          "to": 4,
+          "keyTime": 3.55,
+          "samples": [
+            0.85,
+            1.8,
+            3.55
+          ],
+          "observe": "C30 FX/DX → C60 DX/L 中心裁切 → C120 FX 视角，S 4128×2752。检查 0.35 秒还有 C15，3.55 秒无 DX 遮幅。"
+        },
+        {
+          "index": 2,
+          "from": 4,
+          "to": 8,
+          "keyTime": 7.55,
+          "samples": [
+            5,
+            5.08,
+            5.16
+          ],
+          "observe": "半按缓冲，底部帧块连续横移，观察块的位置变化"
+        },
+        {
+          "index": 3,
+          "from": 8,
+          "to": 12,
+          "keyTime": 11.55,
+          "samples": [
+            8.05,
+            8.3,
+            8.65
+          ],
+          "observe": "全按出现黄色标记，标记左侧的历史帧从近到远逐个点亮，随后保持"
+        }
+      ]
+    }
+  ]
+}

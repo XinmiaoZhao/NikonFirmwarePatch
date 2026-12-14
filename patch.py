@@ -8,7 +8,7 @@ import sys
 import subprocess
 
 sys.dont_write_bytecode = True
-from z8prores.package import Package, PACKAGE_BYTES, RESOURCES, require, require_official_input, sha
+from patches.z8prores.package import Package, PACKAGE_BYTES, RESOURCES, require, require_official_input, sha
 from features import build, compatibility, FEATURES
 
 
@@ -85,9 +85,9 @@ def main():
                   independent_verification=independent,
                   scope='Selected features plus their declared shared resources, identity and checksums only; this newly generated combination requires camera testing')
     if 'raw-precapture' in selected:
-        report['capture_control'] = dict(control='camera-menu', configuration_required=False,
-                                        history_ceiling=30, c15=True, c30=True,
-                                        raw_compression=['HE', 'HE-star'], dx=True, lossless_fallback='HE-star',
+        from patches.z8precapture.patcher import capture_modes
+        report['capture_control'] = dict(control='camera-menu', configuration_required=False, modes=capture_modes(),
+                                        raw_compression=['HE', 'HE-star'], lossless_fallback='HE-star',
                                         diagnostic_footer=False, budget_us=1500000, space_refusal_fallback='stock JPEG only', remaining_count='NEF-aware plus ordinary JPEG grade/star estimate for eligible FX/DX/L frames; release admission/overflow still use stock JPEG plan')
     # Create only after validation. Exclusive creation never replaces input or an earlier build.
     # On I/O failure the directory is kept, without a successful manifest, for inspection.

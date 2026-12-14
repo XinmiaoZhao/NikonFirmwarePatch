@@ -1,0 +1,205 @@
+{
+  "units": "SwiftUI points. Start with DIPs and adjust for Windows font metrics and available space.",
+  "window": {
+    "width": 1220,
+    "height": 820,
+    "minWidth": 980,
+    "minHeight": 660
+  },
+  "page": {
+    "maxWidth": 880,
+    "horizontalPadding": 36,
+    "topPadding": 26,
+    "bottomPadding": 30,
+    "sectionGap": 26,
+    "titleSize": 27
+  },
+  "inspector": {
+    "minWidth": 300,
+    "idealWidth": 350,
+    "maxWidth": 440,
+    "padding": 20
+  },
+  "featureGrid": {
+    "columns": 2,
+    "gap": 14,
+    "cardPadding": 16,
+    "radius": 14,
+    "iconSize": 42,
+    "normalStroke": 1,
+    "selectedStroke": 1.6,
+    "selectedStrokeOpacity": 0.85,
+    "selectedFillOpacity": 0.07,
+    "focusRingWidth": 3,
+    "focusRingOpacity": 0.22,
+    "focusRadius": 17
+  },
+  "grayFromLangSwift": {
+    "light": {
+      "page": 0.955,
+      "card": 1,
+      "strokeBlackAlpha": 0.08
+    },
+    "dark": {
+      "page": 0.115,
+      "card": 0.165,
+      "strokeWhiteAlpha": 0.09
+    }
+  },
+  "bottomBar": {
+    "horizontalPadding": 24,
+    "verticalPadding": 12
+  },
+  "flowSheet": {
+    "width": 580
+  },
+  "guide": {
+    "logicalWidth": 480,
+    "logicalHeight": 320,
+    "units": "seconds",
+    "languages": [
+      "en",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "captionSource": "resources/gui-catalog.json",
+    "features": [
+      {
+        "id": "video-recording",
+        "tint": "blue",
+        "duration": 24,
+        "steps": [
+          {
+            "index": 1,
+            "from": 0,
+            "to": 4,
+            "keyTime": 3.55
+          },
+          {
+            "index": 2,
+            "from": 4,
+            "to": 8,
+            "keyTime": 7.55
+          },
+          {
+            "index": 3,
+            "from": 8,
+            "to": 12,
+            "keyTime": 11.55
+          },
+          {
+            "index": 4,
+            "from": 12,
+            "to": 16,
+            "keyTime": 15.55
+          },
+          {
+            "index": 5,
+            "from": 16,
+            "to": 20,
+            "keyTime": 19.55
+          },
+          {
+            "index": 6,
+            "from": 20,
+            "to": 24,
+            "keyTime": 23.55
+          }
+        ]
+      },
+      {
+        "id": "log-colour",
+        "tint": "orange",
+        "duration": 12,
+        "steps": [
+          {
+            "index": 1,
+            "from": 0,
+            "to": 4,
+            "keyTime": 3.55
+          },
+          {
+            "index": 2,
+            "from": 4,
+            "to": 8,
+            "keyTime": 7.55
+          },
+          {
+            "index": 3,
+            "from": 8,
+            "to": 12,
+            "keyTime": 11.55
+          }
+        ]
+      },
+      {
+        "id": "still-photo-tools",
+        "tint": "teal",
+        "duration": 24,
+        "steps": [
+          {
+            "index": 1,
+            "from": 0,
+            "to": 4,
+            "keyTime": 3.55
+          },
+          {
+            "index": 2,
+            "from": 4,
+            "to": 8,
+            "keyTime": 7.55
+          },
+          {
+            "index": 3,
+            "from": 8,
+            "to": 12,
+            "keyTime": 11.55
+          },
+          {
+            "index": 4,
+            "from": 12,
+            "to": 16,
+            "keyTime": 15.55
+          },
+          {
+            "index": 5,
+            "from": 16,
+            "to": 20,
+            "keyTime": 19.55
+          },
+          {
+            "index": 6,
+            "from": 20,
+            "to": 24,
+            "keyTime": 23.55
+          }
+        ]
+      },
+      {
+        "id": "raw-precapture",
+        "tint": "purple",
+        "duration": 12,
+        "steps": [
+          {
+            "index": 1,
+            "from": 0,
+            "to": 4,
+            "keyTime": 3.55
+          },
+          {
+            "index": 2,
+            "from": 4,
+            "to": 8,
+            "keyTime": 7.55
+          },
+          {
+            "index": 3,
+            "from": 8,
+            "to": 12,
+            "keyTime": 11.55
+          }
+        ]
+      }
+    ]
+  }
+}

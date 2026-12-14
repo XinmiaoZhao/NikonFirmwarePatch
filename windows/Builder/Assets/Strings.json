@@ -1,0 +1,906 @@
+{
+  "%@ bytes": [
+    "{0} bytes",
+    "{0} 字节",
+    "{0} 位元組"
+  ],
+  "%lld files match the release manifest": [
+    "{0} files match the release manifest",
+    "{0} 个文件与发布清单一致",
+    "{0} 個檔案與發佈清單一致",
+    "{0} file matches the release manifest"
+  ],
+  "%lld known limits": [
+    "{0} known limits",
+    "{0} 项已知限制",
+    "{0} 項已知限制",
+    "{0} known limit"
+  ],
+  "%lld of 4 selected": [
+    "{0} of 4 selected",
+    "已选 {0}／4 组",
+    "已選 {0}／4 組"
+  ],
+  "%lld problems; building disabled": [
+    "{0} problems; building disabled",
+    "{0} 处不一致，构建已禁用",
+    "{0} 處不一致，已停用建置",
+    "{0} problem; building disabled"
+  ],
+  ", ": [
+    ", ",
+    "、",
+    "、"
+  ],
+  "00.xx is reserved for offline tests and must not be installed.": [
+    "00.xx is reserved for offline tests and must not be installed.",
+    "00.xx 仅用于离线测试，不能作为上机包。",
+    "00.xx 僅供離線測試，不能作為上機包。"
+  ],
+  "About": [
+    "About",
+    "关于",
+    "關於"
+  ],
+  "About %@": [
+    "About {0}",
+    "关于{0}",
+    "關於{0}"
+  ],
+  "Acknowledgements": [
+    "Acknowledgements",
+    "致谢",
+    "致謝"
+  ],
+  "Add the original C 3.11 firmware to begin": [
+    "Add the original C 3.11 firmware to begin",
+    "添加原厂 C 3.11 固件以开始",
+    "加入原廠 C 3.11 韌體以開始"
+  ],
+  "Advanced": [
+    "Advanced",
+    "高级",
+    "進階"
+  ],
+  "All known issues": [
+    "All known issues",
+    "全部已知问题",
+    "所有已知問題"
+  ],
+  "Appearance": [
+    "Appearance",
+    "外观",
+    "外觀"
+  ],
+  "Avoid irreplaceable work. If something goes wrong, reinstall a complete package that previously worked.": [
+    "Avoid irreplaceable work. If something goes wrong, reinstall a complete package that previously worked.",
+    "请勿用于不可替代的拍摄。出现问题时，刷回此前能正常工作的完整固件包。",
+    "請勿用於無法重來的拍攝。出現問題時，刷回先前能正常運作的完整韌體包。"
+  ],
+  "Before You Build Experimental Firmware": [
+    "Before You Build Experimental Firmware",
+    "构建实验固件前，请确认风险",
+    "建置實驗韌體前，請確認風險"
+  ],
+  "Build": [
+    "Build",
+    "构建",
+    "建置"
+  ],
+  "Build Firmware…": [
+    "Build Firmware…",
+    "构建固件…",
+    "建置韌體…"
+  ],
+  "Build Modified Firmware": [
+    "Build Modified Firmware",
+    "构建修改固件",
+    "建置修改版韌體"
+  ],
+  "Build Stopped": [
+    "Build Stopped",
+    "构建已停止",
+    "建置已停止"
+  ],
+  "Build firmware": [
+    "Build firmware",
+    "构建固件",
+    "建置韌體"
+  ],
+  "Building %@": [
+    "Building {0}",
+    "正在构建 {0}",
+    "正在建置 {0}"
+  ],
+  "Bundled Toolkit": [
+    "Bundled Toolkit",
+    "内置工具包",
+    "內建工具包"
+  ],
+  "Bundled Toolkit Unavailable": [
+    "Bundled Toolkit Unavailable",
+    "内置工具包不可用",
+    "內建工具包無法使用"
+  ],
+  "Bundled components": [
+    "Bundled components",
+    "内置组件",
+    "內建元件"
+  ],
+  "Camera Controls": [
+    "Camera Controls",
+    "相机中的入口",
+    "相機中的入口"
+  ],
+  "Cancel": [
+    "Cancel",
+    "取消",
+    "取消"
+  ],
+  "Cancel Build": [
+    "Cancel Build",
+    "取消构建",
+    "取消建置"
+  ],
+  "Check": [
+    "Check",
+    "检测",
+    "偵測"
+  ],
+  "Check input": [
+    "Check input",
+    "检查输入",
+    "檢查輸入"
+  ],
+  "Checking the bundled toolkit…": [
+    "Checking the bundled toolkit…",
+    "正在核对内置工具包…",
+    "正在核對內建工具包…"
+  ],
+  "Checking the compiler…": [
+    "Checking the compiler…",
+    "正在检测编译器…",
+    "正在偵測編譯器…"
+  ],
+  "Choose Export Location…": [
+    "Choose Export Location…",
+    "选择导出位置…",
+    "選擇匯出位置…"
+  ],
+  "Choose File…": [
+    "Choose File…",
+    "选择文件…",
+    "選擇檔案…"
+  ],
+  "Choose an export location": [
+    "Choose an export location",
+    "选择导出位置",
+    "選擇匯出位置"
+  ],
+  "Choose…": [
+    "Choose…",
+    "选择…",
+    "選擇…"
+  ],
+  "Clear": [
+    "Clear",
+    "清除",
+    "清除"
+  ],
+  "Clear Selection": [
+    "Clear Selection",
+    "清除选择",
+    "清除選擇"
+  ],
+  "Close": [
+    "Close",
+    "关闭",
+    "關閉"
+  ],
+  "Collapsed": [
+    "Collapsed",
+    "已收起",
+    "已收合"
+  ],
+  "Compile from source": [
+    "Compile from source",
+    "从源码编译",
+    "從原始碼編譯"
+  ],
+  "Compiler": [
+    "Compiler",
+    "编译器",
+    "編譯器"
+  ],
+  "Compose the selected groups from reviewed recipes and repackage (patch.py)": [
+    "Compose the selected groups from reviewed recipes and repackage (patch.py)",
+    "按审阅配方合成所选功能并重新封装（patch.py）",
+    "依審閱過的配方組合所選功能並重新封裝（patch.py）"
+  ],
+  "Computing SHA-256…": [
+    "Computing SHA-256…",
+    "正在计算 SHA-256…",
+    "正在計算 SHA-256…"
+  ],
+  "Container, modules and CRC pass · identity %@": [
+    "Container, modules and CRC pass · identity {0}",
+    "封装、模块与 CRC 通过 · 身份 {0}",
+    "封裝、模組與 CRC 通過 · 身分 {0}"
+  ],
+  "Contributors": [
+    "Contributors",
+    "贡献者名单",
+    "貢獻者名單"
+  ],
+  "Copied": [
+    "Copied",
+    "已拷贝",
+    "已拷貝"
+  ],
+  "Copy Log": [
+    "Copy Log",
+    "拷贝日志",
+    "拷貝記錄"
+  ],
+  "Copy SHA-256": [
+    "Copy SHA-256",
+    "拷贝 SHA-256",
+    "拷貝 SHA-256"
+  ],
+  "Copyright": [
+    "Copyright",
+    "版权",
+    "版權"
+  ],
+  "Creates": [
+    "Creates",
+    "将生成",
+    "將產生"
+  ],
+  "Dark": [
+    "Dark",
+    "深色",
+    "深色"
+  ],
+  "Detailed log": [
+    "Detailed log",
+    "详细日志",
+    "詳細記錄"
+  ],
+  "Details": [
+    "Details",
+    "详情",
+    "詳細資訊"
+  ],
+  "Differs from the reviewed compiler (%@). The toolkit stops if the bytes differ.": [
+    "Differs from the reviewed compiler ({0}). The toolkit stops if the bytes differ.",
+    "与审阅时的编译器不同（{0}）。字节不一致时，工具包会停止构建。",
+    "與審閱時的編譯器不同（{0}）。位元組不一致時，工具包會停止建置。"
+  ],
+  "Documentation": [
+    "Documentation",
+    "文档",
+    "文件"
+  ],
+  "Does not match original C 3.11": [
+    "Does not match original C 3.11",
+    "与原厂 C 3.11 不符",
+    "與原廠 C 3.11 不符"
+  ],
+  "Done": [
+    "Done",
+    "完成",
+    "完成"
+  ],
+  "Drop Z_8_0311.bin here": [
+    "Drop Z_8_0311.bin here",
+    "将 Z_8_0311.bin 拖到这里",
+    "將 Z_8_0311.bin 拖到這裡"
+  ],
+  "Enter NN.NN, e.g. 04.09. Give different selections different versions so they are distinguishable on the camera.": [
+    "Enter NN.NN, e.g. 04.09. Give different selections different versions so they are distinguishable on the camera.",
+    "填写 NN.NN，例如 04.09。不同的功能组合请使用不同的版本号，便于在相机菜单中区分。",
+    "輸入 NN.NN，例如 04.09。不同的功能組合請使用不同的版本號碼，方便在相機選單中區分。"
+  ],
+  "Enter the version and internal tag": [
+    "Enter the version and internal tag",
+    "填写版本号与内部标记",
+    "輸入版本號碼與內部標記"
+  ],
+  "Expanded": [
+    "Expanded",
+    "已展开",
+    "已展開"
+  ],
+  "Expected %@": [
+    "Expected {0}",
+    "应为 {0}",
+    "應為 {0}"
+  ],
+  "Experimental firmware: installing it can cause data loss, card corruption or camera malfunction.": [
+    "Experimental firmware: installing it can cause data loss, card corruption or camera malfunction.",
+    "实验固件：安装可能导致数据丢失、存储卡损坏或相机故障。",
+    "實驗韌體：安裝後可能導致資料遺失、記憶卡損壞或相機故障。"
+  ],
+  "Export": [
+    "Export",
+    "导出",
+    "匯出"
+  ],
+  "Export to": [
+    "Export to",
+    "导出到",
+    "匯出到"
+  ],
+  "Feature Groups": [
+    "Feature Groups",
+    "功能",
+    "功能"
+  ],
+  "Feature groups": [
+    "Feature groups",
+    "选择功能",
+    "選擇功能"
+  ],
+  "File check": [
+    "File check",
+    "文件自检",
+    "檔案自我檢查"
+  ],
+  "File length": [
+    "File length",
+    "文件长度",
+    "檔案長度"
+  ],
+  "Files inside the app differ from the release manifest. Download the app again from the GitHub release.": [
+    "Files inside the app differ from the release manifest. Download the app again from the GitHub release.",
+    "应用内的文件与发布清单不一致。请从 GitHub Release 重新下载应用。",
+    "App 內的檔案與發佈清單不一致。請從 GitHub Release 重新下載 App。"
+  ],
+  "Firmware Built and Verified Offline": [
+    "Firmware Built and Verified Offline",
+    "固件已生成并通过离线核验",
+    "韌體已產生並通過離線驗證"
+  ],
+  "Format NN.NN. Give different selections different versions so they are distinguishable on the camera.": [
+    "Format NN.NN. Give different selections different versions so they are distinguishable on the camera.",
+    "格式 NN.NN。不同的功能组合请使用不同的版本号，便于在相机菜单中区分。",
+    "格式為 NN.NN。不同的功能組合請使用不同的版本號碼，方便在相機選單中區分。"
+  ],
+  "Full press: earlier frames saved": [
+    "Full press: earlier frames saved",
+    "全按：写出之前的帧",
+    "全按：寫出先前的影像"
+  ],
+  "Getting official C 3.11": [
+    "Getting official C 3.11",
+    "如何取得官方 C 3.11",
+    "如何取得官方 C 3.11"
+  ],
+  "GitHub Repository": [
+    "GitHub Repository",
+    "GitHub 仓库",
+    "GitHub 儲存庫"
+  ],
+  "Groups": [
+    "Groups",
+    "功能",
+    "功能"
+  ],
+  "Guide keyframes · %@": [
+    "Guide keyframes · {0}",
+    "操作演示关键帧 · {0}",
+    "操作示範關鍵影格 · {0}"
+  ],
+  "Half-press: buffering": [
+    "Half-press: buffering",
+    "半按：缓存",
+    "半按：緩衝"
+  ],
+  "Hide Inspector": [
+    "Hide Inspector",
+    "隐藏检查器",
+    "隱藏檢閱器"
+  ],
+  "I have read and understand these risks and accept responsibility for installing the result.": [
+    "I have read and understand these risks and accept responsibility for installing the result.",
+    "我已阅读并理解上述风险，自行承担安装后果。",
+    "我已閱讀並理解上述風險，自行承擔安裝後果。"
+  ],
+  "Identity": [
+    "Identity",
+    "固件身份",
+    "韌體身分"
+  ],
+  "Illustrative animation; camera menus are redrawn in the camera’s own wording.": [
+    "Illustrative animation; camera menus are redrawn in the camera’s own wording.",
+    "示意动画，相机菜单按相机原文重绘。",
+    "示意動畫，相機選單依相機原文重繪。"
+  ],
+  "Include in this build": [
+    "Include in this build",
+    "加入本次构建",
+    "加入本次建置"
+  ],
+  "Includes": [
+    "Includes",
+    "包含",
+    "包含"
+  ],
+  "Independent verification failed; the result must not be installed.": [
+    "Independent verification failed; the result must not be installed.",
+    "独立核验未通过，结果不可用于安装。",
+    "獨立驗證未通過，結果不可用於安裝。"
+  ],
+  "Inspector": [
+    "Inspector",
+    "检查器",
+    "檢閱器"
+  ],
+  "Internal tag": [
+    "Internal tag",
+    "内部标记",
+    "內部標記"
+  ],
+  "Keep the app open. The original input is read-only and stays unchanged.": [
+    "Keep the app open. The original input is read-only and stays unchanged.",
+    "请保持应用打开。原厂输入只读，不会被修改。",
+    "請讓 App 保持開啟。原廠輸入為唯讀，不會被修改。"
+  ],
+  "Known Issues and Limits": [
+    "Known Issues and Limits",
+    "已知问题与功能限制",
+    "已知問題與功能限制"
+  ],
+  "Known Limits": [
+    "Known Limits",
+    "已知限制",
+    "已知限制"
+  ],
+  "Known limits of the selected groups (%lld)": [
+    "Known limits of the selected groups ({0})",
+    "所选功能的已知限制（{0} 项）",
+    "所選功能的已知限制（{0} 項）"
+  ],
+  "Language": [
+    "Language",
+    "语言",
+    "語言"
+  ],
+  "Length, SHA-256, container and module CRC (patch.py --check)": [
+    "Length, SHA-256, container and module CRC (patch.py --check)",
+    "长度、SHA-256、封装与模块 CRC（patch.py --check）",
+    "長度、SHA-256、封裝與模組 CRC（patch.py --check）"
+  ],
+  "License": [
+    "License",
+    "许可证",
+    "授權條款"
+  ],
+  "Light": [
+    "Light",
+    "浅色",
+    "淺色"
+  ],
+  "Location": [
+    "Location",
+    "位置",
+    "位置"
+  ],
+  "Matches original C 3.11": [
+    "Matches original C 3.11",
+    "与原厂 C 3.11 一致",
+    "與原廠 C 3.11 一致"
+  ],
+  "No feature group selected": [
+    "No feature group selected",
+    "尚未选择功能",
+    "尚未選擇功能"
+  ],
+  "No warranty": [
+    "No warranty",
+    "不提供任何担保",
+    "不提供任何擔保"
+  ],
+  "Not affiliated with Nikon": [
+    "Not affiliated with Nikon",
+    "与 Nikon 无隶属关系",
+    "與 Nikon 無隸屬關係"
+  ],
+  "Not chosen": [
+    "Not chosen",
+    "未选择",
+    "未選擇"
+  ],
+  "Not run: input is not original C 3.11": [
+    "Not run: input is not original C 3.11",
+    "未运行：输入不是原厂 C 3.11",
+    "未執行：輸入不是原廠 C 3.11"
+  ],
+  "Not selected": [
+    "Not selected",
+    "未选择",
+    "未選擇"
+  ],
+  "Nothing was written.": [
+    "Nothing was written.",
+    "没有写出任何文件。",
+    "沒有寫出任何檔案。"
+  ],
+  "Offline checks cover the file, patch windows and preserved bytes; they cannot prove safe operation on a camera.": [
+    "Offline checks cover the file, patch windows and preserved bytes; they cannot prove safe operation on a camera.",
+    "离线检查只核对文件、补丁窗口与未改动的字节，不能证明在相机上安全运行。",
+    "離線檢查只核對檔案、補丁區段與未更動的位元組，無法證明在相機上能安全執行。"
+  ],
+  "Offline verification is not a safety guarantee on camera. Review the known limits again before installing.": [
+    "Offline verification is not a safety guarantee on camera. Review the known limits again before installing.",
+    "离线核验不代表实机安全。安装前请再次阅读所选功能的已知限制。",
+    "離線驗證不代表實機安全。安裝前請再次閱讀所選功能的已知限制。"
+  ],
+  "One lowercase letter and one digit, written as identity %@.%@": [
+    "One lowercase letter and one digit, written as identity {0}.{1}",
+    "一个小写字母加一位数字，写入固件身份 {0}.{1}",
+    "一個小寫字母加一位數字，寫入韌體身分 {0}.{1}"
+  ],
+  "Only the complete original Nikon Z8 C 3.11 (Z_8_0311.bin) is accepted; patched firmware cannot be patched again.": [
+    "Only the complete original Nikon Z8 C 3.11 (Z_8_0311.bin) is accepted; patched firmware cannot be patched again.",
+    "只接受完整的原厂 Nikon Z8 C 3.11（Z_8_0311.bin）；不能向已修改的固件继续叠加。",
+    "只接受完整的原廠 Nikon Z8 C 3.11（Z_8_0311.bin）；無法在已修改的韌體上繼續疊加。"
+  ],
+  "Open Original Firmware…": [
+    "Open Original Firmware…",
+    "打开原厂固件…",
+    "開啟原廠韌體…"
+  ],
+  "Open larger": [
+    "Open larger",
+    "放大查看",
+    "放大檢視"
+  ],
+  "Operation Guide": [
+    "Operation Guide",
+    "操作演示",
+    "操作示範"
+  ],
+  "Operation guide animation": [
+    "Operation guide animation",
+    "操作演示动画",
+    "操作示範動畫"
+  ],
+  "Original Firmware": [
+    "Original Firmware",
+    "原厂固件",
+    "原廠韌體"
+  ],
+  "Original Z8 C 3.11": [
+    "Original Z8 C 3.11",
+    "原厂 Z8 C 3.11",
+    "原廠 Z8 C 3.11"
+  ],
+  "Original firmware": [
+    "Original firmware",
+    "原厂固件",
+    "原廠韌體"
+  ],
+  "Output kept at %@ because it contains files from elsewhere; it was not removed. Do not install it.": [
+    "Output kept at {0} because it contains files from elsewhere; it was not removed. Do not install it.",
+    "输出保留在 {0}，其中有非本次构建的文件，未自动删除。请勿安装。",
+    "輸出保留在 {0}，其中有非本次建置的檔案，未自動刪除。請勿安裝。"
+  ],
+  "Patch code": [
+    "Patch code",
+    "补丁代码来源",
+    "補丁程式碼來源"
+  ],
+  "Pause": [
+    "Pause",
+    "暂停",
+    "暫停"
+  ],
+  "Play": [
+    "Play",
+    "播放",
+    "播放"
+  ],
+  "Prebuilt units (recommended)": [
+    "Prebuilt units (recommended)",
+    "预编译单元（推荐）",
+    "預先編譯的單元（建議）"
+  ],
+  "Re-read the .bin and compare with manifest.json and SHA256SUMS.txt": [
+    "Re-read the .bin and compare with manifest.json and SHA256SUMS.txt",
+    "重新读取 .bin，与 manifest.json、SHA256SUMS.txt 比对",
+    "重新讀取 .bin，與 manifest.json、SHA256SUMS.txt 比對"
+  ],
+  "Read back": [
+    "Read back",
+    "读回校验",
+    "讀回比對"
+  ],
+  "Read-back verification failed; the result must not be installed.": [
+    "Read-back verification failed; the result must not be installed.",
+    "读回校验未通过，结果不可用于安装。",
+    "讀回比對未通過，結果不可用於安裝。"
+  ],
+  "Ready: %lld groups → %@": [
+    "Ready: {0} groups → {1}",
+    "准备就绪：{0} 组功能 → {1}",
+    "準備就緒：{0} 組功能 → {1}",
+    "Ready: {0} group → {1}"
+  ],
+  "Release Notes": [
+    "Release Notes",
+    "发布说明",
+    "發行說明"
+  ],
+  "Removed the incomplete output folder %@.": [
+    "Removed the incomplete output folder {0}.",
+    "已删除未完成的输出文件夹 {0}。",
+    "已刪除未完成的輸出資料夾 {0}。"
+  ],
+  "Replace…": [
+    "Replace…",
+    "更换…",
+    "更換…"
+  ],
+  "Repository": [
+    "Repository",
+    "仓库",
+    "儲存庫"
+  ],
+  "Reviewed with %@; any other compiler must reproduce the same bytes, symbols and entry points or the build stops.": [
+    "Reviewed with {0}; any other compiler must reproduce the same bytes, symbols and entry points or the build stops.",
+    "审阅时使用 {0}；其他编译器必须产生相同的字节、符号与入口地址，否则构建会停止。",
+    "審閱時使用 {0}；其他編譯器必須產生相同的位元組、符號與進入點位址，否則建置會停止。"
+  ],
+  "Running patch.py --check…": [
+    "Running patch.py --check…",
+    "正在运行 patch.py --check…",
+    "正在執行 patch.py --check…"
+  ],
+  "Same compiler as the review: %@": [
+    "Same compiler as the review: {0}",
+    "与审阅时的编译器一致：{0}",
+    "與審閱時的編譯器一致：{0}"
+  ],
+  "Select All": [
+    "Select All",
+    "全选",
+    "全選"
+  ],
+  "Select All Feature Groups": [
+    "Select All Feature Groups",
+    "全选功能",
+    "全選功能"
+  ],
+  "Select a Feature Group": [
+    "Select a Feature Group",
+    "选择一组功能",
+    "選擇一組功能"
+  ],
+  "Select a card to see its description, camera controls and known limits.": [
+    "Select a card to see its description, camera controls and known limits.",
+    "点按左侧的功能卡片，在这里查看介绍、机内入口与已知限制。",
+    "按一下左側的功能卡片，即可在這裡檢視介紹、機內入口與已知限制。"
+  ],
+  "Select at least one feature group": [
+    "Select at least one feature group",
+    "至少选择一组功能",
+    "至少選擇一組功能"
+  ],
+  "Selected": [
+    "Selected",
+    "已选择",
+    "已選擇"
+  ],
+  "Settings": [
+    "Settings",
+    "设置",
+    "設定"
+  ],
+  "Settings (language, appearance, bundled toolkit)": [
+    "Settings (language, appearance, bundled toolkit)",
+    "设置（语言、外观、内置工具包）",
+    "設定（語言、外觀、內建工具包）"
+  ],
+  "Show Inspector": [
+    "Show Inspector",
+    "显示检查器",
+    "顯示檢閱器"
+  ],
+  "Show details": [
+    "Show details",
+    "显示详情",
+    "顯示詳細資訊"
+  ],
+  "Show or hide feature details": [
+    "Show or hide feature details",
+    "显示或隐藏功能详情",
+    "顯示或隱藏功能詳細資訊"
+  ],
+  "Source commit": [
+    "Source commit",
+    "源提交",
+    "來源提交"
+  ],
+  "Start Build": [
+    "Start Build",
+    "开始构建",
+    "開始建置"
+  ],
+  "Start from the original Z8 C 3.11 firmware, choose feature groups, then check, build and verify in one pass.": [
+    "Start from the original Z8 C 3.11 firmware, choose feature groups, then check, build and verify in one pass.",
+    "从原厂 Z8 C 3.11 固件开始，选择要加入的功能组，一次完成检查、构建与独立核验。",
+    "從原廠 Z8 C 3.11 韌體開始，選擇要加入的功能組，一次完成檢查、建置與獨立驗證。"
+  ],
+  "Step %lld": [
+    "Step {0}",
+    "第 {0} 步",
+    "第 {0} 步"
+  ],
+  "Step %lld · %@ s": [
+    "Step {0} · {1} s",
+    "第 {0} 步 · {1} 秒",
+    "第 {0} 步 · {1} 秒"
+  ],
+  "Supported input": [
+    "Supported input",
+    "支持的输入",
+    "支援的輸入"
+  ],
+  "System": [
+    "System",
+    "跟随系统",
+    "跟隨系統"
+  ],
+  "System (%@)": [
+    "System ({0})",
+    "跟随系统（{0}）",
+    "跟隨系統（{0}）"
+  ],
+  "The app never writes to memory cards and never updates the camera.": [
+    "The app never writes to memory cards and never updates the camera.",
+    "本应用不会写入存储卡，也不会更新相机。",
+    "本 App 不會寫入記憶卡，也不會更新相機。"
+  ],
+  "The build did not complete.": [
+    "The build did not complete.",
+    "构建没有完成，已停止。",
+    "建置沒有完成，已停止。"
+  ],
+  "The build was cancelled.": [
+    "The build was cancelled.",
+    "构建已取消。",
+    "建置已取消。"
+  ],
+  "The bundled toolkit failed its self-check": [
+    "The bundled toolkit failed its self-check",
+    "内置工具包未通过自检，无法构建",
+    "內建工具包未通過自我檢查，無法建置"
+  ],
+  "The bundled toolkit failed its self-check; building is disabled": [
+    "The bundled toolkit failed its self-check; building is disabled",
+    "内置工具包未通过自检，构建已禁用",
+    "內建工具包未通過自我檢查，已停用建置"
+  ],
+  "The firmware file was renamed to %@ so it cannot be installed by mistake; the manifest is kept for diagnosis.": [
+    "The firmware file was renamed to {0} so it cannot be installed by mistake; the manifest is kept for diagnosis.",
+    "固件文件已改名为 {0}，以免被误装；manifest 保留供排查。",
+    "韌體檔案已改名為 {0}，以免被誤裝；manifest 保留供排查。"
+  ],
+  "The input check failed. Nothing was written.": [
+    "The input check failed. Nothing was written.",
+    "输入检查未通过，已停止。没有写出任何文件。",
+    "輸入檢查未通過，已停止。沒有寫出任何檔案。"
+  ],
+  "The toolkit inside the app is missing or modified, so building is disabled. Download the app again from the GitHub release.": [
+    "The toolkit inside the app is missing or modified, so building is disabled. Download the app again from the GitHub release.",
+    "应用内的工具包缺失或已被改动，不能构建。请从 GitHub Release 重新下载应用。",
+    "App 內的工具包遺失或已被更動，無法建置。請從 GitHub Release 重新下載 App。"
+  ],
+  "This is unofficial, experimental firmware. Installing it can cause data loss, card corruption or camera malfunction.": [
+    "This is unofficial, experimental firmware. Installing it can cause data loss, card corruption or camera malfunction.",
+    "这是非官方的实验固件。安装后可能导致数据丢失、存储卡损坏或相机故障。",
+    "這是非官方的實驗韌體。安裝後可能導致資料遺失、記憶卡損壞或相機故障。"
+  ],
+  "This may be C 3.12, an incomplete download or already-patched firmware. Use the official C 3.11 file; to recover, reinstall a complete package that previously worked.": [
+    "This may be C 3.12, an incomplete download or already-patched firmware. Use the official C 3.11 file; to recover, reinstall a complete package that previously worked.",
+    "这可能是 C 3.12、下载不完整或已经打过补丁的固件。请使用官方 C 3.11 原件；需要恢复时刷回此前能正常工作的完整固件包。",
+    "這可能是 C 3.12、下載不完整或已打過補丁的韌體。請使用官方 C 3.11 原始檔；需要復原時，刷回先前能正常運作的完整韌體包。"
+  ],
+  "This project is not affiliated with Nikon and is provided under GPL-3.0 without warranty.": [
+    "This project is not affiliated with Nikon and is provided under GPL-3.0 without warranty.",
+    "本项目与 Nikon 无隶属关系，按 GPL-3.0 提供，不附带任何担保。",
+    "本專案與 Nikon 無隸屬關係，依 GPL-3.0 提供，不附帶任何擔保。"
+  ],
+  "This step only creates local files. Installing them on a camera is your decision.": [
+    "This step only creates local files. Installing them on a camera is your decision.",
+    "这一步只在本机生成文件；是否安装到相机由你决定。",
+    "這一步只在本機產生檔案；是否安裝到相機由你決定。"
+  ],
+  "Toolkit %@ · Original C 3.11": [
+    "Toolkit {0} · Original C 3.11",
+    "工具包 {0} · 原厂 C 3.11",
+    "工具包 {0} · 原廠 C 3.11"
+  ],
+  "Toolkit %@ · source %@": [
+    "Toolkit {0} · source {1}",
+    "工具包 {0} · 源提交 {1}",
+    "工具包 {0} · 來源提交 {1}"
+  ],
+  "Toolkit check": [
+    "Toolkit check",
+    "工具包兼容检查",
+    "工具包相容性檢查"
+  ],
+  "Use one lowercase letter and one digit, e.g. p0": [
+    "Use one lowercase letter and one digit, e.g. p0",
+    "应为一个小写字母加一位数字，例如 p0",
+    "應為一個小寫字母加一位數字，例如 p0"
+  ],
+  "Use two digits, a dot and two digits, e.g. 04.09": [
+    "Use two digits, a dot and two digits, e.g. 04.09",
+    "应为两位数字、点、两位数字，例如 04.09",
+    "應為兩位數字、點、兩位數字，例如 04.09"
+  ],
+  "Uses the reviewed prebuilt units in the toolkit; no compiler needed.": [
+    "Uses the reviewed prebuilt units in the toolkit; no compiler needed.",
+    "使用工具包内经审阅的预编译单元，不需要编译器。",
+    "使用工具包內經審閱的預先編譯單元，不需要編譯器。"
+  ],
+  "Validation Coverage": [
+    "Validation Coverage",
+    "当前验证范围",
+    "目前驗證範圍"
+  ],
+  "Verify independently": [
+    "Verify independently",
+    "独立核验",
+    "獨立驗證"
+  ],
+  "Version": [
+    "Version",
+    "版本",
+    "版本"
+  ],
+  "View Manifest": [
+    "View Manifest",
+    "查看 manifest",
+    "檢視 manifest"
+  ],
+  "Z8 Patch Builder": [
+    "Z8 Patch Builder",
+    "Z8 补丁构建器",
+    "Z8 補丁建置工具"
+  ],
+  "export.location": [
+    "Location",
+    "导出位置",
+    "匯出位置"
+  ],
+  "export.version": [
+    "Version",
+    "版本号",
+    "版本號碼"
+  ],
+  "inspector.about": [
+    "About",
+    "功能介绍",
+    "功能介紹"
+  ],
+  "steps.export": [
+    "Export",
+    "导出设置",
+    "匯出設定"
+  ],
+  "verify.py, which never imports the builder, checks the output in a separate process": [
+    "verify.py, which never imports the builder, checks the output in a separate process",
+    "不导入构建器的 verify.py 在独立进程中核对输出",
+    "不匯入建置器的 verify.py 在獨立程序中核對輸出"
+  ],
+  "© 2026 Xinmiao Zhao and contributors": [
+    "© 2026 Xinmiao Zhao and contributors",
+    "© 2026 Xinmiao Zhao 及贡献者",
+    "© 2026 Xinmiao Zhao 及貢獻者"
+  ]
+}

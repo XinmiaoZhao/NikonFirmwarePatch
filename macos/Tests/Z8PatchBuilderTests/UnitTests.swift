@@ -41,15 +41,28 @@ final class UnitTests: XCTestCase {
     func testRuntimeMemberRuleMatchesBuildScript() {
         XCTAssertTrue(Toolkit.isRuntimeMember("patch.py"))
         XCTAssertTrue(Toolkit.isRuntimeMember("resources/gui-catalog.json"))
-        XCTAssertTrue(Toolkit.isRuntimeMember("z8pixelshift/src/nefx.c"))
+        XCTAssertTrue(Toolkit.isRuntimeMember("patches/z8pixelshift/src/nefx.c"))
         XCTAssertFalse(Toolkit.isRuntimeMember("docs/known-issues.md"))
         XCTAssertFalse(Toolkit.isRuntimeMember("luts/RWG_Log3G10_F_v1_65.cube"))
         XCTAssertFalse(Toolkit.isRuntimeMember("macos/Package.swift"))
         XCTAssertFalse(Toolkit.isRuntimeMember("tests/validate.py"))
         // Every toolkit package (including names with digits, such as z8h265) must be bundled.
-        let dirs = try! FileManager.default.contentsOfDirectory(atPath: Self.repo.path).filter { $0.hasPrefix("z8") }
+        let dirs = try! FileManager.default.contentsOfDirectory(atPath: Self.repo.appendingPathComponent("patches").path).filter { $0.hasPrefix("z8") }
         XCTAssertGreaterThanOrEqual(dirs.count, 9)
-        for d in dirs { XCTAssertTrue(Toolkit.isRuntimeMember(d + "/__init__.py"), d) }
+        for d in dirs { XCTAssertTrue(Toolkit.isRuntimeMember("patches/" + d + "/__init__.py"), d) }
+    }
+
+    func testSelfTestDiscoversAllPatchPackages() throws {
+        let names = SelfTest.toolkitModules(Self.repo)
+        XCTAssertEqual(names.count, Set(names).count)
+        for module in ["features", "verify", "patches", "patches.z8area.playback_wide", "patches.z8h265.patcher"] {
+            XCTAssertTrue(names.contains(module), module)
+        }
+        let dirs = try FileManager.default.contentsOfDirectory(atPath: Self.repo.appendingPathComponent("patches").path)
+        for dir in dirs where dir.hasPrefix("z8") {
+            XCTAssertTrue(names.contains("patches." + dir))
+        }
+        XCTAssertFalse(names.contains(where: { $0.hasSuffix(".__init__") }))
     }
 
     /// A toolkit directory is accepted only if every file matches the manifest and nothing is missing.
@@ -76,8 +89,18 @@ final class UnitTests: XCTestCase {
         try writeManifest(members)
         XCTAssertTrue(Toolkit.inspect(layout).0.ok, Toolkit.inspect(layout).0.problems.joined(separator: "; "))
 
+        // The directory enumerator may report canonical paths through a symlinked ancestor.
+        let alias = dir.deletingLastPathComponent().appendingPathComponent("别名 containing spaces-\(UUID())", isDirectory: true)
+        try fm.createSymbolicLink(at: alias, withDestinationURL: dir)
+        defer { try? fm.removeItem(at: alias) }
+        let viaAlias = ToolkitLayout(toolkit: alias.appendingPathComponent("toolkit"), python: python)
+        let checked = Toolkit.inspect(viaAlias).0
+        XCTAssertTrue(checked.ok, checked.problems.joined(separator: "; "))
+        XCTAssertEqual(checked.checkedFiles, members.count)
+
         try Data("print(1)\n".utf8).write(to: toolkit.appendingPathComponent("patch.py"))
         XCTAssertTrue(Toolkit.inspect(layout).0.problems.contains("Differs from the release manifest: patch.py"))
+        XCTAssertTrue(Toolkit.inspect(viaAlias).0.problems.contains("Differs from the release manifest: patch.py"))
         try members["patch.py"]!.write(to: toolkit.appendingPathComponent("patch.py"))
 
         try Data().write(to: toolkit.appendingPathComponent("resources/extra.json"))
@@ -97,15 +120,15 @@ final class UnitTests: XCTestCase {
         defer { try? fm.removeItem(at: parent) }
         let model = BuilderModel(layout: nil)
         model.outputParent = parent
-        model.version = "04.08"
+        model.version = "04.09"
         model.tag = "p0"
         model.selected = [.stillPhotoTools, .videoRecording]
         model.refreshOutputName()
-        XCTAssertEqual(model.outputFolderName, "Z8-04.08.p0-video+photo")
-        XCTAssertEqual(model.outputFileName, "Z_8_0408.bin")
-        try fm.createDirectory(at: parent.appendingPathComponent("Z8-04.08.p0-video+photo"), withIntermediateDirectories: false)
+        XCTAssertEqual(model.outputFolderName, "Z8-04.09.p0-video+photo")
+        XCTAssertEqual(model.outputFileName, "Z_8_0409.bin")
+        try fm.createDirectory(at: parent.appendingPathComponent("Z8-04.09.p0-video+photo"), withIntermediateDirectories: false)
         model.refreshOutputName()
-        XCTAssertEqual(model.outputFolderName, "Z8-04.08.p0-video+photo 2")
+        XCTAssertEqual(model.outputFolderName, "Z8-04.09.p0-video+photo 2")
         model.version = "4.6"
         XCTAssertFalse(model.versionValid)
         model.version = "00.01"

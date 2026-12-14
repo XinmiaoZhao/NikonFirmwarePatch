@@ -1,5 +1,43 @@
 # 更新日志 / Changelog
 
+## [v0.5.2](https://github.com/XinmiaoZhao/NikonFirmwarePatch/releases/tag/v0.5.2) — RAW 预拍与照片工具 / RAW pre-capture and still-photo tools
+
+以下为相对 v0.5.1 的变化。[@Born2Ski](https://github.com/Born2Ski) 是 C60 RAW 预拍及以下改进的共同作者。维护者从 [PR #61](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/61) 整合了预拍 NEF 的六个子 IFD、机内处理所需的快门模式标记、畸变和暗角校正信息、仅 RAW 连拍分组及对齐写入。
+
+### 新增
+
+- **C60 和 C120 RAW 预拍。** 四档高速画面捕捉都可以选择 RAW、RAW＋JPEG 或 JPEG。C60 固定 DX/L，C120 保留 FX 视角，输出 S（4128×2752）。预拍 1 秒且缓存充足时，两档最多分别保留 60 和 120 张。RAW 可选高效率和高效率★。
+- **RAW 不裁切。** 在照片拍摄菜单的“图像区域”中打开后，可按 DX、1:1、4:3、16:9、2.39:1 或 65:24 构图。取景和配套 JPEG／HEIF 保持所选范围，NEF 保留 FX 全幅数据。虚线图标提示当前状态。高速画面捕捉不使用这个开关。
+- **机内处理预拍 NEF。** 使用新版拍摄的预拍 NEF 可在机内进行单张 NEF 处理。C120 需同时选择照片工具，处理尺寸固定为 S，不改变普通照片的尺寸偏好。旧文件请在电脑上处理。见 [#27](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/27) 和 [#23](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/23)。
+- **关于NFP。** 设定菜单中可查看工具版本、构建时指定的固件版本与后缀、已选功能、署名、许可和项目地址。
+- **Windows 构建器。** Windows x64 版提供与 Mac 版相同的四组选择、三语说明和操作演示。两端都使用同一版命令行工具包。
+
+### 改进与修复
+
+- **预拍文件与连拍回放。** 补齐镜头畸变、暗角校正等元数据和 XMP 记录，改善机内处理及软件读取。修复仅 RAW 时连拍组图标需重新插卡才显示的问题。见 [#23](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/23) 和 [#62](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/62)。
+- **写卡与错误恢复。** 对齐 NEF 内的预览和 RAW 数据，减少写卡等待。写入失败时仅停止该系列后续的额外 NEF 写入，下一组可重新尝试。新版不再创建或读取 `Z8PRESTP.BIN`。
+- **照片回放与润饰。** 修正 4:3、2.39:1 和 65:24 的放大导航、尺寸选项及润饰范围。RAW 不裁切的 NEF 可按 FX 显影和叠加，机内相应换算对焦框。单项 D-Lighting 保留拍摄画幅。
+- **SDR HEIF。** 修正 ISO 下限、缩略图 HLG 标志及 NEF 处理中的格式和色彩选择。切换拍摄设置后，独立 D-Lighting 保留 HLG 原片的色彩。选择 SDR HEIF 但只拍 RAW 时，间隔拍摄生成的延时视频也使用匹配的 H.265 10 位格式。
+
+### English
+
+Changes since v0.5.1. [@Born2Ski](https://github.com/Born2Ski) co-authored C60 RAW pre-capture and contributed six SubIFDs and the shutter-mode tag for in-camera NEF processing, distortion and vignetting metadata, RAW-only burst grouping and aligned NEF writes. The maintainer integrated these changes from [PR #61](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/61).
+
+**Added**
+
+- C60 and C120 RAW pre-capture. All four speeds offer RAW, RAW+JPEG or JPEG. C60 uses DX/L. C120 keeps the FX field of view at S (4128×2752). One second of history holds up to 60 and 120 frames respectively when the buffer permits. Choose HE or HE★.
+- Uncropped RAW under Image area keeps FX data in the NEF while the viewfinder and companion JPEG or HEIF show DX, 1:1, 4:3, 16:9, 2.39:1 or 65:24. Dashed marks identify the setting. High-speed frame capture uses its own areas.
+- In-camera single-image NEF processing for newly recorded pre-capture files. For C120, include Still-photo tools. Processing uses S and leaves the size choice for ordinary photos intact. Develop older files on a computer. See [#27](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/27) and [#23](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/23).
+- About NFP in Setup shows the toolkit version, chosen firmware identity, installed groups, credits, license and project address.
+- A Windows x64 builder with the same feature choices, three languages, animated guides and toolkit as the Mac app.
+
+**Changed and fixed**
+
+- Pre-capture NEFs carry additional distortion and vignetting data and XMP. RAW-only bursts now group in playback immediately. See [#23](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/23) and [#62](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/62).
+- Aligned previews and RAW data reduce write overhead. After a failed NEF write, later frames in that burst skip extra NEFs. The next burst can try again. The patch no longer reads or creates `Z8PRESTP.BIN`.
+- Corrected zoom navigation, size choices and retouch framing for 4:3, 2.39:1 and 65:24. Uncropped NEFs can be developed and overlaid at FX size, with focus frames mapped to the full image. Standalone D-Lighting retains the shooting area.
+- Corrected the SDR HEIF ISO floor, thumbnail HLG badges and NEF processing format and colour choices. Standalone D-Lighting preserves HLG colour across changes to shooting settings. Interval-timer movies use matching 10-bit H.265 when SDR HEIF is selected, including RAW-only shooting.
+
 ## [v0.5.1](https://github.com/XinmiaoZhao/NikonFirmwarePatch/releases/tag/v0.5.1) — N-RAW 3:2 修复 / N-RAW 3:2 fixes
 
 2026-11-23 发布。以下变化相对于 v0.5.0，只涉及视频录制组；不含视频录制的 7 种组合与 v0.5.0 逐字节相同。

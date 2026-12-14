@@ -6,6 +6,8 @@
 
 ### 概述
 
+Windows 用户请看 [Windows 版说明](windows-app.md)。两端共用[功能说明与限制](feature-groups.md)。拍摄 C120 RAW 只需勾选 RAW 预拍摄，机内单张处理还需照片工具。安装后在“设定菜单 › 关于NFP”核对功能和版本。
+
 Z8 补丁构建器是本项目命令行工具的 macOS 图形界面，不另写构建逻辑。应用内置与同一版工具包逐字节相同的运行文件，以及一个精简的 Python。它依次调用以下步骤：
 
 1. `patch.py --check` 检查输入；
@@ -17,7 +19,7 @@ Z8 补丁构建器是本项目命令行工具的 macOS 图形界面，不另写�
 
 ### 系统要求与安装
 
-- 需要 Apple 芯片的 Mac，macOS 14 或更高。Intel Mac、Windows 和 Linux 请使用[命令行工具包](../README.md)。
+- 需要 Apple 芯片的 Mac，macOS 14 或更高。Windows x64 可用 [Windows 版](windows-app.md)。Intel Mac 和 Linux 请使用[命令行工具包](../README.md)。
 - 从 [GitHub Releases](https://github.com/XinmiaoZhao/NikonFirmwarePatch/releases) 下载 `NikonFirmwarePatch-<版本>-macOS.dmg`，可以用同一页的 `SHA256SUMS.txt` 核对。打开磁盘映像，把“Z8 补丁构建器”拖到“应用程序”。
 - 应用使用 Developer ID 签名，并经过 Apple 公证，可以直接打开。
 - 不需要另装 Python。只有在高级选项中选择“从源码编译”时，才需要 Xcode 或命令行工具。
@@ -34,7 +36,7 @@ Z8 补丁构建器是本项目命令行工具的 macOS 图形界面，不另写�
    - 操作演示动画；
    - 已知限制。
 3. **填写导出设置。**
-   - 版本号格式为 NN.NN（如 04.08），内部标记为一个小写字母加一位数字（如 p0），两者组成相机中显示的固件身份 `04.08.p0`。
+   - 版本号格式为 NN.NN（如 04.09），内部标记为一个小写字母加一位数字（如 p0），两者组成相机中显示的固件身份 `04.09.p0`。
    - 不同的功能组合请使用不同的版本号，以便在相机菜单中区分。若这台 Mac 曾用同一身份构建过另一组功能，应用会提示换号。
    - 00.xx 只用于离线测试，不能作为上机包。
    - 最后选择导出位置。
@@ -47,7 +49,7 @@ Z8 补丁构建器是本项目命令行工具的 macOS 图形界面，不另写�
 
 ### 输出
 
-每次构建都在导出位置新建一个文件夹，名称由身份和所选功能组成，如 `Z8-04.08.p0-video+photo`。同名文件夹已存在时自动加序号，不会覆盖输入或此前的输出。文件夹内有：
+每次构建都在导出位置新建一个文件夹，名称由身份和所选功能组成，如 `Z8-04.09.p0-video`。同名文件夹已存在时自动加序号，不会覆盖输入或此前的输出。文件夹内有：
 
 - 修改后的固件，按版本号命名，如 `Z_8_0407.bin`；
 - `manifest.json`：输入、所选功能、固件身份、修改范围和各文件的哈希；
@@ -73,7 +75,11 @@ Z8 补丁构建器是本项目命令行工具的 macOS 图形界面，不另写�
 - 跟随系统时，香港、澳门的繁体中文和粤语显示为繁體中文（台湾用语）。
 - 离线核验只检查文件、补丁窗口与未改动的字节，不能证明在相机上安全运行。安装前请阅读所选功能的[已知问题](known-issues.md)。
 
+再分发含本项目补丁的版本时，请保留机内“关于NFP”或同等可见的署名与许可页。见 [NOTICE](../NOTICE.md)。
+
 ## English
+
+See the [Windows guide](windows-app.md#english) for Windows. Both clients use the same [feature descriptions](feature-groups.md#english). For in-camera C120 processing, select both RAW pre-capture and Still-photo tools. Check the build and installed groups under Setup › About NFP.
 
 ### Overview
 
@@ -88,7 +94,7 @@ With the same input, groups and identity, the `.bin` is byte-identical to the co
 
 ### Requirements and installation
 
-- A Mac with Apple silicon running macOS 14 or later. On Intel Macs, Windows and Linux, use the [command-line toolkit](../README.md#english).
+- A Mac with Apple silicon running macOS 14 or later. See the [Windows x64 guide](windows-app.md#english). On Intel Macs and Linux, use the [command-line toolkit](../README.md#english).
 - Download `NikonFirmwarePatch-<version>-macOS.dmg` from [GitHub Releases](https://github.com/XinmiaoZhao/NikonFirmwarePatch/releases) and, if you like, check it against `SHA256SUMS.txt` on the same page. Open the disk image and drag Z8 Patch Builder to Applications.
 - The app is signed with a Developer ID and notarized by Apple, so it opens normally.
 - No Python installation is needed. Xcode or the Command Line Tools are needed only for Compile from source in the advanced options.
@@ -105,7 +111,7 @@ With the same input, groups and identity, the `.bin` is byte-identical to the co
    - operation guide animation;
    - known limits.
 3. **Fill in the export settings.**
-   - The version uses the format NN.NN (for example 04.08). The internal tag is one lowercase letter and one digit (for example p0). Together they form the identity shown on the camera, `04.08.p0`.
+   - The version uses the format NN.NN (for example 04.09). The internal tag is one lowercase letter and one digit (for example p0). Together they form the identity shown on the camera, `04.09.p0`.
    - Give different selections different versions so they can be told apart in the camera menu. If this Mac has already built a different selection with the same identity, the app suggests another version.
    - 00.xx is reserved for offline tests and must not be installed.
    - Finally, choose the export location.
@@ -118,7 +124,7 @@ With the same input, groups and identity, the `.bin` is byte-identical to the co
 
 ### Output
 
-Each build creates a new folder at the export location. The folder name combines the identity and the selected groups, for example `Z8-04.08.p0-video+photo`. A number is appended when that name exists; the input and earlier outputs are never overwritten. The folder holds:
+Each build creates a new folder at the export location. The folder name combines the identity and the selected groups, for example `Z8-04.09.p0-video`. A number is appended when that name exists; the input and earlier outputs are never overwritten. The folder holds:
 
 - the modified firmware, named after the version, such as `Z_8_0407.bin`;
 - `manifest.json`, with the input, selected groups, identity, edited ranges and file hashes;
@@ -147,3 +153,5 @@ Cancelling removes the incomplete output. If independent verification or the rea
 ## 相关文档 / Related documents
 
 [构建与截图 / Build and screenshots](../README.md) · [发布附件 / Release assets](releases.md) · [已知问题 / Known issues](known-issues.md) · [致谢与许可 / Attribution](../NOTICE.md)
+
+**In-camera attribution.** When redistributing builds with these patches, please keep About NFP or an equally accessible credits and license page. See [NOTICE](../NOTICE.md).

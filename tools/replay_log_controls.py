@@ -43,7 +43,7 @@ def main():
     stock_m2=np.frombuffer(payload,dtype='<i2',count=9,offset=0x40456ba).reshape(3,3)/512
     stock_lut=np.frombuffer(payload,dtype='<u2',count=229,offset=0x4041010)/32
     stock_m1=np.array([[986,20,18],[20,975,29],[-2,29,997]])/1024
-    cfg=json.loads((ROOT/'z8log/data.json').read_text())['types']
+    cfg=json.loads((ROOT/'patches/z8log/data.json').read_text())['types']
     output=E@np.array(meta['y2r'])
     for group,inputs in samples['groups'].items():
         x=np.array(inputs['pre_m1_grid'])

@@ -1,8 +1,28 @@
-# v0.5.1 验证范围 / Validation coverage
+# v0.5.2 验证范围 / Validation coverage
 
 [简体中文](#简体中文) · [English](#english)
 
 ## 简体中文
+
+### v0.5.2
+
+原厂输入为 Z8 C 3.11。README 的四组全选示例 `04.09.p0` 为 99,051,117 字节，SHA-256 `4b024c88882546fb0d5632000673b28aa10b7d0cf6d07c0737e37f5fe7943d41`。与机身验证过的全选包相比，解包后的 28 个字节差异均为模块文件名、构建标识、版本指令及对应校验值。
+
+| 检查 | 范围和结果 |
+|---|---|
+| 构建 | 15 种组合都通过构建、独立解包和身份核验。调整源码目录后，29 个编译单元的字节、符号和编译参数一致，15 种组合以相同离线测试身份重建的包摘要不变。使用实测时的版本号和后缀可逐字节复现机身测试包。 |
+| 设定菜单 | 全选包在模拟器中检查英文、简体中文和繁体中文。其余 14 种组合分别冷启动，在英文界面核对“关于NFP”的构建版本、后缀、已选组、署名和许可，退出后重复进入，并查看原厂固件版本页。每组 61 步，10 次画面检查。中文全选另使用语言测试输入。 |
+| C120 | 全选包实机先查看普通 NEF（L），再打开 C120 NEF（S，L/M 置灰）。单张处理得到 4128×2752，返回普通 NEF 仍为 L。 |
+| 电脑端 NEF 兼容性 | 在 macOS 上用 Adobe DNG Converter 18.1.1（2422）核对 11 张 Z8 实拍 NEF。C120 的 HE 和 HE★、实裁 2.39:1 和 65:24 转换失败。4:3 的无损、HE 和 HE★ 都能转换，但默认裁切为 DX。普通拍摄打开 RAW 不裁切后，三种新增画幅均能转换，保留全幅数据和 XMP 裁切。C60 DX 对照通过。LibRaw 0.23.0-Snapshot202611 可解出这 11 张的 RAW 数据。该测试不代表所有基于 LibRaw 的软件或其他 Adobe 产品及版本。 |
+| NX Studio 1.11.0 显影与导出 | macOS 上 13 张实拍 NEF 均导出为预期尺寸的 16 位 RGB TIFF。含 C60 对照、两种 C120 压缩、三种无损实裁和七张不裁切。七张均保留原构图框外的 FX 画面。非 3:2 预览可能拉伸。两张 RAW＋SDR HEIF 的 DX 不裁切 NEF 在启用 HDR 调整时导出偏亮，关闭后在相同曝光补偿下重新导出，两张均恢复正常。详见[已知问题](known-issues.md)。 |
+| HLG | 实机对同一 HLG NEF 做独立 D-Lighting 高档。当前拍摄设为 SDR HEIF，分别使用 RAW＋HEIF 和仅 RAW。两张 5504×5504 输出保留 BT.2020、HLG，与对照的主图、预览和缩略图解码像素相同。 |
+| 同版开发阶段的机身检查 | 核对六种画幅的 RAW 不裁切、返回普通拍摄后的状态、叠加预览和保存、对焦框以及仅 RAW 下的 SDR HEIF 间隔拍摄视频。 |
+
+模拟器用于验证启动、显示和菜单路径。它无法证明所有组合的实拍、写卡和长期稳定性。各项功能的使用范围见[已知问题](known-issues.md)。
+
+### v0.5.1 及较早版本的验证记录
+
+以下保留当时的构建身份、功能状态和测量值。历史记录中 C60 和 C120 只拍 JPEG 的描述适用于当时的版本。
 
 输入为用户自行取得的原厂 Z8 C 3.11，SHA-256 `d67413c2ede6b9ce8887175f20700bd9fbad2a973a4820968c45503d15d80d96`。四组全选包已在机身上完成照片与菜单测试。之后修正了 2.39:1 跟踪框的坐标、C15/C30 的 Fn 尺寸显示和 C60/C120 的无损选项，修正后的全选包 06.63.p0（SHA-256 `1ccb5e89…`）由 Git 源码编译和用工具包默认构建（环境中没有编译器）都逐字节复现，并已在机身上复测这三项及相关功能（见下表的照片裁切和 RAW 预拍）。README 示例的 04.07.p0（`e084a43b…`）与 06.63.p0 解码后只有 16 个字节不同，全部是版本号及随之变化的校验：目录中的模块文件名、固件版本页的指令、两处内部身份、EG 模块 CRC 和包体 CRC；包头的 SHA-1 随之变化。两条构建路径对两个版本号的结果相同。旧版本的证据见 [v0.4.0](validation-v0.4.0.md)、[v0.3.1](validation-v0.3.1.md) 和 [v0.2.0](validation-v0.2.0.md)。
 
@@ -25,6 +45,24 @@
 录像色彩见[色彩报告](log-colour-report.md)，当前限制见[已知问题](known-issues.md)，机器可读摘要见 [validation-summary.json](validation-summary.json)。
 
 ## English
+
+### v0.5.2
+
+The README example combines all four groups on Z8 C 3.11 as `04.09.p0`. It is 99,051,117 bytes with SHA-256 `4b024c88882546fb0d5632000673b28aa10b7d0cf6d07c0737e37f5fe7943d41`. The 28 differing bytes in the decoded package body relative to the camera-tested build are confined to the module name, build identifiers, version instructions and checksums.
+
+- **Builds.** All 15 selections passed independent package and identity checks. After moving the modules, all 29 compiled units retained their bytes, symbols and flags. All 15 packages matched the earlier builds at the same offline identity. Using the camera-tested version and tag reproduces that package exactly.
+- **Menus.** The emulator displayed About NFP for all groups in English and both Chinese scripts, using language fixtures for Chinese. All 14 partial selections cold-booted in English. We checked the build and tag, selected groups, credits and license, exited and reopened the page, then checked the stock Firmware version page. Each ran 61 steps with 10 screen checks.
+- **C120 on camera.** Starting at L on an ordinary NEF, the C120 processing page selected S and disabled L and M. The saved JPEG was 4128×2752. Returning to the ordinary NEF restored L.
+- **Desktop NEF compatibility.** Adobe DNG Converter 18.1.1 (2422) on macOS rejected four of eleven camera files, covering C120 HE and HE★ and physical 2.39:1 and 65:24 crops. All three 4:3 files (lossless, HE and HE★) converted with a DX default crop. All three uncropped FX samples retained their XMP framing. A C60 DX control converted correctly. LibRaw 0.23.0-Snapshot202611 unpacked all eleven files. This does not establish support in every LibRaw application or other Adobe products or versions.
+- **NX Studio 1.11.0 on macOS.** All 13 camera NEFs exported as 16-bit RGB TIFFs at the expected sizes, covering a C60 control, both C120 compression modes, three lossless physical crops and seven uncropped samples. All seven included FX image content outside the original framing. See [known issues](known-issues.md) for the initial preview stretch. Two NEFs shot with SDR HEIF exported too bright with HDR editing enabled. Disabling it restored normal brightness on both at the same exposure compensation.
+- **HLG on camera.** With SDR HEIF selected, standalone D-Lighting High processed one HLG source under RAW+HEIF and RAW-only. Both 5504×5504 outputs retained BT.2020 and HLG. The decoded image, previews and thumbnail matched the reference pixel for pixel.
+- **Earlier tests during this release cycle.** Camera checks included the six uncropped areas, return from high-speed capture, overlay preview and save, focus frames and interval-timer movies with RAW-only and SDR HEIF selected.
+
+Emulation covers boot and menu behaviour. It cannot establish recording or long-term stability for every selection. See [known issues](known-issues.md#english) for limits.
+
+### Validation through v0.5.1
+
+These earlier measurements retain the original builds and feature sets. The JPEG-only C60 and C120 results below refer to those older builds.
 
 The input is the original Z8 C 3.11 firmware obtained by the user, SHA-256 `d67413c2ede6b9ce8887175f20700bd9fbad2a973a4820968c45503d15d80d96`. The all-group package completed photo and menu tests on the camera. The 2.39:1 tracking-box coordinates, the C15/C30 Fn size display and the C60/C120 lossless option were corrected afterwards; compiling the Git source and running the toolkit's default build without a compiler both reproduce the corrected all-group package 06.63.p0 (SHA-256 `1ccb5e89…`) byte for byte, and the camera retested the three corrections and related functions with it (see Still crops and RAW pre-capture below). The README example 04.07.p0 (`e084a43b…`) and 06.63.p0 differ in only 16 decoded bytes, all of them the version and the checks that follow from it: the module file name in the directory, the firmware-version page instructions, two internal identity strings, the EG module CRC and the body CRC; the header SHA-1 changes with them. Both build paths give the same result for both versions. Evidence for earlier releases is in [v0.4.0](validation-v0.4.0.md), [v0.3.1](validation-v0.3.1.md) and [v0.2.0](validation-v0.2.0.md).
 

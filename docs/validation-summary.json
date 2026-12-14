@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "release": "v0.5.1",
+ "release": "v0.5.2",
  "platform": "macOS arm64",
  "input_sha256": "d67413c2ede6b9ce8887175f20700bd9fbad2a973a4820968c45503d15d80d96",
  "cases": [
@@ -10,7 +10,15 @@
    ],
    "independent_package_verification": "PASS",
    "bounded_startup": "PASS",
-   "startup": "emulator"
+   "startup": "emulator",
+   "about_nfp_emulator": {
+    "languages": [
+     "en"
+    ],
+    "result": "PASS",
+    "steps_per_run": 61,
+    "screen_checks_per_run": 10
+   }
   },
   {
    "features": [
@@ -18,7 +26,15 @@
    ],
    "independent_package_verification": "PASS",
    "bounded_startup": "PASS",
-   "startup": "emulator"
+   "startup": "emulator",
+   "about_nfp_emulator": {
+    "languages": [
+     "en"
+    ],
+    "result": "PASS",
+    "steps_per_run": 61,
+    "screen_checks_per_run": 10
+   }
   },
   {
    "features": [
@@ -27,7 +43,15 @@
    ],
    "independent_package_verification": "PASS",
    "bounded_startup": "PASS",
-   "startup": "emulator"
+   "startup": "emulator",
+   "about_nfp_emulator": {
+    "languages": [
+     "en"
+    ],
+    "result": "PASS",
+    "steps_per_run": 61,
+    "screen_checks_per_run": 10
+   }
   },
   {
    "features": [
@@ -35,7 +59,15 @@
    ],
    "independent_package_verification": "PASS",
    "bounded_startup": "PASS",
-   "startup": "emulator"
+   "startup": "emulator",
+   "about_nfp_emulator": {
+    "languages": [
+     "en"
+    ],
+    "result": "PASS",
+    "steps_per_run": 61,
+    "screen_checks_per_run": 10
+   }
   },
   {
    "features": [
@@ -44,7 +76,15 @@
    ],
    "independent_package_verification": "PASS",
    "bounded_startup": "PASS",
-   "startup": "emulator"
+   "startup": "emulator",
+   "about_nfp_emulator": {
+    "languages": [
+     "en"
+    ],
+    "result": "PASS",
+    "steps_per_run": 61,
+    "screen_checks_per_run": 10
+   }
   },
   {
    "features": [
@@ -53,7 +93,15 @@
    ],
    "independent_package_verification": "PASS",
    "bounded_startup": "PASS",
-   "startup": "emulator"
+   "startup": "emulator",
+   "about_nfp_emulator": {
+    "languages": [
+     "en"
+    ],
+    "result": "PASS",
+    "steps_per_run": 61,
+    "screen_checks_per_run": 10
+   }
   },
   {
    "features": [
@@ -63,7 +111,15 @@
    ],
    "independent_package_verification": "PASS",
    "bounded_startup": "PASS",
-   "startup": "emulator"
+   "startup": "emulator",
+   "about_nfp_emulator": {
+    "languages": [
+     "en"
+    ],
+    "result": "PASS",
+    "steps_per_run": 61,
+    "screen_checks_per_run": 10
+   }
   },
   {
    "features": [
@@ -71,7 +127,15 @@
    ],
    "independent_package_verification": "PASS",
    "bounded_startup": "PASS",
-   "startup": "emulator"
+   "startup": "emulator",
+   "about_nfp_emulator": {
+    "languages": [
+     "en"
+    ],
+    "result": "PASS",
+    "steps_per_run": 61,
+    "screen_checks_per_run": 10
+   }
   },
   {
    "features": [
@@ -80,7 +144,15 @@
    ],
    "independent_package_verification": "PASS",
    "bounded_startup": "PASS",
-   "startup": "emulator"
+   "startup": "emulator",
+   "about_nfp_emulator": {
+    "languages": [
+     "en"
+    ],
+    "result": "PASS",
+    "steps_per_run": 61,
+    "screen_checks_per_run": 10
+   }
   },
   {
    "features": [
@@ -89,7 +161,15 @@
    ],
    "independent_package_verification": "PASS",
    "bounded_startup": "PASS",
-   "startup": "emulator"
+   "startup": "emulator",
+   "about_nfp_emulator": {
+    "languages": [
+     "en"
+    ],
+    "result": "PASS",
+    "steps_per_run": 61,
+    "screen_checks_per_run": 10
+   }
   },
   {
    "features": [
@@ -99,7 +179,15 @@
    ],
    "independent_package_verification": "PASS",
    "bounded_startup": "PASS",
-   "startup": "emulator"
+   "startup": "emulator",
+   "about_nfp_emulator": {
+    "languages": [
+     "en"
+    ],
+    "result": "PASS",
+    "steps_per_run": 61,
+    "screen_checks_per_run": 10
+   }
   },
   {
    "features": [
@@ -108,7 +196,15 @@
    ],
    "independent_package_verification": "PASS",
    "bounded_startup": "PASS",
-   "startup": "emulator"
+   "startup": "emulator",
+   "about_nfp_emulator": {
+    "languages": [
+     "en"
+    ],
+    "result": "PASS",
+    "steps_per_run": 61,
+    "screen_checks_per_run": 10
+   }
   },
   {
    "features": [
@@ -118,7 +214,15 @@
    ],
    "independent_package_verification": "PASS",
    "bounded_startup": "PASS",
-   "startup": "emulator"
+   "startup": "emulator",
+   "about_nfp_emulator": {
+    "languages": [
+     "en"
+    ],
+    "result": "PASS",
+    "steps_per_run": 61,
+    "screen_checks_per_run": 10
+   }
   },
   {
    "features": [
@@ -128,7 +232,15 @@
    ],
    "independent_package_verification": "PASS",
    "bounded_startup": "PASS",
-   "startup": "emulator"
+   "startup": "emulator",
+   "about_nfp_emulator": {
+    "languages": [
+     "en"
+    ],
+    "result": "PASS",
+    "steps_per_run": 61,
+    "screen_checks_per_run": 10
+   }
   },
   {
    "features": [
@@ -139,22 +251,20 @@
    ],
    "independent_package_verification": "PASS",
    "bounded_startup": "PASS",
-   "startup": "camera"
+   "startup": "camera",
+   "about_nfp_emulator": {
+    "languages": [
+     "en",
+     "zh-Hans",
+     "zh-Hant"
+    ],
+    "result": "PASS",
+    "steps_per_run": 61,
+    "screen_checks_per_run": 10
+   }
   }
  ],
  "body": {
-  "current_full_selection": [
-   "2.39:1 RAW, RAW+HEIF, RAW+JPEG fine-star and HEIF L/M/S; 65:24 JPEG+NEF and SDR/HLG HEIF L/M/S",
-   "Fn image-area strip from FX and 65:24, i-menu selection and cancel",
-   "C15 FX pre-capture: 5 history and 15 burst frames, HE-star, lossless NEFs before and after",
-   "C30 DX RAW-only pre-capture with HE-star selected directly: 9 history and 30 burst frames, 5408x3608 RAW samples, about 29.9 fps; all 39 decoded",
-   "N-RAW 4.1K 3:2 30p for 3 min 05 s (5,556 frames) and 60p/100p/120p clips: frame counts match timecode, constant frame size, 1080p proxies decode in full with the same rate and count; in-camera playback and warm restart",
-   "Pixel-shift merge in the camera by the release candidate: four-shot NEFX byte-identical to the v0.4.0 merge of the same group; cropped and HE-star groups refused; MENU/OK touch bar",
-   "Checked on the camera: sRGB HIF playback colour after shooting and after restart, File format touch target, desqueeze edges/small viewfinder/subject boxes, ProRes star refresh and ProRes 422 help title, Log after bank switch and power cycle",
-   "C-mode JPEG fallback and HEIF restore",
-   "Adobe RGB JPEG with embedded Nikon ICC used by macOS ImageIO; 40 files from 32 exposures decoded",
-   "06.63.p0 retest after the fixes: 2.39:1 tracking, wide-area, subject and touch AF boxes; single-point AF at the four corners inside the 2.39:1 frame with the FX box size; C15/C30 RAW+JPEG pre-capture with 5 and 9 history frames, HE-star NEF and L fine JPEG, Fn size fixed at L with M/S grey also after power off/on and battery removal; lossless and L/M/S restored in single-frame shooting; C60/C120 JPEG-only bursts with 18 and 36 history frames as in stock"
-  ],
   "earlier_same_component_tests": [
    "4.1K 3:2 24/25/30p and 50p, 120/100/60p and 8.3K 3:2 30/25/24p on development builds",
    "SDR HEIF BT.601 10-bit files in macOS Preview, Windows 11 Photos, iPhone Photos and Xiaomi gallery",
@@ -167,10 +277,82 @@
    "4.1K 3:2 standby live view normal for several minutes at each of the seven frame rates (120/100/60/50/30/25/24p), with AF-area mode and subject-detection changes at 60p and 100p (before: very slow refresh at 120p, pink screen after restart)",
    "Touch tracking in auto-area AF during 4.1K 3:2 recording at 24p and 120p and a single-point touch at 120p: four clips, 5,973 frames; a 116 s 100p recording with AF-area mode changes and touch AF: 11,625 frames; main and proxy frame counts equal, proxies decoded in full",
    "Viewfinder playback of a 3:2 clip full width, smooth, no blocks; 16:9 clips play normally on the monitor and in the viewfinder with screen switching; 8K H.265 and 4K ProRes 422 LT clips from the same package decode in full; monitor auto-area AF box as tall as 16:9 and rows on the stock photo grid"
+  ],
+  "v050_full_selection": [
+   "2.39:1 RAW, RAW+HEIF, RAW+JPEG fine-star and HEIF L/M/S; 65:24 JPEG+NEF and SDR/HLG HEIF L/M/S",
+   "Fn image-area strip from FX and 65:24, i-menu selection and cancel",
+   "C15 FX pre-capture: 5 history and 15 burst frames, HE-star, lossless NEFs before and after",
+   "C30 DX RAW-only pre-capture with HE-star selected directly: 9 history and 30 burst frames, 5408x3608 RAW samples, about 29.9 fps; all 39 decoded",
+   "N-RAW 4.1K 3:2 30p for 3 min 05 s (5,556 frames) and 60p/100p/120p clips: frame counts match timecode, constant frame size, 1080p proxies decode in full with the same rate and count; in-camera playback and warm restart",
+   "Pixel-shift merge in the camera by the release candidate: four-shot NEFX byte-identical to the v0.4.0 merge of the same group; cropped and HE-star groups refused; MENU/OK touch bar",
+   "Checked on the camera: sRGB HIF playback colour after shooting and after restart, File format touch target, desqueeze edges/small viewfinder/subject boxes, ProRes star refresh and ProRes 422 help title, Log after bank switch and power cycle",
+   "C-mode JPEG fallback and HEIF restore",
+   "Adobe RGB JPEG with embedded Nikon ICC used by macOS ImageIO; 40 files from 32 exposures decoded",
+   "06.63.p0 retest after the fixes: 2.39:1 tracking, wide-area, subject and touch AF boxes; single-point AF at the four corners inside the 2.39:1 frame with the FX box size; C15/C30 RAW+JPEG pre-capture with 5 and 9 history frames, HE-star NEF and L fine JPEG, Fn size fixed at L with M/S grey also after power off/on and battery removal; lossless and L/M/S restored in single-frame shooting; C60/C120 JPEG-only bursts with 18 and 36 history frames as in stock"
+  ],
+  "current_full_selection": [
+   "C120 single processing at S, L/M unavailable, ordinary L restored (4128x2752 JPEG)",
+   "HLG D-Lighting High on the same NEF with SDR HEIF, RAW+HEIF and RAW only: 5504x5504 HLG, decoded main, previews and thumbnail match control"
   ]
  },
- "windows_firmware_smoke": "See Host checks workflow_dispatch for this release commit; Python 3.12 and 3.13, digest-verified release archive",
+ "windows_firmware_smoke": "Separate post-release CLI check on the release tag. GUI acceptance is separate.",
  "scope": [
   "Emulator start-up uses synthetic peripherals and the decrypted MAIN; firmware installation is not emulated"
- ]
+ ],
+ "reference": {
+  "version": "04.09",
+  "tag": "p0",
+  "sha256": "4b024c88882546fb0d5632000673b28aa10b7d0cf6d07c0737e37f5fe7943d41",
+  "decoded_body_different_bytes": 28
+ },
+ "camera_tested_reference": {
+  "version": "07.45",
+  "tag": "r3",
+  "sha256": "746e02960ae817e185aa7af5e3354b0e279077288762ace188a3b0ab0a235356"
+ },
+ "desktop_nef": {
+  "host": "macOS",
+  "converter": "Adobe DNG Converter 18.1.1 (2422)",
+  "samples": 11,
+  "converted": 7,
+  "conversion_failed": [
+   "C120 HE",
+   "C120 HE*",
+   "2.39:1 physical crop",
+   "65:24 physical crop"
+  ],
+  "wrong_default_crop": {
+   "area": "4:3",
+   "samples": 3,
+   "default_pixels": [
+    5392,
+    3592
+   ]
+  },
+  "uncropped_with_xmp": 3,
+  "control": "C60 DX HE",
+  "raw_unpacked": 11,
+  "libraw": "0.23.0-Snapshot202611",
+  "lightroom_and_camera_raw_tested": false,
+  "nx_studio": {
+   "host": "macOS",
+   "version": "1.11.0",
+   "expected_size_rgb16_tiffs": 13,
+   "c60_dx_control": 1,
+   "c120_4128x2752": [
+    "HE",
+    "HE*"
+   ],
+   "lossless_physical_crops": [
+    "4:3",
+    "2.39:1",
+    "65:24"
+   ],
+   "uncropped_fx_with_outside_content": 7,
+   "stretched_preview_observed": true,
+   "sdr_heif_dx_bright_exports": 2,
+   "sdr_heif_dx_hdr_off_rechecks": 2,
+   "sdr_heif_dx_brightness_recovered": 2
+  }
+ }
 }

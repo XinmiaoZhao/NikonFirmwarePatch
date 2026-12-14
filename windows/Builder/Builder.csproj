@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Z8</RootNamespace>
+    <Version>0.5.2</Version>
+    <AssemblyName>Z8.Builder</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\Z8.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\*.json" />
+    <ProjectReference Include="..\Backend\Backend.csproj" />
+    <EmbeddedResource Include="..\..\resources\gui-catalog.json" Link="Assets\gui-catalog.json" />
+    <Resource Include="Assets\Z8.ico;Assets\Z8.png" />
+    <InternalsVisibleTo Include="Integration" />
+  </ItemGroup>
+</Project>

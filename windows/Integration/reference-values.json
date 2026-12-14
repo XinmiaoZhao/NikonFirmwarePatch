@@ -1,0 +1,147 @@
+{
+  "purpose": "Offline reference only. Never place expected firmware hashes inside a delivered app.",
+  "stock": {
+    "id": "nikon-z8-c311-official",
+    "bytes": 99051117,
+    "sha256": "d67413c2ede6b9ce8887175f20700bd9fbad2a973a4820968c45503d15d80d96"
+  },
+  "smoke": {
+    "features": [
+      "video-recording",
+      "log-colour",
+      "still-photo-tools",
+      "raw-precapture"
+    ],
+    "version": "04.09",
+    "tag": "p0",
+    "expected_bin_sha256": "4b024c88882546fb0d5632000673b28aa10b7d0cf6d07c0737e37f5fe7943d41"
+  },
+  "offline_matrix": {
+    "version": "00.00",
+    "tag": "t0",
+    "cases": [
+      {
+        "mask": 1,
+        "features": [
+          "video-recording"
+        ],
+        "expected_bin_sha256": "7d8ea29f57bf04c60142a5af09001f441ae967e7c3ca575ead58aac8427ce388"
+      },
+      {
+        "mask": 2,
+        "features": [
+          "log-colour"
+        ],
+        "expected_bin_sha256": "8f0313e82ef5e6e9845f366a88781c3846525539280520206afaa67ff481c5cc"
+      },
+      {
+        "mask": 3,
+        "features": [
+          "video-recording",
+          "log-colour"
+        ],
+        "expected_bin_sha256": "d12bd9012f6fea50dca3efae1a83cf03ad8bd951e43d525ae2129a00e984a935"
+      },
+      {
+        "mask": 4,
+        "features": [
+          "still-photo-tools"
+        ],
+        "expected_bin_sha256": "d919e9a4008a72ca82fbe61eb366c7442a105933e2631f26a0c68309c06b7d98"
+      },
+      {
+        "mask": 5,
+        "features": [
+          "video-recording",
+          "still-photo-tools"
+        ],
+        "expected_bin_sha256": "939b89c0f7aba52d0bb360d26c9648db44e9236dd92d891119e2a42f546a0b9e"
+      },
+      {
+        "mask": 6,
+        "features": [
+          "log-colour",
+          "still-photo-tools"
+        ],
+        "expected_bin_sha256": "ccf10f6ff331f417b046b33f18142bf67f853a89be460351bf181657b7ccc54e"
+      },
+      {
+        "mask": 7,
+        "features": [
+          "video-recording",
+          "log-colour",
+          "still-photo-tools"
+        ],
+        "expected_bin_sha256": "f8293f05ffc6535009cdc22e7fdde3527077dacb5dc8f782b383d257c984d798"
+      },
+      {
+        "mask": 8,
+        "features": [
+          "raw-precapture"
+        ],
+        "expected_bin_sha256": "a23abdc15082617650f48acaa37ec639df14719196bdc26c8917f21636193aaa"
+      },
+      {
+        "mask": 9,
+        "features": [
+          "video-recording",
+          "raw-precapture"
+        ],
+        "expected_bin_sha256": "0a5b980c190424a6e6ca18689a021637b0ef705ed829cdd835311cce5f49a61c"
+      },
+      {
+        "mask": 10,
+        "features": [
+          "log-colour",
+          "raw-precapture"
+        ],
+        "expected_bin_sha256": "099c6abb6c634dd01020117cf7fbe865ab8670930e7ccd3e5568088a07a26af6"
+      },
+      {
+        "mask": 11,
+        "features": [
+          "video-recording",
+          "log-colour",
+          "raw-precapture"
+        ],
+        "expected_bin_sha256": "32c9583ab6c7bd8fa0cf4f343c9fb0793fddd4079a5773d891a0ce18a20bc498"
+      },
+      {
+        "mask": 12,
+        "features": [
+          "still-photo-tools",
+          "raw-precapture"
+        ],
+        "expected_bin_sha256": "d678e1fadb82e62f7032931a98a777dfc4b8ecb819d3650bb7fed6bda4a6edfc"
+      },
+      {
+        "mask": 13,
+        "features": [
+          "video-recording",
+          "still-photo-tools",
+          "raw-precapture"
+        ],
+        "expected_bin_sha256": "d29b6c21b8bffa84f35582f65b46958191b2993df3fec2ae34a0fcf428277b7a"
+      },
+      {
+        "mask": 14,
+        "features": [
+          "log-colour",
+          "still-photo-tools",
+          "raw-precapture"
+        ],
+        "expected_bin_sha256": "2fc2d4614c62f487435a2287ebab90799611b85ba2a137c4e2cb9fb91d52a669"
+      },
+      {
+        "mask": 15,
+        "features": [
+          "video-recording",
+          "log-colour",
+          "still-photo-tools",
+          "raw-precapture"
+        ],
+        "expected_bin_sha256": "38eefc9d0b79a465ffcdbd9862aee669fc1ddb957bf7360fc5a61f9774909e9a"
+      }
+    ]
+  }
+}

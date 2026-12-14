@@ -1,0 +1,227 @@
+{
+  "Unavailable": [
+    "Local toolkit unavailable. Building is disabled.",
+    "本地工具包不可用，已禁用构建。",
+    "本機工具包無法使用，已停用建置。"
+  ],
+  "MissingConfig": [
+    "Package path unavailable",
+    "随包路径不可用",
+    "隨附路徑無法使用"
+  ],
+  "Drop": [
+    "Drop Z_8_0311.bin here",
+    "将 Z_8_0311.bin 拖到这里",
+    "將 Z_8_0311.bin 拖到這裡"
+  ],
+  "Reveal": [
+    "Show in File Explorer",
+    "在资源管理器中显示",
+    "在檔案總管中顯示"
+  ],
+  "PreviewFiles": [
+    "File preview",
+    "文件预览",
+    "檔案預覽"
+  ],
+  "SystemNote": [
+    "Uses the Windows display language when supported. Other languages default to English.",
+    "跟随系统时使用 Windows 显示语言，未支持的语言默认使用英文。",
+    "跟隨系統時使用 Windows 顯示語言，未支援的語言預設使用英文。"
+  ],
+  "Motion": [
+    "Reduce motion",
+    "减少动态效果",
+    "減少動態效果"
+  ],
+  "CopyError": [
+    "Clipboard unavailable",
+    "剪贴板暂不可用",
+    "剪貼簿暫時無法使用"
+  ],
+  "VideoType": [
+    "Video file type",
+    "视频文件类型",
+    "短片檔案類型"
+  ],
+  "VideoSize": [
+    "Frame size/frame rate",
+    "画面尺寸/帧频",
+    "畫面大小/每秒幅數"
+  ],
+  "Quality": [
+    "Video quality",
+    "视频品质",
+    "短片品質"
+  ],
+  "Log": [
+    "Log settings",
+    "Log 设定",
+    "Log 設定"
+  ],
+  "Tone": [
+    "Tone mode",
+    "色调模式",
+    "色調模式"
+  ],
+  "Format": [
+    "File format",
+    "文件格式",
+    "檔案格式"
+  ],
+  "Crop": [
+    "Choose image area",
+    "选择影像区域",
+    "選擇影像區域"
+  ],
+  "Merge": [
+    "Pixel shift merge",
+    "像素变化合成",
+    "像素位移合成"
+  ],
+  "Burst": [
+    "Image quality",
+    "图像品质",
+    "影像品質"
+  ],
+  "PreviewAssist": [
+    "View assist",
+    "显示辅助",
+    "顯示輔助"
+  ],
+  "Desktop": [
+    "Desktop",
+    "桌面",
+    "桌面"
+  ],
+  "Illustration": [
+    "Illustration of camera operation. Menu wording may vary.",
+    "操作示意，菜单文字以相机为准。",
+    "操作示意，選單文字以相機為準。"
+  ],
+  "History": [
+    "{0} was used for another selection in this session. Choose a different version.",
+    "本次会话已用 {0} 构建过另一组功能，建议更换版本号。",
+    "本次工作階段已用 {0} 建置過另一組功能，建議更換版本號碼。"
+  ],
+  "QHigh": [
+    "High",
+    "高",
+    "高"
+  ],
+  "QFine": [
+    "Fine",
+    "精细",
+    "精細"
+  ],
+  "QNormal": [
+    "Normal",
+    "标准",
+    "標準"
+  ],
+  "QBasic": [
+    "Basic",
+    "基本",
+    "基本"
+  ],
+  "Offline": [
+    "Offline · Prebuilt",
+    "离线 · 预编译",
+    "離線 · 預先編譯"
+  ],
+  "SetupIssue": [
+    "Extract the entire ZIP again. Keep runtime and toolkit beside Z8.Builder.exe.",
+    "请重新完整解压 ZIP，确保 runtime 和 toolkit 与 Z8.Builder.exe 位于同一目录。",
+    "請重新完整解壓縮 ZIP，確保 runtime 和 toolkit 與 Z8.Builder.exe 位於同一目錄。"
+  ],
+  "Retry": [
+    "Check again",
+    "重新检查",
+    "重新檢查"
+  ],
+  "Skipped": [
+    "Not run",
+    "未执行",
+    "未執行"
+  ],
+  "DropNote": [
+    "Read-only check · One local .bin file",
+    "只读检查 · 单个本地 .bin 文件",
+    "唯讀檢查 · 單一本機 .bin 檔案"
+  ],
+  "BadInput": [
+    "Unable to validate this file.",
+    "无法验证这个文件。",
+    "無法驗證這個檔案。"
+  ],
+  "Existing": [
+    "Destination already exists. Choose another folder or identity.",
+    "目标已存在，请更换目录或版本标识。",
+    "目標已存在，請更換目錄或版本識別。"
+  ],
+  "Stopping": [
+    "Stopping processes and checking remaining files…",
+    "正在停止进程并检查残留文件…",
+    "正在停止處理程序並檢查殘留檔案…"
+  ],
+  "Clean": [
+    "No output from this run remains.",
+    "本次没有遗留输出文件。",
+    "本次沒有遺留輸出檔案。"
+  ],
+  "Residual": [
+    "Files remain. Do not install. Check these paths.",
+    "仍有文件残留，禁止安装。请检查以下路径。",
+    "仍有檔案殘留，禁止安裝。請檢查以下路徑。"
+  ],
+  "OutputLost": [
+    "The verified files are no longer available or have changed.",
+    "已核验文件已更改或无法读取。",
+    "已驗證檔案已變更或無法讀取。"
+  ],
+  "ReadyKit": [
+    "Local toolkit",
+    "本地工具包",
+    "本機工具包"
+  ],
+  "Completed": [
+    "All four checks passed",
+    "四项检查全部通过",
+    "四項檢查全部通過"
+  ],
+  "CommitChanges": [
+    "The request changed. Please confirm again.",
+    "构建参数已变更，请重新确认。",
+    "建置參數已變更，請重新確認。"
+  ],
+  "OpenError": [
+    "Unable to open the folder.",
+    "无法打开文件夹。",
+    "無法開啟資料夾。"
+  ],
+  "LocalOnly": [
+    "Choose a local fixed drive.",
+    "请选择本地固定磁盘。",
+    "請選擇本機固定磁碟。"
+  ],
+  "CleanupWarning": [
+    "Build verified. The temporary folder could not be removed.",
+    "已生成并核验成功，暂存目录未能清除。",
+    "已產生並驗證成功，暫存目錄無法清除。"
+  ],
+  "Unconfirmed": [
+    "Process exit unconfirmed. Building is blocked. Check the process and files before restarting.",
+    "尚未确认进程退出，构建已锁定。请检查进程与文件后再重启程序。",
+    "尚未確認處理程序結束，建置已鎖定。請檢查處理程序與檔案後再重新啟動。"
+  ],
+  "Deadline": [
+    "The operation timed out.",
+    "操作超时。",
+    "操作逾時。"
+  ],
+  "MotionSaveError": [
+    "Couldn’t save this setting. It will apply until you close the app.",
+    "无法保存此设置，本次使用仍然生效。",
+    "無法儲存此設定，本次使用仍然生效。"
+  ]
+}

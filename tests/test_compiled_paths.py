@@ -12,11 +12,11 @@ from unittest.mock import patch
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from z8patch import compiled
+from patches.z8patch import compiled
 from tools.check_release import TAG
 
-UNITS = ('precapture','pixelshift','pixelshift-af','opengate','anamorphic','h265','log','quality','shared','heif-format','heif-capture','heif-srgb','area-sizes','area-formula','framing-fixes')
-FOLDERS = {'precapture':'z8precapture/', 'pixelshift':'z8pixelshift/src/', 'pixelshift-af':'z8pixelshift/src/', 'opengate':'z8opengate/src/', 'anamorphic':'z8anamorphic/', 'h265':'z8h265/', 'log':'z8log/', 'quality':'z8quality/', 'shared':'z8patch/src/','heif-format':'z8heif/format/','heif-capture':'z8heif/capture/','heif-srgb':'z8heif/srgb/','area-sizes':'z8area/sizes/','area-formula':'z8area/formula/','framing-fixes':'z8opengate/fixes/'}
+UNITS = ('about','precapture','pixelshift','pixelshift-af','opengate','anamorphic','h265','log','quality','shared','heif-format','heif-capture','heif-srgb','area-sizes','area-formula','framing-fixes')
+FOLDERS = {'about':'patches/z8patch/about/','precapture':'patches/z8precapture/', 'pixelshift':'patches/z8pixelshift/src/', 'pixelshift-af':'patches/z8pixelshift/src/', 'opengate':'patches/z8opengate/src/', 'anamorphic':'patches/z8anamorphic/', 'h265':'patches/z8h265/', 'log':'patches/z8log/', 'quality':'patches/z8quality/', 'shared':'patches/z8patch/src/','heif-format':'patches/z8heif/format/','heif-capture':'patches/z8heif/capture/','heif-srgb':'patches/z8heif/srgb/','area-sizes':'patches/z8area/sizes/','area-formula':'patches/z8area/formula/','framing-fixes':'patches/z8opengate/fixes/'}
 
 
 class WindowsPathView:
@@ -51,23 +51,23 @@ class CompiledPathTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         # Independently specified manifest keys; no production path/hash helper is used.
         self.sources = {
-            'z8precapture/firmware.c': b'/* test fixture, not firmware */\r\n',
-            'z8precapture/crc32_table.inc': b'0, 1, 2,\n',
-            'z8pixelshift/src/ps8.c': b'/* pixel-shift fixture */\n',
-            'z8pixelshift/src/af_unit.c': b'/* AF fixture */\n',
-            'z8pixelshift/src/fixture.h': b'#define FIXTURE 1\n',
-            'z8opengate/src/d10_hooks.S': b'/* assembly fixture */\n',
-            'z8opengate/src/fixture.inc': b'/* include fixture */\n',
-            'z8anamorphic/src/hooks.S': b'/* geometry fixture */\n',
-            'z8h265/src/hooks.S': b'/* bitrate fixture */\n',
-            'z8h265/tiers.json': b'{}\n',
-            'z8log/src/hooks.S': b'/* log fixture */\n',
-            'z8log/data.json': b'{}\n',
-            'z8quality/src/hooks.S': b'/* star fixture */\n',
-            'z8quality/icons/fixture.png': b'fake png fixture\n',
-            'z8patch/src/shared.S': b'/* shared fixture */\n',
+            'patches/z8precapture/firmware.c': b'/* test fixture, not firmware */\r\n',
+            'patches/z8precapture/crc32_table.inc': b'0, 1, 2,\n',
+            'patches/z8pixelshift/src/ps8.c': b'/* pixel-shift fixture */\n',
+            'patches/z8pixelshift/src/af_unit.c': b'/* AF fixture */\n',
+            'patches/z8pixelshift/src/fixture.h': b'#define FIXTURE 1\n',
+            'patches/z8opengate/src/d10_hooks.S': b'/* assembly fixture */\n',
+            'patches/z8opengate/src/fixture.inc': b'/* include fixture */\n',
+            'patches/z8anamorphic/src/hooks.S': b'/* geometry fixture */\n',
+            'patches/z8h265/src/hooks.S': b'/* bitrate fixture */\n',
+            'patches/z8h265/tiers.json': b'{}\n',
+            'patches/z8log/src/hooks.S': b'/* log fixture */\n',
+            'patches/z8log/data.json': b'{}\n',
+            'patches/z8quality/src/hooks.S': b'/* star fixture */\n',
+            'patches/z8quality/icons/fixture.png': b'fake png fixture\n',
+            'patches/z8patch/src/shared.S': b'/* shared fixture */\n',
         }
-        for name in ('heif-format', 'heif-capture', 'heif-srgb', 'area-sizes', 'area-formula', 'framing-fixes'):
+        for name in ('about','heif-format', 'heif-capture', 'heif-srgb', 'area-sizes', 'area-formula', 'framing-fixes'):
             self.sources[FOLDERS[name]+'hooks.S'] = b'/* assembly fixture */\n'
         for name, raw in self.sources.items():
             target = self.root / name
@@ -123,7 +123,7 @@ class CompiledPathTests(unittest.TestCase):
                         compiler.assert_called_once_with(name, 'test-compiler')
 
     def test_source_byte_changes_are_rejected_before_compilation(self):
-        name = 'z8precapture/firmware.c'
+        name = 'patches/z8precapture/firmware.c'
         # CRLF -> LF is a byte change, even though paths are normalized.
         (self.root / name).write_bytes(self.sources[name].replace(b'\r\n', b'\n'))
         for label, root in self.roots():
@@ -134,8 +134,8 @@ class CompiledPathTests(unittest.TestCase):
                         compiled.load('precapture', mode)
 
     def test_missing_or_additional_source_is_rejected(self):
-        missing = self.root / 'z8precapture/firmware.c'
-        extra = self.root / 'z8precapture/unreviewed.h'
+        missing = self.root / 'patches/z8precapture/firmware.c'
+        extra = self.root / 'patches/z8precapture/unreviewed.h'
         for label, root in self.roots():
             with patch.object(compiled, 'ROOT', root):
                 for kind in ('missing', 'extra'):
@@ -149,7 +149,7 @@ class CompiledPathTests(unittest.TestCase):
                                 compiled.load('precapture')
                         finally:
                             if kind == 'missing':
-                                missing.write_bytes(self.sources['z8precapture/firmware.c'])
+                                missing.write_bytes(self.sources['patches/z8precapture/firmware.c'])
                             else:
                                 extra.unlink()
 

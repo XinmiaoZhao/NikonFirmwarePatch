@@ -1,23 +1,20 @@
-> 当前四组版本 v0.5.1 的机身测试范围见[验证记录](validation.md)。本文按功能列出实际限制。
+> 当前四组版本 v0.5.2 的机身测试范围见[验证记录](validation.md)。本文按功能列出实际限制。
 
 # 已知问题与功能限制 / Known issues and feature limits
 
-适用于基于官方 Nikon Z8 C 3.11 的当前四组版本 v0.5.1；历史公开版本限制保留具体版本号。以下列出当前实现中已确认的问题和明确的功能限制；操作方法见各功能指南，验证记录见[当前版本验证](validation.md)。
-
-## Windows 工具包修订
-
-原 v0.3.0 在 Windows 上构建预拍摄、像素位移或开放门时，可能报 `Compiled patch source does not match the reviewed recipe`，而 `--check` 仍通过。v0.3.0-r1 修复了路径分隔符比较。请重新解压完整修订工具包到新目录，使用原厂 C 3.11 输入和一个尚不存在的输出目录；无需修改配方或关闭哈希检查。`--check` 检查输入兼容性，不代表完整构建已验证。详见 [issue #12](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/12)。
+适用于基于官方 Nikon Z8 C 3.11 的当前四组版本 v0.5.2；历史公开版本限制保留具体版本号。以下列出当前实现中已确认的问题和明确的功能限制；操作方法见各功能指南，验证记录见[当前版本验证](validation.md)。
 
 ## RAW 连拍与预拍摄
 
-- **预拍支持 FX/DX、L、C15/C30、HE／HE★，不支持无损压缩。** C15/C30 中无损压缩选项禁用，普通拍照保存的无损按高效率★记录，回到普通拍照即恢复。C60/C120 RAW、HLG/HEIF 和副卡独立 JPEG 尺寸计划不支持。
+- **C120 NEF 在部分 Adobe 软件中可能无法打开。** Adobe DNG Converter 18.1.1 无法转换本次测试的 C120 高效率和高效率★原片。使用 Lightroom 或 Camera Raw 前，请先用样片确认。可用 NX Studio 1.11.0 将两种样片导出为 4128×2752 的 TIFF，或在安装照片工具的机身上进行单张 NEF 处理。重要拍摄建议选 RAW＋JPEG。
+- **C120 机内处理固定为 S。** 拍摄 C120 RAW 只需要 RAW 预拍摄。机内单张 NEF 处理还需要照片工具，输出为 4128×2752，L 和 M 不可选。普通照片保留原先的处理尺寸。
+- **预拍不支持无损压缩。** C15 和 C30 提供 FX/L 或 DX/L，C60 固定 DX/L，C120 固定 FX 视角 S。四档均支持 HE／HE★。普通拍摄的无损设置暂按 HE★ 记录，退出后恢复。高速画面捕捉不支持 HLG、HEIF 或副卡独立 JPEG 尺寸。
 - **近满卡处理仍按 JPEG 计划。** 剩余张数已计入 NEF 及普通 JPEG 品质，但拍摄准入、提交预留、自动溢出换卡和 r／缓冲显示仍沿用原厂高速 JPEG 计划；排队等待写入的 NEF 没有全部预留空间。显示张数不能作为可写 NEF 数量的保证。数据库拒绝登记时会尝试 JPEG 回退，包括 RAW-only 设置；每张目标卡都应留足空间。
-- **RAW 写卡积压会缩短连拍和预拍窗口。** RAW 帧缓冲保留到 NEF 写完，比原厂 JPEG 更早积压；连续短间隔拍摄时，可用帧数会减少。HE★ 比 HE 占用更多缓冲与卡空间。贡献者在 C30 FX 仅 RAW 下测得写卡约每秒 5–6 张，缓冲在 HE★ 约 66 张、HE 约 134 张后写满（[PR #50](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/50)）。
-- **停止文件会持续阻止额外 NEF 写入。** NEF 写入失败、写后找不到文件或超出默认 1.5 秒处理预算时，会尝试创建 `Z8PRESTP.BIN`。该文件存在期间，后续帧尝试回退 JPEG；重启不会清除它，主卡的停止状态还会影响副卡共享的 RAW 缓冲。处理方法见[停止文件指南](stop-file.md)。
-- **部分元数据缺失。** 生成的 NEF 缺少部分原厂镜头校正块（畸变与暗角）、灰度子图及 XMP 校正数据，Lightroom 等软件不能自动套用机内镜头校正（[#23](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/23)）。
-- **机内不能润饰预拍 NEF。** “润饰 › NEF (RAW) 处理”会提示无法编辑：生成的 NEF 头只有 3 个子 IFD，相机的读取器要求 6 个（[#27](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/27)）。
-- **系列回放显示异常。** 预拍连拍在回放中不能按系列正常显示；仅 RAW 时，元数据里的连拍起始文件类型写成 JPG（[#23](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/23)）。
-- **预拍沿用自己的格式与画幅。** 同时安装照片工具时，C15／C30 仍按 FX 或 DX 写 NEF／JPEG。C15 至 C120 中压缩照片使用 JPEG，HEIF 与新增画幅禁用。
+- **RAW 连拍长度受缓存和机内解码限制。** RAW 帧缓冲保留到 NEF 写完，缓存写满时连拍结束；预拍帧同样占用缓存，连续短间隔拍摄时可用帧数会减少。写 NEF 前，相机要把每帧压缩 RAW 再解码一次以生成预览，每秒约 245 MB，所以 FX 下 HE 每秒最多约 14 帧、HE★ 约 8.6 帧，更快的存储卡不能延长连拍。贡献者在 Z8 机身配 CFexpress 卡、仅 RAW 测得：C30 FX HE 约 184 张、HE★ 约 74 张，C15 FX HE★ 约 130 张，C60 DX HE★ 约 201 张（[PR #61](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/61)）。HE★ 比 HE 占用更多缓存与卡空间。
+- **NEF 写入失败后按连拍组处理。** 若 NEF 写入失败或写后找不到文件，同一系列后续帧可能仅保存 JPEG。等写入结束后检查两张卡，再开始新一组。v0.5.2 不创建也不读取 `Z8PRESTP.BIN`。 [旧版停止文件说明](stop-file.md)
+- **部分元数据仍缺失。** 预拍 NEF 有六个 SubIFD，包含镜头畸变、暗角校正等 NEFInfo 数据及 XMP。SubIFD3 使用均匀灰度图，不能提供普通照片的场景亮度分布。自定义色调曲线等元数据可能不完整。
+- **v0.5.1 及更早版本拍摄的预拍 NEF 仍不能机内处理。** 这些文件的子 IFD 不足六个，“润饰 › NEF (RAW) 处理”会提示无法编辑（[#23](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/23)、[#27](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/27)），请在电脑上处理。
+- **预拍沿用自己的格式与画幅。** 安装照片工具后，C15 至 C120 仍使用各自的画幅和尺寸，压缩照片使用 JPEG，HEIF、新增画幅和 RAW 不裁切均停用。
 
 详细设置与双卡规则见 [RAW／预拍摄指南](raw-precapture.md#简体中文)。
 
@@ -48,7 +45,9 @@
 
 ## SDR HEIF
 
+- **HLG 单项 D-Lighting 处理可能较慢。** 对 HLG 原片单独应用 D-Lighting 时，输出保留 HLG 色彩。请等写入完成再继续操作。
 - **选择 SDR HEIF 后，部分选项会变化。** 与原厂 HLG 一样，HDR 叠加和多重曝光禁用，照片菜单的延时视频固定为 H.265 10 位。改回 JPEG 即恢复。
+- **NX Studio 可能对 SDR 原片启用 HDR 调整。** 用 RAW＋SDR HEIF 拍摄的两张 DX 不裁切 NEF 在 NX Studio 1.11.0 中出现了这种情况，导出的 TIFF 也偏亮。处理这类 SDR 原片时，在“调整”中取消勾选“使用HDR进行调整”后再导出。两张样片的亮度均恢复正常。原生 HLG 照片请按输出需求选择。
 - **C15 至 C120 不能拍 HEIF。** 进入这些档位后，压缩照片临时改用 JPEG，HEIF 禁用；回到普通释放模式会恢复当前菜单库保存的偏好。
 - **HEIF 兼容性因软件而异。** 已在 macOS 预览、iPhone 照片、Windows 11 照片和小米 13 Ultra 相册中确认能打开、颜色正确；其他软件、设备和系统版本不保证能正常识别。各平台的适配做法见 [SDR HEIF 指南](sdr-heif.md#兼容性)。
 
@@ -56,6 +55,11 @@
 
 ## 照片裁切比例
 
+- **部分 Adobe 软件可能无法打开或正确裁切新增画幅的 NEF。** 关闭“RAW 不裁切”时，Adobe DNG Converter 18.1.1 无法转换实裁的 2.39:1 和 65:24（XPan）样片。4:3 可以转换，但 DNG 将默认裁切设为中央 5392×3592 的 DX 区域。NX Studio 1.11.0 能按实裁尺寸导出这三种画幅的无损压缩样片。若后期使用 Lightroom 或 Camera Raw，建议在普通拍摄时打开“RAW 不裁切”保留 FX 数据，并先试片。
+- **NX Studio 初始预览可能拉伸。** 打开非 3:2 的不裁切 NEF 时，主图可能把拍摄构图拉成 3:2，导航小窗仍保留原比例。调整曝光等 RAW 参数触发显影后，可看到完整 FX 画面。
+- **RAW 不裁切的叠加预览可能看不到全幅边缘。** 图像叠加按第一张的比例显示两张预览的共同区域，交换顺序可能改变预览。保存时使用全幅 RAW，结果可包含预览外的内容。
+- **配对看 NEF 的实际画幅。** 其他条件相同时，DX 不裁切 NEF 可以和 FX 或 4:3 不裁切 NEF 叠加，不能和实裁 DX NEF 配对。配套 JPEG／HEIF 的尺寸不决定配对。
+- **不同润饰项目的输出范围不同。** NEF 处理可以恢复 FX。单独应用 D-Lighting 时保留拍摄画幅，直接裁切则按所选框保存。
 - **刷入其他固件之前，先把图像区域改回 FX。** 原厂固件和不含照片工具的包没有新画幅的参数，取景可能反复重试或保持黑屏。
 - **高速画面捕捉中不能用新增画幅。** C15/C30 只能选 FX 和 DX；C60/C120 与原厂一样不能选择图像区域。
 - **软件显示的裁切名称可能不对。** 实际像素尺寸正确，但元数据借用了原厂已有的裁切代码：exiftool 把 4:3 显示为“5:4 Crop”，2.39:1 显示为“3:2 Crop”，65:24 显示为“2.8x Movie Crop”。
@@ -74,22 +78,19 @@
 
 ## English
 
-### Windows toolkit revision
-
-The original v0.3.0 can reject pre-capture, pixel-shift or open-gate builds on Windows with `Compiled patch source does not match the reviewed recipe`, even when `--check` passes. v0.3.0-r1 fixes path-separator comparison. Extract the complete revised toolkit into a fresh directory and build from official C 3.11 into a new output directory. Keep the recipes and hash checks intact. `--check` validates input compatibility; it is not a complete build check. See [issue #12](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/12).
-
-Applies to the current four-group release, v0.5.1, built from official Nikon Z8 C 3.11. Historical limitations name their affected releases.
+Applies to the current four-group release, v0.5.2, built from official Nikon Z8 C 3.11. Historical limitations name their affected releases.
 
 ### RAW capture and pre-capture
 
-- Pre-capture supports FX/DX, L, C15/C30 and HE/HE★, not lossless compression. C15/C30 disable the lossless option; a lossless setting saved for ordinary shooting is recorded as HE★ there and restored afterwards. C60/C120 RAW, HLG/HEIF and separately sized secondary JPEG plans are not supported.
+- **Some Adobe software may not open C120 NEFs.** Adobe DNG Converter 18.1.1 failed to convert the C120 HE and HE★ samples. Test your version of Lightroom or Camera Raw before a shoot. NX Studio 1.11.0 rendered both samples and exported 4128×2752 TIFFs. You can also process individual NEFs in the camera with Still-photo tools. Consider RAW+JPEG for important shoots.
+- **C120 processing is fixed at S.** RAW pre-capture alone records C120 NEFs. Include Still-photo tools to process them individually at 4128×2752. L and M are disabled. Other NEFs retain their previous size setting.
+- Pre-capture supports HE and HE★. C15/C30 offer FX/L or DX/L, C60 uses DX/L and C120 uses S with the FX field of view. A saved lossless setting uses HE★ until ordinary shooting resumes. HLG, HEIF and separate secondary JPEG sizes are unavailable.
 - Admission, reservations, overflow switching and r/buffer display retain the stock JPEG plan, although the remaining-shot estimate includes NEF and ordinary JPEG quality. Queued NEFs are not all reserved. Database refusal attempts JPEG fallback even for RAW-only. Keep space on each destination card; the displayed count is not a guaranteed NEF capacity.
-- RAW buffers remain occupied until NEF writing finishes. Write backlog reduces available burst/history frames; HE★ uses more memory and card space than HE. A contributor measured about 5–6 NEFs written per second at C30 FX RAW only, with the buffer full after about 66 (HE★) or 134 (HE) frames ([PR #50](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/50)).
-- Failed, missing or over-budget NEF writes attempt to create `Z8PRESTP.BIN`. Its presence blocks further extra NEFs and prompts JPEG fallback; restarting does not clear it. A primary-card stop also affects the shared secondary RAW buffer. See the [stop-file guide](stop-file.md#english-summary).
-- Some lens-correction blocks (distortion and vignetting), a grayscale subimage and XMP correction metadata are absent, so applications such as Lightroom cannot apply the in-camera lens corrections ([#23](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/23)).
-- Retouch › NEF (RAW) processing refuses pre-capture NEFs: their header has three sub-IFDs and the camera's reader requires six ([#27](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/27)).
-- Series playback does not group pre-capture bursts correctly; with RAW only, the burst-start file type in the metadata reads JPG ([#23](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/23)).
-- With the still-photo tools installed, C15/C30 still writes NEF/JPEG in FX or DX. C15 through C120 use JPEG for compressed photos and disable HEIF and the added image areas.
+- RAW burst length is limited by the buffer and the in-camera decode. RAW buffers remain occupied until NEF writing finishes, and a burst ends when the buffer is full; pre-release frames count against it, and short intervals between bursts leave fewer frames. Before a NEF is written, the camera decodes each frame's compressed RAW once more for the previews, at about 245 MB per second, so in FX HE reaches at most about 14 frames per second and HE★ about 8.6; a faster card does not lengthen bursts. A contributor measured on a Z8 with a CFexpress card, RAW-only: C30 FX HE about 184 frames and HE★ about 74, C15 FX HE★ about 130, C60 DX HE★ about 201 ([PR #61](https://github.com/XinmiaoZhao/NikonFirmwarePatch/pull/61)). HE★ uses more memory and card space than HE.
+- After a failed or missing NEF write, later frames in that burst may be JPEG only. Wait for writes to finish and check both cards before starting another burst. v0.5.2 neither creates nor reads `Z8PRESTP.BIN`. [Legacy stop file](stop-file.md)
+- Pre-capture NEFs have six SubIFDs and include XMP and NEFInfo records for distortion and vignetting. The neutral SubIFD3 map lacks the scene brightness distribution of an ordinary exposure. Some metadata, including custom tone curves, can be incomplete.
+- Pre-capture NEFs recorded with v0.5.1 or earlier still cannot be processed in camera: they have fewer than six sub-IFDs, and Retouch › NEF (RAW) processing reports that they cannot be edited ([#23](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/23), [#27](https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/27)). Process them on a computer.
+- With Still-photo tools installed, C15 through C120 keep their own sizes and use JPEG for compressed photos. HEIF, the added crops and Uncropped RAW are disabled.
 
 ### Log and desqueeze
 
@@ -114,7 +115,9 @@ Applies to the current four-group release, v0.5.1, built from official Nikon Z8 
 
 ### SDR HEIF
 
+- **Standalone D-Lighting can take time on HLG files.** Output retains HLG colour. Wait for the camera to finish saving before continuing.
 - With SDR HEIF selected, HDR overlay and multiple exposure are disabled and the photo menu's time-lapse movie is fixed to H.265 10-bit, as with stock HLG. Selecting JPEG restores them.
+- **NX Studio may enable HDR editing for an SDR NEF.** This occurred in NX Studio 1.11.0 with two uncropped DX NEFs shot in RAW+SDR HEIF. The exported TIFFs also looked too bright. Turning off HDR editing in the Adjustments tab before exporting restored normal brightness on both SDR samples. For native HLG, choose the range appropriate to your output.
 - C15 through C120 cannot shoot HEIF. These modes use JPEG for compressed photos and disable HEIF; an ordinary release mode restores the active bank’s saved preference.
 - HEIF support varies by application. The files are confirmed to open with correct colour in macOS Preview, iPhone Photos, Windows 11 Photos and the Xiaomi 13 Ultra gallery; other applications, devices and system versions may not read them correctly. See the [SDR HEIF guide](sdr-heif.md#compatibility) for how each platform is handled.
 
@@ -122,6 +125,11 @@ See the [SDR HEIF guide](sdr-heif.md).
 
 ### Still crop ratios
 
+- **Some Adobe software may reject NEFs or show the wrong crop.** With Uncropped RAW off, Adobe DNG Converter 18.1.1 could not convert the 2.39:1 or 65:24 (XPan) samples. It converted 4:3 but set the default crop to the central 5392×3592 DX area. NX Studio 1.11.0 exported the lossless samples at the correct sizes for all three physical crops. For a Lightroom or Camera Raw workflow, try enabling Uncropped RAW in ordinary shooting to retain FX data and test a sample first.
+- **The initial preview in NX Studio may look stretched.** For an uncropped NEF framed at a ratio other than 3:2, the main preview may stretch the composition to 3:2 while the navigator keeps the original proportions. A RAW adjustment such as exposure compensation renders the full FX frame.
+- **An overlay preview may omit the edges of an uncropped NEF.** The preview uses the common area at the aspect ratio of the first image. Reversing the order can change the preview. The saved overlay uses the full RAW frame and may include more of the scene.
+- **Pairing uses the actual RAW image area.** Subject to the other pairing rules, an uncropped DX NEF can pair with an FX or uncropped 4:3 NEF, but not a physically cropped DX NEF. The size of a companion JPEG or HEIF does not decide eligibility.
+- **Retouch operations use different areas.** NEF processing can recover the FX frame. Standalone D-Lighting retains the shooting area. Trim saves the selected rectangle.
 - Return the image area to FX before installing other firmware. Stock firmware and packages without the still-photo tools lack the parameters for the new areas; live view can keep retrying or stay black.
 - The added areas are not available in high-speed frame capture. C15/C30 offer only FX and DX; at C60/C120 Choose image area is unavailable, as on the stock camera.
 - Pixel dimensions are correct, but the metadata reuses existing stock crop codes: exiftool shows 4:3 as "5:4 Crop", 2.39:1 as "3:2 Crop" and 65:24 as "2.8x Movie Crop".

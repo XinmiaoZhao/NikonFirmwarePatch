@@ -4,7 +4,7 @@ import argparse,hashlib,json,re,subprocess,sys,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from tools.check_release import SOURCE_FILES,REPOSITORY_FILES,LUT_FILES,LUT_SUFFIX,MANIFEST,TAG,check_release,check_lut,need
-from z8patch.compiled import compile_unit
+from patches.z8patch.compiled import compile_unit
 
 def git(*args):return subprocess.check_output(['git','-C',str(ROOT),*args])
 def write_zip(target,prefix,files):

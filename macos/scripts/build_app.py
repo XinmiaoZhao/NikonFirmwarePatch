@@ -57,7 +57,7 @@ def run(*cmd, **kw):
 
 def toolkit_member(name):
     """Members the app needs to check, build and verify; documents, tests and tools are not bundled."""
-    return name in RUNTIME_TOP or name.startswith('resources/') or re.match(r'z8[a-z0-9]+/', name) is not None
+    return name in RUNTIME_TOP or name == 'patches/__init__.py' or name.startswith('resources/') or re.match(r'patches/z8[a-z0-9]+/', name) is not None
 
 
 def fetch(spec, given, cache):
@@ -90,7 +90,7 @@ def extract_toolkit(archive, dest):
     for name in names[:-1]:
         need(sha256(dest / name) == record['files'][name]['sha256'], 'Extracted member differs: ' + name)
     need('resources/gui-catalog.json' in names, 'Toolkit has no resources/gui-catalog.json')
-    packages = {n.split('/')[0] for n in record['files'] if n.startswith('z8') and '/' in n}
+    packages = {n.rsplit('/', 1)[0] for n in record['files'] if n.startswith('patches/z8') and n.endswith('/__init__.py')}
     need(packages and all(any(n.startswith(p + '/') for n in names) for p in packages), 'A z8 package is missing from the app')
     return record, len(names)
 

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Z8.Backend</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(ReleaseIdentity)" Link="BuildIdentity.g.cs" Condition="'$(ReleaseIdentity)'!=''" />
+    <EmbeddedResource Include="runtime-lock.json" LogicalName="Z8.Runtime" />
+    <InternalsVisibleTo Include="Integration" />
+  </ItemGroup>
+</Project>

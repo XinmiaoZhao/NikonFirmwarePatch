@@ -16,10 +16,11 @@ enum SelfTest {
         var ok = status.ok && parsed != nil
         if let layout, status.ok {
             let help = runBlocking(layout.python, ToolkitLayout.pythonFlags + [layout.script("patch.py").path, "--help"])
-            // Import every bundled module, not only those patch.py imports at start-up.
+            // Exercise the lazy Fraction import used when composing a photo-area selection.
             let modules = toolkitModules(layout.toolkit)
             let imports = runBlocking(layout.python, ToolkitLayout.pythonFlags + ["-c",
-                "import importlib, sys; sys.path.insert(0, sys.argv[1]); [importlib.import_module(m) for m in sys.argv[2:]]",
+                "import importlib, sys; sys.path.insert(0, sys.argv[1]); [importlib.import_module(m) for m in sys.argv[2:]]; " +
+                "from patches.z8area.playback_wide import nav_fit; sys.exit(int(nav_fit(4, 3, 640, 480, False) != (640, 480)))",
                 layout.toolkit.path] + modules)
             report["modules_imported"] = imports.status == 0 ? modules.count : 0
             if imports.status != 0 { report["import_stderr"] = imports.stderr }
@@ -39,13 +40,13 @@ enum SelfTest {
     /// `features`, `verify` and every module under the z8 packages, as dotted names.
     static func toolkitModules(_ root: URL) -> [String] {
         var names = ["features", "verify"]
-        let fm = FileManager.default
-        for dir in ((try? fm.contentsOfDirectory(atPath: root.path)) ?? []).sorted() where dir.hasPrefix("z8") {
-            guard let walker = fm.enumerator(atPath: root.appendingPathComponent(dir).path) else { continue }
-            for case let rel as String in walker where rel.hasSuffix(".py") {
-                let parts = (dir + "/" + rel).dropLast(3).split(separator: "/").map(String.init)
-                names.append((parts.last == "__init__" ? parts.dropLast() : parts[...]).joined(separator: "."))
-            }
+        let patches = root.appendingPathComponent("patches", isDirectory: true)
+        guard let walker = FileManager.default.enumerator(atPath: patches.path) else { return [] }
+        for case let rel as String in walker where rel.hasSuffix(".py") {
+            let path = "patches/" + rel
+            guard Toolkit.isRuntimeMember(path) else { continue }
+            let parts = path.dropLast(3).split(separator: "/").map(String.init)
+            names.append((parts.last == "__init__" ? parts.dropLast() : parts[...]).joined(separator: "."))
         }
         return names.sorted()
     }

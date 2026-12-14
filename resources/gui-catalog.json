@@ -1,73 +1,73 @@
 {
   "schema": 2,
-  "about": "Text in en, zh-Hans and zh-Hant shown by the macOS app (macos/). Update together with docs/; tests/validate_gui_catalog.py checks languages, feature ids, limit sources and links.",
+  "about": "Shared feature descriptions, limits and guide captions for macOS and Windows. Keep in sync with docs/.",
   "features": [
     {
       "id": "video-recording",
       "name": {
         "en": "Video Recording",
-        "zh-Hans": "视频录制",
-        "zh-Hant": "短片錄製"
+        "zh-Hans": "\u89c6\u9891\u5f55\u5236",
+        "zh-Hant": "\u77ed\u7247\u9304\u88fd"
       },
       "summary": {
         "en": "N-RAW 3:2 at 8.3K up to 30p and 4.1K up to 120p, N-RAW tiers, desqueeze, ProRes and H.265 grades",
-        "zh-Hans": "N-RAW 3:2（8.3K 最高 30p、4.1K 最高 120p）、N-RAW 四档、反挤压、ProRes 与 H.265 档位",
-        "zh-Hant": "N-RAW 3:2（8.3K 最高 30p、4.1K 最高 120p）、N-RAW 四檔、拉伸顯示、ProRes 與 H.265 檔位"
+        "zh-Hans": "N-RAW 3:2\uff088.3K \u6700\u9ad8 30p\u30014.1K \u6700\u9ad8 120p\uff09\u3001N-RAW \u56db\u6863\u3001\u53cd\u6324\u538b\u3001ProRes \u4e0e H.265 \u6863\u4f4d",
+        "zh-Hant": "N-RAW 3:2\uff088.3K \u6700\u9ad8 30p\u30014.1K \u6700\u9ad8 120p\uff09\u3001N-RAW \u56db\u6a94\u3001\u62c9\u4f38\u986f\u793a\u3001ProRes \u8207 H.265 \u6a94\u4f4d"
       },
       "intro": {
-        "en": "Adds N-RAW 12-bit 3:2 as its own video file type with a ten-entry frame size list: 8.3K 30/25/24p (8256×5504) and, new in v0.5.0, 4.1K at 120/100/60/50/30/25/24p (4128×2752). 4.1K 30/25/24p is oversampled 2:1 from the full 8280×5520 readout; 50p and faster are read out at 4.1K directly. N-RAW gets High/Fine/Normal/Basic tiers and anamorphic desqueeze; ProRes adds HQ/422/LT/Proxy and H.265 five bitrates at 100–20% of stock. Settings are stored per movie shooting bank.",
-        "zh-Hans": "新增独立的视频文件类型 N-RAW 12位 3:2，并带专用的 10 项画面尺寸列表：8.3K 30/25/24p（8256×5504），以及 v0.5.0 新增的 4.1K 120/100/60/50/30/25/24p（4128×2752）。4.1K 30/25/24p 由 8280×5520 全幅读出按 2:1 过采样得到；50p 及以上直接以 4.1K 读出。N-RAW 提供 High／Fine／Normal／Basic 四档与反挤压显示；ProRes 增加 HQ／422／LT／Proxy，H.265 增加原厂码率 100%–20% 五档。设置按视频拍摄菜单库保存。",
-        "zh-Hant": "新增獨立的短片檔案類型 N-RAW 12-bit 3:2，並附專用的 10 項畫面大小清單：8.3K 30/25/24p（8256×5504），以及 v0.5.0 新增的 4.1K 120/100/60/50/30/25/24p（4128×2752）。4.1K 30/25/24p 由 8280×5520 全幅讀出依 2:1 超取樣而得；50p 以上直接以 4.1K 讀出。N-RAW 提供 High／Fine／Normal／Basic 四檔與變形鏡頭拉伸顯示；ProRes 增加 HQ／422／LT／Proxy，H.265 增加原廠位元速率 100%–20% 五檔。設定依短片記錄選單庫儲存。"
+        "en": "N-RAW 12-bit 3:2 offers 8.3K at 30/25/24p and 4.1K at 120/100/60/50/30/25/24p. 4.1K uses oversampled full-frame readout through 30p and direct readout from 50p. Choose four N-RAW qualities, four ProRes profiles or five H.265 bitrates. Desqueeze applies to live view and playback. Settings follow the movie shooting bank.",
+        "zh-Hans": "N-RAW 12 \u4f4d 3:2 \u63d0\u4f9b 8.3K\uff0830\uff0f25\uff0f24p\uff09\u548c 4.1K\uff08120\uff0f100\uff0f60\uff0f50\uff0f30\uff0f25\uff0f24p\uff09\u30024.1K \u5728 30p \u53ca\u4ee5\u4e0b\u7531\u5168\u5e45\u8fc7\u91c7\u6837\uff0c50p \u8d77\u76f4\u63a5\u8bfb\u51fa\u3002\u53ef\u9009\u62e9\u56db\u6863 N-RAW \u54c1\u8d28\u3001\u56db\u6863 ProRes \u548c\u4e94\u6863 H.265 \u7801\u7387\u3002\u53cd\u6324\u538b\u7528\u4e8e\u53d6\u666f\u4e0e\u56de\u653e\u3002\u8bbe\u7f6e\u6309\u89c6\u9891\u62cd\u6444\u83dc\u5355\u5e93\u4fdd\u5b58\u3002",
+        "zh-Hant": "N-RAW 12 \u4f4d\u5143 3:2 \u63d0\u4f9b 8.3K\uff0830\uff0f25\uff0f24p\uff09\u548c 4.1K\uff08120\uff0f100\uff0f60\uff0f50\uff0f30\uff0f25\uff0f24p\uff09\u30024.1K \u5728 30p \u53ca\u4ee5\u4e0b\u7531\u5168\u5e45\u904e\u5ea6\u53d6\u6a23\uff0c50p \u8d77\u76f4\u63a5\u8b80\u53d6\u3002\u53ef\u9078\u64c7\u56db\u6a94 N-RAW \u54c1\u8cea\u3001\u56db\u6a94 ProRes \u53ca\u4e94\u6a94 H.265 \u4f4d\u5143\u901f\u7387\u3002\u62c9\u4f38\u986f\u793a\u7528\u65bc\u53d6\u666f\u8207\u91cd\u64ad\u3002\u8a2d\u5b9a\u6309\u77ed\u7247\u62cd\u651d\u9078\u55ae\u5eab\u5132\u5b58\u3002"
       },
       "includes": [
         {
-          "en": "N-RAW 3:2 file type: 8.3K 30/25/24p, 4.1K 120–24p",
-          "zh-Hans": "N-RAW 3:2 文件类型：8.3K 30／25／24p，4.1K 120p–24p",
-          "zh-Hant": "N-RAW 3:2 檔案類型：8.3K 30／25／24p，4.1K 120p–24p"
+          "en": "N-RAW 3:2 file type: 8.3K 30/25/24p, 4.1K 120\u201324p",
+          "zh-Hans": "N-RAW 3:2 \u6587\u4ef6\u7c7b\u578b\uff1a8.3K 30\uff0f25\uff0f24p\uff0c4.1K 120p\u201324p",
+          "zh-Hant": "N-RAW 3:2 \u6a94\u6848\u985e\u578b\uff1a8.3K 30\uff0f25\uff0f24p\uff0c4.1K 120p\u201324p"
         },
         {
           "en": "4.1K 3:2 30/25/24p oversampled from the full readout",
-          "zh-Hans": "4.1K 3:2 30／25／24p 由全幅读出过采样",
-          "zh-Hant": "4.1K 3:2 30／25／24p 由全幅讀出超取樣"
+          "zh-Hans": "4.1K 3:2 30\uff0f25\uff0f24p \u7531\u5168\u5e45\u8bfb\u51fa\u8fc7\u91c7\u6837",
+          "zh-Hant": "4.1K 3:2 30\uff0f25\uff0f24p \u7531\u5168\u5e45\u8b80\u51fa\u8d85\u53d6\u6a23"
         },
         {
           "en": "N-RAW tiers: High / Fine / Normal / Basic",
-          "zh-Hans": "N-RAW 四档：High／Fine／Normal／Basic",
-          "zh-Hant": "N-RAW 四檔：High／Fine／Normal／Basic"
+          "zh-Hans": "N-RAW \u56db\u6863\uff1aHigh\uff0fFine\uff0fNormal\uff0fBasic",
+          "zh-Hant": "N-RAW \u56db\u6a94\uff1aHigh\uff0fFine\uff0fNormal\uff0fBasic"
         },
         {
-          "en": "Desqueeze: Off plus seven factors, 1.25×–2.00×",
-          "zh-Hans": "反挤压：关闭及 1.25×–2.00× 七档倍率",
-          "zh-Hant": "拉伸顯示：關閉及 1.25×–2.00× 七檔倍率"
+          "en": "Desqueeze: Off plus seven factors, 1.25\u00d7\u20132.00\u00d7",
+          "zh-Hans": "\u53cd\u6324\u538b\uff1a\u5173\u95ed\u53ca 1.25\u00d7\u20132.00\u00d7 \u4e03\u6863\u500d\u7387",
+          "zh-Hant": "\u62c9\u4f38\u986f\u793a\uff1a\u95dc\u9589\u53ca 1.25\u00d7\u20132.00\u00d7 \u4e03\u6a94\u500d\u7387"
         },
         {
           "en": "ProRes HQ / 422 / LT / Proxy, starred HQ",
-          "zh-Hans": "ProRes HQ／422／LT／Proxy，HQ 带星标",
-          "zh-Hant": "ProRes HQ／422／LT／Proxy，HQ 附星號"
+          "zh-Hans": "ProRes HQ\uff0f422\uff0fLT\uff0fProxy\uff0cHQ \u5e26\u661f\u6807",
+          "zh-Hant": "ProRes HQ\uff0f422\uff0fLT\uff0fProxy\uff0cHQ \u9644\u661f\u865f"
         },
         {
           "en": "H.265 at 100 / 60 / 45 / 30 / 20%, starred 100%",
-          "zh-Hans": "H.265 100／60／45／30／20% 五档码率，100% 带星标",
-          "zh-Hant": "H.265 100／60／45／30／20% 五檔位元速率，100% 附星號"
+          "zh-Hans": "H.265 100\uff0f60\uff0f45\uff0f30\uff0f20% \u4e94\u6863\u7801\u7387\uff0c100% \u5e26\u661f\u6807",
+          "zh-Hant": "H.265 100\uff0f60\uff0f45\uff0f30\uff0f20% \u4e94\u6a94\u4f4d\u5143\u901f\u7387\uff0c100% \u9644\u661f\u865f"
         }
       ],
       "camera_entry": {
-        "en": "Video file type · Frame size/frame rate · Video quality (N-RAW / ProRes / H.265) · Anamorphic desqueeze",
-        "zh-Hans": "视频文件类型 · 画面尺寸/帧频 · 视频品质(N-RAW／ProRes／H.265) · 反挤压",
-        "zh-Hant": "短片檔案類型 · 畫面大小/每秒幅數 · 短片品質(N-RAW／ProRes／H.265) · 變形鏡頭拉伸顯示"
+        "en": "Video file type \u00b7 Frame size/frame rate \u00b7 Video quality (N-RAW / ProRes / H.265) \u00b7 Anamorphic desqueeze",
+        "zh-Hans": "\u89c6\u9891\u6587\u4ef6\u7c7b\u578b \u00b7 \u753b\u9762\u5c3a\u5bf8/\u5e27\u9891 \u00b7 \u89c6\u9891\u54c1\u8d28(N-RAW\uff0fProRes\uff0fH.265) \u00b7 \u53cd\u6324\u538b",
+        "zh-Hant": "\u77ed\u7247\u6a94\u6848\u985e\u578b \u00b7 \u756b\u9762\u5927\u5c0f/\u6bcf\u79d2\u5e45\u6578 \u00b7 \u77ed\u7247\u54c1\u8cea(N-RAW\uff0fProRes\uff0fH.265) \u00b7 \u8b8a\u5f62\u93e1\u982d\u62c9\u4f38\u986f\u793a"
       },
       "limits": [
         {
           "level": "caution",
           "title": {
             "en": "3:2 is N-RAW only and set in the menu",
-            "zh-Hans": "3:2 只限 N-RAW，须在菜单中切换",
-            "zh-Hant": "3:2 僅限 N-RAW，須在選單中切換"
+            "zh-Hans": "3:2 \u53ea\u9650 N-RAW\uff0c\u987b\u5728\u83dc\u5355\u4e2d\u5207\u6362",
+            "zh-Hant": "3:2 \u50c5\u9650 N-RAW\uff0c\u9808\u5728\u9078\u55ae\u4e2d\u5207\u63db"
           },
           "detail": {
             "en": "8.3K 3:2 stops at 30p; ProRes and H.265 stay 16:9. The i menu has no file type item, so switch to N-RAW 3:2 in the video recording menu.",
-            "zh-Hans": "8.3K 3:2 最高 30p；ProRes 与 H.265 仍为 16:9。i 菜单没有文件类型项，需在视频拍摄菜单切到 N-RAW 3:2。",
-            "zh-Hant": "8.3K 3:2 最高 30p；ProRes 與 H.265 仍為 16:9。i 選單沒有檔案類型項目，需在短片記錄選單切換到 N-RAW 3:2。"
+            "zh-Hans": "8.3K 3:2 \u6700\u9ad8 30p\uff1bProRes \u4e0e H.265 \u4ecd\u4e3a 16:9\u3002i \u83dc\u5355\u6ca1\u6709\u6587\u4ef6\u7c7b\u578b\u9879\uff0c\u9700\u5728\u89c6\u9891\u62cd\u6444\u83dc\u5355\u5207\u5230 N-RAW 3:2\u3002",
+            "zh-Hant": "8.3K 3:2 \u6700\u9ad8 30p\uff1bProRes \u8207 H.265 \u4ecd\u70ba 16:9\u3002i \u9078\u55ae\u6c92\u6709\u6a94\u6848\u985e\u578b\u9805\u76ee\uff0c\u9700\u5728\u77ed\u7247\u8a18\u9304\u9078\u55ae\u5207\u63db\u5230 N-RAW 3:2\u3002"
           },
           "source": {
             "path": "docs/opengate-nraw.md",
@@ -78,119 +78,119 @@
           "level": "caution",
           "title": {
             "en": "Lower tiers lose fine detail",
-            "zh-Hans": "低码率档位会损失细节",
-            "zh-Hant": "低位元速率檔位會損失細節"
+            "zh-Hans": "\u4f4e\u7801\u7387\u6863\u4f4d\u4f1a\u635f\u5931\u7ec6\u8282",
+            "zh-Hant": "\u4f4e\u4f4d\u5143\u901f\u7387\u6a94\u4f4d\u6703\u640d\u5931\u7d30\u7bc0"
           },
           "detail": {
             "en": "Basic uses 1.0 bit/pixel and camera samples show reduced fine texture. 8.3K 3:2 High uses 2.5 bits/pixel versus 3.0 for ordinary 8.3K and 4.1K 3:2 High.",
-            "zh-Hans": "Basic 为 1.0 bit/像素，实拍可见高频纹理减弱；8.3K 3:2 High 为 2.5 bit/像素，普通 8.3K 与 4.1K 3:2 High 为 3.0。",
-            "zh-Hant": "Basic 為 1.0 bit/像素，實拍可見高頻紋理減弱；8.3K 3:2 High 為 2.5 bit/像素，一般 8.3K 與 4.1K 3:2 High 為 3.0。"
+            "zh-Hans": "Basic \u4e3a 1.0 bit/\u50cf\u7d20\uff0c\u5b9e\u62cd\u53ef\u89c1\u9ad8\u9891\u7eb9\u7406\u51cf\u5f31\uff1b8.3K 3:2 High \u4e3a 2.5 bit/\u50cf\u7d20\uff0c\u666e\u901a 8.3K \u4e0e 4.1K 3:2 High \u4e3a 3.0\u3002",
+            "zh-Hant": "Basic \u70ba 1.0 bit/\u50cf\u7d20\uff0c\u5be6\u62cd\u53ef\u898b\u9ad8\u983b\u7d0b\u7406\u6e1b\u5f31\uff1b8.3K 3:2 High \u70ba 2.5 bit/\u50cf\u7d20\uff0c\u4e00\u822c 8.3K \u8207 4.1K 3:2 High \u70ba 3.0\u3002"
           },
           "source": {
             "path": "docs/known-issues.md",
-            "quote": "Basic 使用 1.0 bit/像素预算"
+            "quote": "Basic \u4f7f\u7528 1.0 bit/\u50cf\u7d20\u9884\u7b97"
           }
         },
         {
           "level": "caution",
           "title": {
             "en": "Resetting the movie menu keeps the added grade",
-            "zh-Hans": "重设视频菜单不会重设新增档位",
-            "zh-Hant": "重設短片選單不會重設新增檔位"
+            "zh-Hans": "\u91cd\u8bbe\u89c6\u9891\u83dc\u5355\u4e0d\u4f1a\u91cd\u8bbe\u65b0\u589e\u6863\u4f4d",
+            "zh-Hant": "\u91cd\u8a2d\u77ed\u7247\u9078\u55ae\u4e0d\u6703\u91cd\u8a2d\u65b0\u589e\u6a94\u4f4d"
           },
           "detail": {
             "en": "Select the grade again after a reset.",
-            "zh-Hans": "重设后请在画质菜单中重新选择档位。",
-            "zh-Hant": "重設後請在品質選單中重新選擇檔位。"
+            "zh-Hans": "\u91cd\u8bbe\u540e\u8bf7\u5728\u753b\u8d28\u83dc\u5355\u4e2d\u91cd\u65b0\u9009\u62e9\u6863\u4f4d\u3002",
+            "zh-Hant": "\u91cd\u8a2d\u5f8c\u8acb\u5728\u54c1\u8cea\u9078\u55ae\u4e2d\u91cd\u65b0\u9078\u64c7\u6a94\u4f4d\u3002"
           },
           "source": {
             "path": "docs/known-issues.md",
-            "quote": "重设视频拍摄菜单不会重设新增档位"
+            "quote": "\u91cd\u8bbe\u89c6\u9891\u62cd\u6444\u83dc\u5355\u4e0d\u4f1a\u91cd\u8bbe\u65b0\u589e\u6863\u4f4d"
           }
         },
         {
           "level": "note",
           "title": {
             "en": "Two-tier readers merge tier names",
-            "zh-Hans": "两档软件显示的名称不能区分四档",
-            "zh-Hant": "只認兩檔的軟體無法區分四檔名稱"
+            "zh-Hans": "\u4e24\u6863\u8f6f\u4ef6\u663e\u793a\u7684\u540d\u79f0\u4e0d\u80fd\u533a\u5206\u56db\u6863",
+            "zh-Hant": "\u53ea\u8a8d\u5169\u6a94\u7684\u8edf\u9ad4\u7121\u6cd5\u5340\u5206\u56db\u6a94\u540d\u7a31"
           },
           "detail": {
             "en": "For compatibility, metadata labels Fine as High and Basic as Normal.",
-            "zh-Hans": "为兼容只认两档的软件，Fine 标为 High，Basic 标为 Normal。",
-            "zh-Hant": "為相容只認兩檔的軟體，Fine 標為 High，Basic 標為 Normal。"
+            "zh-Hans": "\u4e3a\u517c\u5bb9\u53ea\u8ba4\u4e24\u6863\u7684\u8f6f\u4ef6\uff0cFine \u6807\u4e3a High\uff0cBasic \u6807\u4e3a Normal\u3002",
+            "zh-Hant": "\u70ba\u76f8\u5bb9\u53ea\u8a8d\u5169\u6a94\u7684\u8edf\u9ad4\uff0cFine \u6a19\u70ba High\uff0cBasic \u6a19\u70ba Normal\u3002"
           },
           "source": {
             "path": "docs/known-issues.md",
-            "quote": "Fine 映射为 High、Basic 映射为 Normal"
+            "quote": "Fine \u6620\u5c04\u4e3a High\u3001Basic \u6620\u5c04\u4e3a Normal"
           }
         },
         {
           "level": "note",
           "title": {
             "en": "Desqueeze changes the display only",
-            "zh-Hans": "反挤压只改变显示",
-            "zh-Hant": "拉伸顯示只改變顯示"
+            "zh-Hans": "\u53cd\u6324\u538b\u53ea\u6539\u53d8\u663e\u793a",
+            "zh-Hant": "\u62c9\u4f38\u986f\u793a\u53ea\u6539\u8b8a\u986f\u793a"
           },
           "detail": {
             "en": "Recordings keep their pixel geometry and playback uses the current factor; switch it or turn it off for clips from other lenses.",
-            "zh-Hans": "录像保留原始像素比例，回放按当前倍率；回放其他镜头的片段时请切换倍率或关闭。",
-            "zh-Hant": "錄影保留原始像素比例，重播依目前倍率；重播其他鏡頭的片段時請切換倍率或關閉。"
+            "zh-Hans": "\u5f55\u50cf\u4fdd\u7559\u539f\u59cb\u50cf\u7d20\u6bd4\u4f8b\uff0c\u56de\u653e\u6309\u5f53\u524d\u500d\u7387\uff1b\u56de\u653e\u5176\u4ed6\u955c\u5934\u7684\u7247\u6bb5\u65f6\u8bf7\u5207\u6362\u500d\u7387\u6216\u5173\u95ed\u3002",
+            "zh-Hant": "\u9304\u5f71\u4fdd\u7559\u539f\u59cb\u50cf\u7d20\u6bd4\u4f8b\uff0c\u91cd\u64ad\u4f9d\u76ee\u524d\u500d\u7387\uff1b\u91cd\u64ad\u5176\u4ed6\u93e1\u982d\u7684\u7247\u6bb5\u6642\u8acb\u5207\u63db\u500d\u7387\u6216\u95dc\u9589\u3002"
           },
           "source": {
             "path": "docs/known-issues.md",
-            "quote": "反挤压只改变显示几何"
+            "quote": "\u53cd\u6324\u538b\u53ea\u6539\u53d8\u663e\u793a\u51e0\u4f55"
           }
         },
         {
           "level": "note",
           "title": {
             "en": "The AF point can stay on an extra row after leaving 3:2",
-            "zh-Hans": "离开 3:2 后对焦点可能停在多出的行",
-            "zh-Hant": "離開 3:2 後對焦點可能停在多出的列"
+            "zh-Hans": "\u79bb\u5f00 3:2 \u540e\u5bf9\u7126\u70b9\u53ef\u80fd\u505c\u5728\u591a\u51fa\u7684\u884c",
+            "zh-Hant": "\u96e2\u958b 3:2 \u5f8c\u5c0d\u7126\u9ede\u53ef\u80fd\u505c\u5728\u591a\u51fa\u7684\u5217"
           },
           "detail": {
             "en": "Press the multi selector once to bring it back into the 16:9 grid.",
-            "zh-Hans": "按一次多重选择器即可回到 16:9 网格。",
-            "zh-Hant": "按一次多重選擇器即可回到 16:9 網格。"
+            "zh-Hans": "\u6309\u4e00\u6b21\u591a\u91cd\u9009\u62e9\u5668\u5373\u53ef\u56de\u5230 16:9 \u7f51\u683c\u3002",
+            "zh-Hant": "\u6309\u4e00\u6b21\u591a\u91cd\u9078\u64c7\u5668\u5373\u53ef\u56de\u5230 16:9 \u7db2\u683c\u3002"
           },
           "source": {
             "path": "docs/opengate-nraw.md",
-            "quote": "对焦点"
+            "quote": "\u5bf9\u7126\u70b9"
           }
         },
         {
           "level": "note",
           "title": {
             "en": "Top and bottom AF rows may be unused in 3:2",
-            "zh-Hans": "3:2 下最上、最下一行对焦点可能不启用",
-            "zh-Hant": "3:2 下最上、最下一列對焦點可能不啟用"
+            "zh-Hans": "3:2 \u4e0b\u6700\u4e0a\u3001\u6700\u4e0b\u4e00\u884c\u5bf9\u7126\u70b9\u53ef\u80fd\u4e0d\u542f\u7528",
+            "zh-Hant": "3:2 \u4e0b\u6700\u4e0a\u3001\u6700\u4e0b\u4e00\u5217\u5c0d\u7126\u9ede\u53ef\u80fd\u4e0d\u555f\u7528"
           },
           "detail": {
             "en": "Auto-area AF may light its in-focus boxes only as far as the second row from the top and bottom, and a subject-tracking AF frame placed on the outermost row may move one row inward when OK is pressed.",
-            "zh-Hans": "自动区域 AF 的合焦绿框可能最多只亮到从上、从下数第二行；对象跟踪 AF 把对焦框放在最外一行后按 OK，框可能向内移动一行。",
-            "zh-Hant": "自動區域 AF 的合焦綠框可能最多只亮到從上、從下數第二列；主體追蹤 AF 將對焦框放在最外一列後按 OK，框可能向內移動一列。"
+            "zh-Hans": "\u81ea\u52a8\u533a\u57df AF \u7684\u5408\u7126\u7eff\u6846\u53ef\u80fd\u6700\u591a\u53ea\u4eae\u5230\u4ece\u4e0a\u3001\u4ece\u4e0b\u6570\u7b2c\u4e8c\u884c\uff1b\u5bf9\u8c61\u8ddf\u8e2a AF \u628a\u5bf9\u7126\u6846\u653e\u5728\u6700\u5916\u4e00\u884c\u540e\u6309 OK\uff0c\u6846\u53ef\u80fd\u5411\u5185\u79fb\u52a8\u4e00\u884c\u3002",
+            "zh-Hant": "\u81ea\u52d5\u5340\u57df AF \u7684\u5408\u7126\u7da0\u6846\u53ef\u80fd\u6700\u591a\u53ea\u4eae\u5230\u5f9e\u4e0a\u3001\u5f9e\u4e0b\u6578\u7b2c\u4e8c\u5217\uff1b\u4e3b\u9ad4\u8ffd\u8e64 AF \u5c07\u5c0d\u7126\u6846\u653e\u5728\u6700\u5916\u4e00\u5217\u5f8c\u6309 OK\uff0c\u6846\u53ef\u80fd\u5411\u5167\u79fb\u52d5\u4e00\u5217\u3002"
           },
           "source": {
             "path": "docs/opengate-nraw.md",
-            "quote": "对象跟踪 AF 把对焦框放在最外一行"
+            "quote": "\u5bf9\u8c61\u8ddf\u8e2a AF \u628a\u5bf9\u7126\u6846\u653e\u5728\u6700\u5916\u4e00\u884c"
           }
         },
         {
           "level": "note",
           "title": {
             "en": "H.265 Mbps values are encoder targets",
-            "zh-Hans": "H.265 显示的 Mbps 是编码目标",
-            "zh-Hant": "H.265 顯示的 Mbps 是編碼目標"
+            "zh-Hans": "H.265 \u663e\u793a\u7684 Mbps \u662f\u7f16\u7801\u76ee\u6807",
+            "zh-Hant": "H.265 \u986f\u793a\u7684 Mbps \u662f\u7de8\u78bc\u76ee\u6a19"
           },
           "detail": {
             "en": "Output varies with content; they are neither measured averages nor card-speed requirements.",
-            "zh-Hans": "实际码率随画面变化，不是实测平均值，也不是卡速要求。",
-            "zh-Hant": "實際位元速率隨畫面變化，不是實測平均值，也不是記憶卡速度要求。"
+            "zh-Hans": "\u5b9e\u9645\u7801\u7387\u968f\u753b\u9762\u53d8\u5316\uff0c\u4e0d\u662f\u5b9e\u6d4b\u5e73\u5747\u503c\uff0c\u4e5f\u4e0d\u662f\u5361\u901f\u8981\u6c42\u3002",
+            "zh-Hant": "\u5be6\u969b\u4f4d\u5143\u901f\u7387\u96a8\u756b\u9762\u8b8a\u5316\uff0c\u4e0d\u662f\u5be6\u6e2c\u5e73\u5747\u503c\uff0c\u4e5f\u4e0d\u662f\u8a18\u61b6\u5361\u901f\u5ea6\u8981\u6c42\u3002"
           },
           "source": {
             "path": "docs/h265.md",
-            "quote": "它是编码目标，不是实测文件平均值或卡速要求"
+            "quote": "\u5b83\u662f\u7f16\u7801\u76ee\u6807\uff0c\u4e0d\u662f\u5b9e\u6d4b\u6587\u4ef6\u5e73\u5747\u503c\u6216\u5361\u901f\u8981\u6c42"
           }
         }
       ],
@@ -198,32 +198,32 @@
         {
           "title": {
             "en": "N-RAW 3:2 guide",
-            "zh-Hans": "N-RAW 3:2 指南",
-            "zh-Hant": "N-RAW 3:2 指南"
+            "zh-Hans": "N-RAW 3:2 \u6307\u5357",
+            "zh-Hant": "N-RAW 3:2 \u6307\u5357"
           },
           "path": "docs/opengate-nraw.md"
         },
         {
           "title": {
             "en": "Desqueeze guide",
-            "zh-Hans": "反挤压指南",
-            "zh-Hant": "拉伸顯示指南"
+            "zh-Hans": "\u53cd\u6324\u538b\u6307\u5357",
+            "zh-Hant": "\u62c9\u4f38\u986f\u793a\u6307\u5357"
           },
           "path": "docs/anamorphic.md"
         },
         {
           "title": {
             "en": "ProRes guide",
-            "zh-Hans": "ProRes 指南",
-            "zh-Hant": "ProRes 指南"
+            "zh-Hans": "ProRes \u6307\u5357",
+            "zh-Hant": "ProRes \u6307\u5357"
           },
           "path": "docs/prores.md"
         },
         {
           "title": {
             "en": "H.265 guide",
-            "zh-Hans": "H.265 指南",
-            "zh-Hant": "H.265 指南"
+            "zh-Hans": "H.265 \u6307\u5357",
+            "zh-Hant": "H.265 \u6307\u5357"
           },
           "path": "docs/h265.md"
         }
@@ -231,33 +231,33 @@
       "guide": [
         {
           "en": "In the video recording menu, set Video file type to the separate N-RAW 12-bit 3:2 (NEV) entry.",
-          "zh-Hans": "在视频拍摄菜单把“视频文件类型”设为独立的 N-RAW 12位 3:2(NEV)。",
-          "zh-Hant": "在短片記錄選單將「短片檔案類型」設為獨立的 N-RAW 12-bit 3:2(NEV)。"
+          "zh-Hans": "\u5728\u89c6\u9891\u62cd\u6444\u83dc\u5355\u628a\u201c\u89c6\u9891\u6587\u4ef6\u7c7b\u578b\u201d\u8bbe\u4e3a\u72ec\u7acb\u7684 N-RAW 12\u4f4d 3:2(NEV)\u3002",
+          "zh-Hant": "\u5728\u77ed\u7247\u8a18\u9304\u9078\u55ae\u5c07\u300c\u77ed\u7247\u6a94\u6848\u985e\u578b\u300d\u8a2d\u70ba\u7368\u7acb\u7684 N-RAW 12-bit 3:2(NEV)\u3002"
         },
         {
           "en": "Frame size/frame rate then lists only the 3:2 modes: 8.3K 30/25/24p and 4.1K 120p down to 24p.",
-          "zh-Hans": "“画面尺寸/帧频”随即只列 3:2 模式：8.3K 30／25／24p 和 4.1K 120p 至 24p。",
-          "zh-Hant": "「畫面大小/每秒幅數」隨即只列出 3:2 模式：8.3K 30／25／24p 與 4.1K 120p 至 24p。"
+          "zh-Hans": "\u201c\u753b\u9762\u5c3a\u5bf8/\u5e27\u9891\u201d\u968f\u5373\u53ea\u5217 3:2 \u6a21\u5f0f\uff1a8.3K 30\uff0f25\uff0f24p \u548c 4.1K 120p \u81f3 24p\u3002",
+          "zh-Hant": "\u300c\u756b\u9762\u5927\u5c0f/\u6bcf\u79d2\u5e45\u6578\u300d\u96a8\u5373\u53ea\u5217\u51fa 3:2 \u6a21\u5f0f\uff1a8.3K 30\uff0f25\uff0f24p \u8207 4.1K 120p \u81f3 24p\u3002"
         },
         {
           "en": "Live view shows the 3:2 frame and the N-RAW 3:2 mark.",
-          "zh-Hans": "取景显示 3:2 画面和 N-RAW 3:2 标志。",
-          "zh-Hant": "實時顯示呈現 3:2 畫面與 N-RAW 3:2 標誌。"
+          "zh-Hans": "\u53d6\u666f\u663e\u793a 3:2 \u753b\u9762\u548c N-RAW 3:2 \u6807\u5fd7\u3002",
+          "zh-Hant": "\u5be6\u6642\u986f\u793a\u5448\u73fe 3:2 \u756b\u9762\u8207 N-RAW 3:2 \u6a19\u8a8c\u3002"
         },
         {
           "en": "Pick High, Fine, Normal or Basic in Video quality (N-RAW); 4.1K 3:2 120p budgets are 4259/2897/2212/1529 Mbps.",
-          "zh-Hans": "在“视频品质(N-RAW)”选择 High、Fine、Normal 或 Basic；4.1K 3:2 120p 的码率预算依次为 4259／2897／2212／1529 Mbps。",
-          "zh-Hant": "在「短片品質(N-RAW)」選擇 High、Fine、Normal 或 Basic；4.1K 3:2 120p 的位元速率預算依序為 4259／2897／2212／1529 Mbps。"
+          "zh-Hans": "\u5728\u201c\u89c6\u9891\u54c1\u8d28(N-RAW)\u201d\u9009\u62e9 High\u3001Fine\u3001Normal \u6216 Basic\uff1b4.1K 3:2 120p \u7684\u7801\u7387\u9884\u7b97\u4f9d\u6b21\u4e3a 4259\uff0f2897\uff0f2212\uff0f1529 Mbps\u3002",
+          "zh-Hant": "\u5728\u300c\u77ed\u7247\u54c1\u8cea(N-RAW)\u300d\u9078\u64c7 High\u3001Fine\u3001Normal \u6216 Basic\uff1b4.1K 3:2 120p \u7684\u4f4d\u5143\u901f\u7387\u9810\u7b97\u4f9d\u5e8f\u70ba 4259\uff0f2897\uff0f2212\uff0f1529 Mbps\u3002"
         },
         {
           "en": "Choose the lens factor in Anamorphic desqueeze; live view and playback are unsqueezed while recordings keep their pixels.",
-          "zh-Hans": "在“反挤压”选择镜头倍率，取景与回放按倍率还原；录像文件保持原始像素比例。",
-          "zh-Hant": "在「變形鏡頭拉伸顯示」選擇鏡頭倍率，實時顯示與重播依倍率還原；錄影檔案保持原始像素比例。"
+          "zh-Hans": "\u5728\u201c\u53cd\u6324\u538b\u201d\u9009\u62e9\u955c\u5934\u500d\u7387\uff0c\u53d6\u666f\u4e0e\u56de\u653e\u6309\u500d\u7387\u8fd8\u539f\uff1b\u5f55\u50cf\u6587\u4ef6\u4fdd\u6301\u539f\u59cb\u50cf\u7d20\u6bd4\u4f8b\u3002",
+          "zh-Hant": "\u5728\u300c\u8b8a\u5f62\u93e1\u982d\u62c9\u4f38\u986f\u793a\u300d\u9078\u64c7\u93e1\u982d\u500d\u7387\uff0c\u5be6\u6642\u986f\u793a\u8207\u91cd\u64ad\u4f9d\u500d\u7387\u9084\u539f\uff1b\u9304\u5f71\u6a94\u6848\u4fdd\u6301\u539f\u59cb\u50cf\u7d20\u6bd4\u4f8b\u3002"
         },
         {
           "en": "ProRes offers HQ, 422, LT and Proxy; H.265 offers five bitrates from 100% to 20%. Only HQ and 100% carry a star.",
-          "zh-Hans": "ProRes 可选 HQ、422、LT、Proxy；H.265 可选 100% 至 20% 五档码率。只有 HQ 与 100% 带星标。",
-          "zh-Hant": "ProRes 可選 HQ、422、LT、Proxy；H.265 可選 100% 至 20% 五檔位元速率。只有 HQ 與 100% 顯示星號。"
+          "zh-Hans": "ProRes \u53ef\u9009 HQ\u3001422\u3001LT\u3001Proxy\uff1bH.265 \u53ef\u9009 100% \u81f3 20% \u4e94\u6863\u7801\u7387\u3002\u53ea\u6709 HQ \u4e0e 100% \u5e26\u661f\u6807\u3002",
+          "zh-Hant": "ProRes \u53ef\u9078 HQ\u3001422\u3001LT\u3001Proxy\uff1bH.265 \u53ef\u9078 100% \u81f3 20% \u4e94\u6a94\u4f4d\u5143\u901f\u7387\u3002\u53ea\u6709 HQ \u8207 100% \u986f\u793a\u661f\u865f\u3002"
         }
       ]
     },
@@ -265,113 +265,113 @@
       "id": "log-colour",
       "name": {
         "en": "Log Colour",
-        "zh-Hans": "Log 色彩",
-        "zh-Hant": "Log 色彩"
+        "zh-Hans": "Log \u8272\u5f69",
+        "zh-Hant": "Log \u8272\u5f69"
       },
       "summary": {
         "en": "Choose N-Log, S-Log3 or Log3G10",
-        "zh-Hans": "N-Log、S-Log3 与 Log3G10 三种 Log",
-        "zh-Hant": "N-Log、S-Log3 與 Log3G10 三種 Log"
+        "zh-Hans": "N-Log\u3001S-Log3 \u4e0e Log3G10 \u4e09\u79cd Log",
+        "zh-Hant": "N-Log\u3001S-Log3 \u8207 Log3G10 \u4e09\u7a2e Log"
       },
       "intro": {
-        "en": "Choose N-Log / BT.2020, S-Log3 / S-Gamut3.Cine or Log3G10 / REDWideGamutRGB in Log settings, with matching labels, icons and view assist. Recording uses camera-calibrated matrices with constant chroma compensation (Cpxs).",
-        "zh-Hans": "在 Log 设定中选择 N-Log／BT.2020、S-Log3／S-Gamut3.Cine 或 Log3G10／REDWideGamutRGB，附带对应的标签、图标与显示辅助。录像使用经实拍标定的矩阵与常量 Cpxs。",
-        "zh-Hant": "在「Log設定」中選擇 N-Log／BT.2020、S-Log3／S-Gamut3.Cine 或 Log3G10／REDWideGamutRGB，並附帶對應的標籤、圖示與顯示輔助。錄影使用經實拍校正的矩陣與常數 Cpxs。"
+        "en": "Choose N-Log, S-Log3 or Log3G10 to switch the gamut, indicators and view assist together. View assist makes exposure easier to judge during shooting and playback. Recordings retain Log. Match the input curve and gamut in your editor.",
+        "zh-Hans": "\u9009\u62e9 N-Log\u3001S-Log3 \u6216 Log3G10 \u540e\uff0c\u673a\u8eab\u540c\u6b65\u5207\u6362\u8272\u57df\u3001\u6807\u5fd7\u548c\u663e\u793a\u8f85\u52a9\u3002\u663e\u793a\u8f85\u52a9\u8ba9\u53d6\u666f\u548c\u56de\u653e\u66f4\u5bb9\u6613\u5224\u65ad\u66dd\u5149\uff0c\u5f55\u5236\u6587\u4ef6\u4ecd\u4fdd\u7559 Log\u3002\u540e\u671f\u8bf7\u6309\u5f55\u5236\u65f6\u7684\u66f2\u7ebf\u548c\u8272\u57df\u8bbe\u7f6e\u8f93\u5165\u3002",
+        "zh-Hant": "\u9078\u64c7 N-Log\u3001S-Log3 \u6216 Log3G10 \u5f8c\uff0c\u6a5f\u8eab\u540c\u6b65\u5207\u63db\u8272\u57df\u3001\u6a19\u8a8c\u548c\u986f\u793a\u8f14\u52a9\u3002\u986f\u793a\u8f14\u52a9\u65b9\u4fbf\u5728\u53d6\u666f\u548c\u91cd\u64ad\u6642\u5224\u65b7\u66dd\u5149\uff0c\u9304\u88fd\u6a94\u6848\u4ecd\u4fdd\u7559 Log\u3002\u5f8c\u88fd\u6642\u8acb\u6309\u9304\u88fd\u6642\u7684\u66f2\u7dda\u548c\u8272\u57df\u8a2d\u5b9a\u8f38\u5165\u3002"
       },
       "includes": [
         {
           "en": "N-Log / BT.2020 (stock)",
-          "zh-Hans": "N-Log／BT.2020（原厂）",
-          "zh-Hant": "N-Log／BT.2020（原廠）"
+          "zh-Hans": "N-Log\uff0fBT.2020\uff08\u539f\u5382\uff09",
+          "zh-Hant": "N-Log\uff0fBT.2020\uff08\u539f\u5ee0\uff09"
         },
         {
           "en": "S-Log3 / S-Gamut3.Cine",
-          "zh-Hans": "S-Log3／S-Gamut3.Cine",
-          "zh-Hant": "S-Log3／S-Gamut3.Cine"
+          "zh-Hans": "S-Log3\uff0fS-Gamut3.Cine",
+          "zh-Hant": "S-Log3\uff0fS-Gamut3.Cine"
         },
         {
           "en": "Log3G10 / REDWideGamutRGB",
-          "zh-Hans": "Log3G10／REDWideGamutRGB",
-          "zh-Hant": "Log3G10／REDWideGamutRGB"
+          "zh-Hans": "Log3G10\uff0fREDWideGamutRGB",
+          "zh-Hant": "Log3G10\uff0fREDWideGamutRGB"
         },
         {
           "en": "Per-clip playback names and view assist",
-          "zh-Hans": "按片段显示回放名称与显示辅助",
-          "zh-Hant": "依片段顯示重播名稱與顯示輔助"
+          "zh-Hans": "\u6309\u7247\u6bb5\u663e\u793a\u56de\u653e\u540d\u79f0\u4e0e\u663e\u793a\u8f85\u52a9",
+          "zh-Hant": "\u4f9d\u7247\u6bb5\u986f\u793a\u91cd\u64ad\u540d\u7a31\u8207\u986f\u793a\u8f14\u52a9"
         }
       ],
       "camera_entry": {
         "en": "Log settings",
-        "zh-Hans": "Log 设定",
-        "zh-Hant": "Log設定"
+        "zh-Hans": "Log \u8bbe\u5b9a",
+        "zh-Hant": "Log\u8a2d\u5b9a"
       },
       "limits": [
         {
           "level": "caution",
           "title": {
             "en": "Editing apps may misidentify the Log curve",
-            "zh-Hans": "剪辑软件可能误识别 Log",
-            "zh-Hant": "剪輯軟體可能誤判 Log"
+            "zh-Hans": "\u526a\u8f91\u8f6f\u4ef6\u53ef\u80fd\u8bef\u8bc6\u522b Log",
+            "zh-Hant": "\u526a\u8f2f\u8edf\u9ad4\u53ef\u80fd\u8aa4\u5224 Log"
           },
           "detail": {
             "en": "Resolve tags S-Log3 / Log3G10 clips as Rec709 (Scene). Assign the input gamut and curve manually.",
-            "zh-Hans": "Resolve 会把 S-Log3／Log3G10 片段识别为 Rec709 (Scene)；请在媒体池手动指定输入色域与曲线。",
-            "zh-Hant": "Resolve 會把 S-Log3／Log3G10 片段判定為 Rec709 (Scene)；請在媒體池手動指定輸入色域與曲線。"
+            "zh-Hans": "Resolve \u4f1a\u628a S-Log3\uff0fLog3G10 \u7247\u6bb5\u8bc6\u522b\u4e3a Rec709 (Scene)\uff1b\u8bf7\u5728\u5a92\u4f53\u6c60\u624b\u52a8\u6307\u5b9a\u8f93\u5165\u8272\u57df\u4e0e\u66f2\u7ebf\u3002",
+            "zh-Hant": "Resolve \u6703\u628a S-Log3\uff0fLog3G10 \u7247\u6bb5\u5224\u5b9a\u70ba Rec709 (Scene)\uff1b\u8acb\u5728\u5a92\u9ad4\u6c60\u624b\u52d5\u6307\u5b9a\u8f38\u5165\u8272\u57df\u8207\u66f2\u7dda\u3002"
           },
           "source": {
             "path": "docs/log-colour.md",
-            "quote": "被识别为 `Rec709 (Scene)`"
+            "quote": "\u88ab\u8bc6\u522b\u4e3a `Rec709 (Scene)`"
           }
         },
         {
           "level": "note",
           "title": {
             "en": "S-Log3 and Log3G10 colour is fitted",
-            "zh-Hans": "S-Log3／Log3G10 的色彩为拟合结果",
-            "zh-Hant": "S-Log3／Log3G10 的色彩為擬合結果"
+            "zh-Hans": "S-Log3\uff0fLog3G10 \u7684\u8272\u5f69\u4e3a\u62df\u5408\u7ed3\u679c",
+            "zh-Hant": "S-Log3\uff0fLog3G10 \u7684\u8272\u5f69\u70ba\u64ec\u5408\u7d50\u679c"
           },
           "detail": {
             "en": "Their recording matrices are fitted to the decoded same-scene N-RAW; some scenes or low light can show a colour cast. See the colour report.",
-            "zh-Hans": "两种 Log 的录像矩阵按同场景 N-RAW 的解码结果拟合，部分场景或暗光下可能偏色，见色彩报告。",
-            "zh-Hant": "兩種 Log 的錄影矩陣依同場景 N-RAW 的解碼結果擬合，部分場景或暗光下可能偏色，詳見色彩報告。"
+            "zh-Hans": "\u4e24\u79cd Log \u7684\u5f55\u50cf\u77e9\u9635\u6309\u540c\u573a\u666f N-RAW \u7684\u89e3\u7801\u7ed3\u679c\u62df\u5408\uff0c\u90e8\u5206\u573a\u666f\u6216\u6697\u5149\u4e0b\u53ef\u80fd\u504f\u8272\uff0c\u89c1\u8272\u5f69\u62a5\u544a\u3002",
+            "zh-Hant": "\u5169\u7a2e Log \u7684\u9304\u5f71\u77e9\u9663\u4f9d\u540c\u5834\u666f N-RAW \u7684\u89e3\u78bc\u7d50\u679c\u64ec\u5408\uff0c\u90e8\u5206\u5834\u666f\u6216\u6697\u5149\u4e0b\u53ef\u80fd\u504f\u8272\uff0c\u8a73\u898b\u8272\u5f69\u5831\u544a\u3002"
           },
           "source": {
             "path": "docs/known-issues.md",
-            "quote": "录像矩阵按同场景 N-RAW 的解码结果拟合"
+            "quote": "\u5f55\u50cf\u77e9\u9635\u6309\u540c\u573a\u666f N-RAW \u7684\u89e3\u7801\u7ed3\u679c\u62df\u5408"
           }
         },
         {
           "level": "note",
           "title": {
-            "en": "Log3G10 omits RED’s F mapping",
-            "zh-Hans": "Log3G10 不含 RED 的 F 映射",
-            "zh-Hant": "Log3G10 不含 RED 的 F 映射"
+            "en": "Log3G10 omits RED\u2019s F mapping",
+            "zh-Hans": "Log3G10 \u4e0d\u542b RED \u7684 F \u6620\u5c04",
+            "zh-Hant": "Log3G10 \u4e0d\u542b RED \u7684 F \u6620\u5c04"
           },
           "detail": {
-            "en": "Use the repository’s 65³ F LUT in post if needed.",
-            "zh-Hans": "需要时在后期使用仓库提供的 65³ F LUT。",
-            "zh-Hant": "需要時，請在後製使用儲存庫提供的 65³ F LUT。"
+            "en": "Use the repository\u2019s 65\u00b3 F LUT in post if needed.",
+            "zh-Hans": "\u9700\u8981\u65f6\u5728\u540e\u671f\u4f7f\u7528\u4ed3\u5e93\u63d0\u4f9b\u7684 65\u00b3 F LUT\u3002",
+            "zh-Hant": "\u9700\u8981\u6642\uff0c\u8acb\u5728\u5f8c\u88fd\u4f7f\u7528\u5132\u5b58\u5eab\u63d0\u4f9b\u7684 65\u00b3 F LUT\u3002"
           },
           "source": {
             "path": "luts/README.md",
-            "quote": "给当前不含 F 的 Log3G10 录像"
+            "quote": "\u7ed9\u5f53\u524d\u4e0d\u542b F \u7684 Log3G10 \u5f55\u50cf"
           }
         },
         {
           "level": "note",
           "title": {
             "en": "S-Log3 keeps stock clipping at zero",
-            "zh-Hans": "S-Log3 保留原厂非负截断",
-            "zh-Hant": "S-Log3 保留原廠的非負截斷"
+            "zh-Hans": "S-Log3 \u4fdd\u7559\u539f\u5382\u975e\u8d1f\u622a\u65ad",
+            "zh-Hant": "S-Log3 \u4fdd\u7559\u539f\u5ee0\u7684\u975e\u8ca0\u622a\u65b7"
           },
           "detail": {
             "en": "See the colour report for saturated cyan-blue, shadows and exposure.",
-            "zh-Hans": "高饱和青蓝、暗部与不同曝光的表现见色彩报告。",
-            "zh-Hant": "高飽和青藍、暗部與不同曝光下的表現，請見色彩報告。"
+            "zh-Hans": "\u9ad8\u9971\u548c\u9752\u84dd\u3001\u6697\u90e8\u4e0e\u4e0d\u540c\u66dd\u5149\u7684\u8868\u73b0\u89c1\u8272\u5f69\u62a5\u544a\u3002",
+            "zh-Hant": "\u9ad8\u98fd\u548c\u9752\u85cd\u3001\u6697\u90e8\u8207\u4e0d\u540c\u66dd\u5149\u4e0b\u7684\u8868\u73fe\uff0c\u8acb\u898b\u8272\u5f69\u5831\u544a\u3002"
           },
           "source": {
             "path": "docs/known-issues.md",
-            "quote": "S-Log3 保留原厂的非负截断"
+            "quote": "S-Log3 \u4fdd\u7559\u539f\u5382\u7684\u975e\u8d1f\u622a\u65ad"
           }
         }
       ],
@@ -379,24 +379,24 @@
         {
           "title": {
             "en": "Log settings and grading",
-            "zh-Hans": "Log 设置与后期流程",
-            "zh-Hant": "Log 設定與後製流程"
+            "zh-Hans": "Log \u8bbe\u7f6e\u4e0e\u540e\u671f\u6d41\u7a0b",
+            "zh-Hant": "Log \u8a2d\u5b9a\u8207\u5f8c\u88fd\u6d41\u7a0b"
           },
           "path": "docs/log-colour.md"
         },
         {
           "title": {
             "en": "Colour report",
-            "zh-Hans": "色彩报告",
-            "zh-Hant": "色彩報告"
+            "zh-Hans": "\u8272\u5f69\u62a5\u544a",
+            "zh-Hant": "\u8272\u5f69\u5831\u544a"
           },
           "path": "docs/log-colour-report.md"
         },
         {
           "title": {
             "en": "F LUT for post",
-            "zh-Hans": "后期 F LUT",
-            "zh-Hant": "後製用 F LUT"
+            "zh-Hans": "\u540e\u671f F LUT",
+            "zh-Hant": "\u5f8c\u88fd\u7528 F LUT"
           },
           "path": "luts/README.md"
         }
@@ -404,18 +404,18 @@
       "guide": [
         {
           "en": "In the video recording menu, open Log settings and choose N-Log, S-Log3 or Log3G10.",
-          "zh-Hans": "视频拍摄菜单 →“Log 设定”，选择 N-Log／BT.2020、S-Log3／S-Gamut3.Cine 或 Log3G10／REDWideGamutRGB。",
-          "zh-Hant": "短片記錄選單 →「Log設定」，選擇 N-Log／BT.2020、S-Log3／S-Gamut3.Cine 或 Log3G10／REDWideGamutRGB。"
+          "zh-Hans": "\u89c6\u9891\u62cd\u6444\u83dc\u5355 \u2192\u201cLog \u8bbe\u5b9a\u201d\uff0c\u9009\u62e9 N-Log\uff0fBT.2020\u3001S-Log3\uff0fS-Gamut3.Cine \u6216 Log3G10\uff0fREDWideGamutRGB\u3002",
+          "zh-Hant": "\u77ed\u7247\u8a18\u9304\u9078\u55ae \u2192\u300cLog\u8a2d\u5b9a\u300d\uff0c\u9078\u64c7 N-Log\uff0fBT.2020\u3001S-Log3\uff0fS-Gamut3.Cine \u6216 Log3G10\uff0fREDWideGamutRGB\u3002"
         },
         {
           "en": "Turn on view assist for a normal-looking preview of the selected Log; the recording stays in Log.",
-          "zh-Hans": "取景时打开显示辅助，画面按所选 Log 还原观感；录像本身仍是 Log。",
-          "zh-Hant": "實時顯示時開啟顯示輔助，畫面依所選 Log 還原觀感；錄影本身仍是 Log。"
+          "zh-Hans": "\u53d6\u666f\u65f6\u6253\u5f00\u663e\u793a\u8f85\u52a9\uff0c\u753b\u9762\u6309\u6240\u9009 Log \u8fd8\u539f\u89c2\u611f\uff1b\u5f55\u50cf\u672c\u8eab\u4ecd\u662f Log\u3002",
+          "zh-Hant": "\u5be6\u6642\u986f\u793a\u6642\u958b\u555f\u986f\u793a\u8f14\u52a9\uff0c\u756b\u9762\u4f9d\u6240\u9078 Log \u9084\u539f\u89c0\u611f\uff1b\u9304\u5f71\u672c\u8eab\u4ecd\u662f Log\u3002"
         },
         {
           "en": "In playback each clip shows the Log it was recorded with, and view assist follows the clip; N-RAW plays back its proxy.",
-          "zh-Hans": "回放时每段录像按录制时的 Log 显示名称，显示辅助随片段切换；N-RAW 回放的是代理文件。",
-          "zh-Hant": "重播時每段錄影依錄製時的 Log 顯示名稱，顯示輔助隨片段切換；N-RAW 重播的是代理檔。"
+          "zh-Hans": "\u56de\u653e\u65f6\u6bcf\u6bb5\u5f55\u50cf\u6309\u5f55\u5236\u65f6\u7684 Log \u663e\u793a\u540d\u79f0\uff0c\u663e\u793a\u8f85\u52a9\u968f\u7247\u6bb5\u5207\u6362\uff1bN-RAW \u56de\u653e\u7684\u662f\u4ee3\u7406\u6587\u4ef6\u3002",
+          "zh-Hant": "\u91cd\u64ad\u6642\u6bcf\u6bb5\u9304\u5f71\u4f9d\u9304\u88fd\u6642\u7684 Log \u986f\u793a\u540d\u7a31\uff0c\u986f\u793a\u8f14\u52a9\u96a8\u7247\u6bb5\u5207\u63db\uff1bN-RAW \u91cd\u64ad\u7684\u662f\u4ee3\u7406\u6a94\u3002"
         }
       ]
     },
@@ -423,75 +423,85 @@
       "id": "still-photo-tools",
       "name": {
         "en": "Photo Tools",
-        "zh-Hans": "照片工具",
-        "zh-Hant": "相片工具"
+        "zh-Hans": "\u7167\u7247\u5de5\u5177",
+        "zh-Hant": "\u76f8\u7247\u5de5\u5177"
       },
       "summary": {
-        "en": "SDR HEIF, 4:3 / 2.39:1 / 65:24 crops and pixel-shift merge",
-        "zh-Hans": "SDR HEIF、4:3／2.39:1／65:24 裁切与像素位移合成",
-        "zh-Hant": "SDR HEIF、4:3／2.39:1／65:24 裁切與像素位移合成"
+        "en": "SDR HEIF, three more image areas, Uncropped RAW and pixel-shift merge",
+        "zh-Hans": "SDR HEIF\u3001\u4e09\u79cd\u65b0\u589e\u753b\u5e45\u3001RAW \u4e0d\u88c1\u5207\u4e0e\u50cf\u7d20\u4f4d\u79fb\u5408\u6210",
+        "zh-Hant": "SDR HEIF\u3001\u4e09\u7a2e\u65b0\u589e\u756b\u5e45\u3001RAW \u4e0d\u88c1\u526a\u8207\u50cf\u7d20\u4f4d\u79fb\u5408\u6210"
       },
       "intro": {
-        "en": "Ordinary photos can be saved as 10-bit HEIF without switching to HLG: on the Tone mode page the SDR row chooses JPEG or HEIF. The files are written to open with correct colour in macOS, iPhone, Windows 11 Photos and the Xiaomi gallery, and Adobe RGB JPEGs embed the Nikon ICC profile. Choose image area adds 4:3, 2.39:1 and 65:24 (XPan), selectable from the photo menu, the i menu and an assigned Fn button; JPEG/HEIF and NEF are cropped, and live view shows the cropped frame. Pixel shift merge combines complete pixel-shift groups into NEFX in the camera.",
-        "zh-Hans": "普通照片无需切到 HLG 即可保存为 10 位 HEIF：在“色调模式”页的 SDR 行选择 JPEG 或 HEIF。文件写法针对 macOS、iPhone、Windows 11 照片与小米相册做了适配，颜色与同场 JPEG 一致；Adobe RGB JPEG 嵌入 Nikon ICC。“选择图像区域”增加 4:3、2.39:1 和 65:24（XPan），照片菜单、i 菜单和指定的 Fn 键都可选择；JPEG/HEIF 与 NEF 都按比例裁切，取景显示裁切后的画面。“像素变化合成”在机内把完整的像素位移组合成为 NEFX。",
-        "zh-Hant": "一般相片不必切換到 HLG 即可儲存為 10 位元 HEIF：在「色調模式」頁的 SDR 列選擇 JPEG 或 HEIF。檔案寫法針對 macOS、iPhone、Windows 11 相片與小米相簿做了適配，色彩與同場 JPEG 一致；Adobe RGB JPEG 內嵌 Nikon ICC。「選擇影像區域」增加 4:3、2.39:1 與 65:24（XPan），相片選單、i 選單與指定的 Fn 按鈕皆可選擇；JPEG/HEIF 與 NEF 皆依比例裁切，實時顯示呈現裁切後的畫面。「像素位移合成」在機內將完整的像素位移組合成為 NEFX。"
+        "en": "Shoot 10-bit HEIF in SDR or embed a Nikon ICC profile in Adobe RGB JPEGs. Add 4:3, 2.39:1 and 65:24 (XPan). Turn on Uncropped RAW to compose within a crop while keeping a full FX NEF. Merge complete pixel-shift sets into NEFX files in the camera.",
+        "zh-Hans": "\u5728 SDR \u4e0b\u76f4\u63a5\u62cd\u6444 10 \u4f4d HEIF\uff0c\u6216\u4e3a Adobe RGB JPEG \u5d4c\u5165 Nikon ICC\u3002\u65b0\u589e 4:3\u30012.39:1 \u548c 65:24\uff08XPan\uff09\u753b\u5e45\u3002\u6253\u5f00\u201cRAW \u4e0d\u88c1\u5207\u201d\u540e\uff0c\u53ef\u6309\u6240\u9009\u753b\u5e45\u53d6\u666f\u5e76\u4fdd\u7559 FX \u5168\u5e45 NEF\u3002\u673a\u5185\u8fd8\u53ef\u5c06\u5b8c\u6574\u7684\u50cf\u7d20\u4f4d\u79fb\u7ec4\u4fdd\u5b58\u4e3a NEFX\u3002",
+        "zh-Hant": "\u53ef\u5728 SDR \u4e0b\u76f4\u63a5\u62cd\u651d 10 \u4f4d\u5143 HEIF\uff0c\u6216\u70ba Adobe RGB JPEG \u5d4c\u5165 Nikon ICC\u3002\u65b0\u589e 4:3\u30012.39:1 \u548c 65:24\uff08XPan\uff09\u756b\u5e45\u3002\u958b\u555f\u300cRAW \u4e0d\u88c1\u526a\u300d\u5f8c\uff0c\u53ef\u6309\u6240\u9078\u756b\u5e45\u53d6\u666f\u4e26\u4fdd\u7559 FX \u5168\u5e45 NEF\u3002\u6a5f\u5167\u9084\u53ef\u5c07\u5b8c\u6574\u7684\u50cf\u7d20\u4f4d\u79fb\u7d44\u5132\u5b58\u70ba NEFX\u3002"
       },
       "includes": [
         {
           "en": "SDR file format: JPEG or HEIF (10-bit .HIF)",
-          "zh-Hans": "SDR 文件格式：JPEG 或 HEIF（10 位 .HIF）",
-          "zh-Hant": "SDR 檔案格式：JPEG 或 HEIF（10 位元 .HIF）"
+          "zh-Hans": "SDR \u6587\u4ef6\u683c\u5f0f\uff1aJPEG \u6216 HEIF\uff0810 \u4f4d .HIF\uff09",
+          "zh-Hant": "SDR \u6a94\u6848\u683c\u5f0f\uff1aJPEG \u6216 HEIF\uff0810 \u4f4d\u5143 .HIF\uff09"
         },
         {
           "en": "Adobe RGB JPEGs embed the Nikon ICC profile",
-          "zh-Hans": "Adobe RGB JPEG 嵌入 Nikon ICC",
-          "zh-Hant": "Adobe RGB JPEG 內嵌 Nikon ICC"
+          "zh-Hans": "Adobe RGB JPEG \u5d4c\u5165 Nikon ICC",
+          "zh-Hant": "Adobe RGB JPEG \u5167\u5d4c Nikon ICC"
         },
         {
           "en": "Image area: 4:3, 2.39:1 and 65:24 (XPan), also in the i menu and on Fn",
-          "zh-Hans": "图像区域：4:3、2.39:1、65:24（XPan），i 菜单与 Fn 键同样可选",
-          "zh-Hant": "影像區域：4:3、2.39:1、65:24（XPan），i 選單與 Fn 按鈕同樣可選"
+          "zh-Hans": "\u56fe\u50cf\u533a\u57df\uff1a4:3\u30012.39:1\u300165:24\uff08XPan\uff09\uff0ci \u83dc\u5355\u4e0e Fn \u952e\u540c\u6837\u53ef\u9009",
+          "zh-Hant": "\u5f71\u50cf\u5340\u57df\uff1a4:3\u30012.39:1\u300165:24\uff08XPan\uff09\uff0ci \u9078\u55ae\u8207 Fn \u6309\u9215\u540c\u6a23\u53ef\u9078"
         },
         {
-          "en": "Pixel-shift merge: 4/8/16/32 frames → NEFX",
-          "zh-Hans": "像素变化合成：4／8／16／32 张组 → NEFX",
-          "zh-Hant": "像素位移合成：4／8／16／32 張組 → NEFX"
+          "en": "Uncropped RAW for DX, 1:1, 4:3, 16:9, 2.39:1 and 65:24",
+          "zh-Hans": "RAW \u4e0d\u88c1\u5207\u9002\u7528\u4e8e DX\u30011:1\u30014:3\u300116:9\u30012.39:1 \u548c 65:24",
+          "zh-Hant": "RAW \u4e0d\u88c1\u526a\u9069\u7528\u65bc DX\u30011:1\u30014:3\u300116:9\u30012.39:1 \u53ca 65:24"
+        },
+        {
+          "en": "Pixel-shift merge: 4/8/16/32 frames \u2192 NEFX",
+          "zh-Hans": "\u50cf\u7d20\u53d8\u5316\u5408\u6210\uff1a4\uff0f8\uff0f16\uff0f32 \u5f20\u7ec4 \u2192 NEFX",
+          "zh-Hant": "\u50cf\u7d20\u4f4d\u79fb\u5408\u6210\uff1a4\uff0f8\uff0f16\uff0f32 \u5f35\u7d44 \u2192 NEFX"
+        },
+        {
+          "en": "In-camera retouch support for NEF processing, Trim, D-Lighting and image overlay",
+          "zh-Hans": "\u673a\u5185\u6da6\u9970\u9002\u914d\uff0c\u5305\u62ec NEF \u5904\u7406\u3001\u88c1\u5207\u3001D-Lighting \u548c\u56fe\u50cf\u53e0\u52a0",
+          "zh-Hant": "\u6a5f\u5167\u4fee\u98fe\u652f\u63f4 NEF \u8655\u7406\u3001\u88c1\u526a\u3001D-Lighting \u548c\u5f71\u50cf\u91cd\u758a"
         }
       ],
       "camera_entry": {
-        "en": "Tone mode › SDR file format · Image area › Choose image area (also i menu / Fn) · Pixel shift merge",
-        "zh-Hans": "色调模式 › SDR文件格式 · 图像区域 › 选择图像区域（也可用 i 菜单／Fn 键） · 像素变化合成",
-        "zh-Hant": "色調模式 › SDR檔案格式 · 影像區域 › 選擇影像區域（也可用 i 選單／Fn 按鈕） · 像素位移合成"
+        "en": "Tone mode \u203a SDR file format \u00b7 Image area \u203a Choose image area or Uncropped RAW \u00b7 Pixel shift merge",
+        "zh-Hans": "\u8272\u8c03\u6a21\u5f0f \u203a SDR\u6587\u4ef6\u683c\u5f0f \u00b7 \u56fe\u50cf\u533a\u57df \u203a \u9009\u62e9\u56fe\u50cf\u533a\u57df\u6216 RAW \u4e0d\u88c1\u5207 \u00b7 \u50cf\u7d20\u53d8\u5316\u5408\u6210",
+        "zh-Hant": "\u8272\u8abf\u6a21\u5f0f \u203a SDR \u6a94\u6848\u683c\u5f0f \u00b7 \u5f71\u50cf\u5340\u57df \u203a \u9078\u64c7\u5f71\u50cf\u5340\u57df\u6216 RAW \u4e0d\u88c1\u526a \u00b7 \u50cf\u7d20\u4f4d\u79fb\u5408\u6210"
       },
       "limits": [
         {
           "level": "caution",
           "title": {
             "en": "Pixel shift needs complete lossless NEF groups",
-            "zh-Hans": "像素位移只接受完整的无损 NEF 组",
-            "zh-Hant": "像素位移只接受完整的無損 NEF 組"
+            "zh-Hans": "\u50cf\u7d20\u4f4d\u79fb\u53ea\u63a5\u53d7\u5b8c\u6574\u7684\u65e0\u635f NEF \u7ec4",
+            "zh-Hant": "\u50cf\u7d20\u4f4d\u79fb\u53ea\u63a5\u53d7\u5b8c\u6574\u7684\u7121\u640d NEF \u7d44"
           },
           "detail": {
-            "en": "FX/L 14-bit lossless only; HE/HE★, DX, cropped, incomplete or duplicate groups and pre-capture NEFs cannot be merged. View the NEFX on a computer.",
-            "zh-Hans": "仅限 FX/L 14 位无损；HE／HE★、DX、裁切、残缺或重复的组以及预拍 NEF 不能合成。NEFX 需在电脑上查看。",
-            "zh-Hant": "僅限 FX/L 14-bit 無損；HE／HE★、DX、裁切、不完整或重複的組以及預拍 NEF 無法合成。NEFX 需在電腦上檢視。"
+            "en": "FX/L 14-bit lossless only; HE/HE\u2605, DX, cropped, incomplete or duplicate groups and pre-capture NEFs cannot be merged. View the NEFX on a computer.",
+            "zh-Hans": "\u4ec5\u9650 FX/L 14 \u4f4d\u65e0\u635f\uff1bHE\uff0fHE\u2605\u3001DX\u3001\u88c1\u5207\u3001\u6b8b\u7f3a\u6216\u91cd\u590d\u7684\u7ec4\u4ee5\u53ca\u9884\u62cd NEF \u4e0d\u80fd\u5408\u6210\u3002NEFX \u9700\u5728\u7535\u8111\u4e0a\u67e5\u770b\u3002",
+            "zh-Hant": "\u50c5\u9650 FX/L 14-bit \u7121\u640d\uff1bHE\uff0fHE\u2605\u3001DX\u3001\u88c1\u5207\u3001\u4e0d\u5b8c\u6574\u6216\u91cd\u8907\u7684\u7d44\u4ee5\u53ca\u9810\u62cd NEF \u7121\u6cd5\u5408\u6210\u3002NEFX \u9700\u5728\u96fb\u8166\u4e0a\u6aa2\u8996\u3002"
           },
           "source": {
             "path": "docs/known-issues.md",
-            "quote": "HE／HE★、DX、残缺或重复组不能合成"
+            "quote": "HE\uff0fHE\u2605\u3001DX\u3001\u6b8b\u7f3a\u6216\u91cd\u590d\u7ec4\u4e0d\u80fd\u5408\u6210"
           }
         },
         {
           "level": "caution",
           "title": {
             "en": "Set the image area back to FX before installing other firmware",
-            "zh-Hans": "刷其他固件前先把图像区域改回 FX",
-            "zh-Hant": "更新其他韌體前先將影像區域改回 FX"
+            "zh-Hans": "\u5237\u5176\u4ed6\u56fa\u4ef6\u524d\u5148\u628a\u56fe\u50cf\u533a\u57df\u6539\u56de FX",
+            "zh-Hant": "\u66f4\u65b0\u5176\u4ed6\u97cc\u9ad4\u524d\u5148\u5c07\u5f71\u50cf\u5340\u57df\u6539\u56de FX"
           },
           "detail": {
             "en": "Stock firmware and packages without this group have no settings for the new areas; live view can keep retrying or stay black.",
-            "zh-Hans": "原厂固件和不含本组的包没有新区域的参数，取景可能反复重试或保持黑屏。",
-            "zh-Hant": "原廠韌體和不含本組的套件沒有新區域的參數，實時顯示可能反覆重試或保持黑屏。"
+            "zh-Hans": "\u539f\u5382\u56fa\u4ef6\u548c\u4e0d\u542b\u672c\u7ec4\u7684\u5305\u6ca1\u6709\u65b0\u533a\u57df\u7684\u53c2\u6570\uff0c\u53d6\u666f\u53ef\u80fd\u53cd\u590d\u91cd\u8bd5\u6216\u4fdd\u6301\u9ed1\u5c4f\u3002",
+            "zh-Hant": "\u539f\u5ee0\u97cc\u9ad4\u548c\u4e0d\u542b\u672c\u7d44\u7684\u5957\u4ef6\u6c92\u6709\u65b0\u5340\u57df\u7684\u53c3\u6578\uff0c\u5be6\u6642\u986f\u793a\u53ef\u80fd\u53cd\u8986\u91cd\u8a66\u6216\u4fdd\u6301\u9ed1\u5c4f\u3002"
           },
           "source": {
             "path": "docs/photo-crop.md",
@@ -502,13 +512,13 @@
           "level": "caution",
           "title": {
             "en": "SDR HEIF changes which options are available",
-            "zh-Hans": "选 SDR HEIF 后可用选项会变化",
-            "zh-Hant": "選 SDR HEIF 後可用選項會改變"
+            "zh-Hans": "\u9009 SDR HEIF \u540e\u53ef\u7528\u9009\u9879\u4f1a\u53d8\u5316",
+            "zh-Hant": "\u9078 SDR HEIF \u5f8c\u53ef\u7528\u9078\u9805\u6703\u6539\u8b8a"
           },
           "detail": {
             "en": "HDR overlay and multiple exposure are disabled, and time-lapse movies are fixed to H.265 10-bit. Selecting JPEG restores them.",
-            "zh-Hans": "HDR 叠加与多重曝光禁用，延时视频固定为 H.265 10 位。改回 JPEG 即可恢复。",
-            "zh-Hant": "HDR 疊加與多重曝光停用，縮時短片固定為 H.265 10 位元。改回 JPEG 即可恢復。"
+            "zh-Hans": "HDR \u53e0\u52a0\u4e0e\u591a\u91cd\u66dd\u5149\u7981\u7528\uff0c\u5ef6\u65f6\u89c6\u9891\u56fa\u5b9a\u4e3a H.265 10 \u4f4d\u3002\u6539\u56de JPEG \u5373\u53ef\u6062\u590d\u3002",
+            "zh-Hant": "HDR \u758a\u52a0\u8207\u591a\u91cd\u66dd\u5149\u505c\u7528\uff0c\u7e2e\u6642\u77ed\u7247\u56fa\u5b9a\u70ba H.265 10 \u4f4d\u5143\u3002\u6539\u56de JPEG \u5373\u53ef\u6062\u5fa9\u3002"
           },
           "source": {
             "path": "docs/sdr-heif.md",
@@ -516,71 +526,173 @@
           }
         },
         {
+          "level": "caution",
+          "title": {
+            "en": "Adobe compatibility with cropped RAW",
+            "zh-Hans": "\u65b0\u589e\u753b\u5e45\u7684 RAW \u6709 Adobe \u517c\u5bb9\u6027\u9650\u5236",
+            "zh-Hant": "\u65b0\u589e\u756b\u5e45\u7684 RAW \u6709 Adobe \u76f8\u5bb9\u6027\u9650\u5236"
+          },
+          "detail": {
+            "en": "Adobe software may reject cropped 2.39:1 and XPan NEFs or show 4:3 as DX. NX Studio 1.11.0 exported all three lossless crops at the correct sizes. For Adobe workflows, try Uncropped RAW before shooting.",
+            "zh-Hans": "\u5b9e\u88c1\u7684 2.39:1 \u548c XPan \u53ef\u80fd\u6253\u4e0d\u5f00\uff0c4:3 \u53ef\u80fd\u53ea\u663e\u793a\u4e2d\u592e DX \u533a\u57df\u3002NX Studio 1.11.0 \u53ef\u6309\u539f\u5c3a\u5bf8\u5bfc\u51fa\u8fd9\u4e09\u79cd\u65e0\u635f\u6837\u7247\u3002\u4f7f\u7528 Adobe \u8f6f\u4ef6\u65f6\uff0c\u5efa\u8bae\u62cd\u6444\u524d\u6253\u5f00\u201cRAW \u4e0d\u88c1\u5207\u201d\u3002",
+            "zh-Hant": "\u5be6\u969b\u88c1\u526a\u7684 2.39:1 \u548c XPan \u53ef\u80fd\u7121\u6cd5\u958b\u555f\uff0c4:3 \u53ef\u80fd\u53ea\u986f\u793a\u4e2d\u592e DX \u5340\u57df\u3002NX Studio 1.11.0 \u53ef\u6309\u539f\u5c3a\u5bf8\u532f\u51fa\u9019\u4e09\u7a2e\u7121\u640d\u6a23\u7247\u3002\u4f7f\u7528 Adobe \u8edf\u9ad4\u6642\uff0c\u5efa\u8b70\u62cd\u651d\u524d\u958b\u555f\u300cRAW \u4e0d\u88c1\u526a\u300d\u3002"
+          },
+          "source": {
+            "path": "docs/known-issues.md",
+            "quote": "\u90e8\u5206 Adobe \u8f6f\u4ef6\u53ef\u80fd\u65e0\u6cd5\u6253\u5f00\u6216\u6b63\u786e\u88c1\u5207\u65b0\u589e\u753b\u5e45\u7684 NEF"
+          }
+        },
+        {
+          "level": "caution",
+          "title": {
+            "en": "NX Studio may enable HDR for an SDR NEF",
+            "zh-Hans": "NX Studio \u53ef\u80fd\u5bf9 SDR \u539f\u7247\u542f\u7528 HDR \u8c03\u6574",
+            "zh-Hant": "NX Studio \u53ef\u80fd\u5c0d SDR \u539f\u59cb\u6a94\u555f\u7528 HDR \u8abf\u6574"
+          },
+          "detail": {
+            "en": "With RAW+SDR HEIF, an NEF may export too bright. For SDR files, turn off HDR editing in Adjustments before exporting. Choose the range separately for native HLG.",
+            "zh-Hans": "\u62cd\u6444 RAW\uff0bSDR HEIF \u65f6\uff0cNEF \u5bfc\u51fa\u540e\u53ef\u80fd\u504f\u4eae\u3002\u5904\u7406\u8fd9\u7c7b SDR \u539f\u7247\u65f6\uff0c\u8bf7\u5728\u201c\u8c03\u6574\u201d\u4e2d\u53d6\u6d88\u52fe\u9009\u201c\u4f7f\u7528HDR\u8fdb\u884c\u8c03\u6574\u201d\u518d\u5bfc\u51fa\u3002\u539f\u751f HLG \u6309\u8f93\u51fa\u9700\u6c42\u9009\u62e9\u3002",
+            "zh-Hant": "\u62cd\u651d RAW\uff0bSDR HEIF \u6642\uff0cNEF \u532f\u51fa\u5f8c\u53ef\u80fd\u504f\u4eae\u3002\u8655\u7406\u9019\u985e SDR \u539f\u59cb\u6a94\u6642\uff0c\u8acb\u5728\u300c\u8abf\u6574\u300d\u4e2d\u95dc\u9589 HDR \u8abf\u6574\u518d\u532f\u51fa\u3002\u539f\u751f HLG \u8acb\u4f9d\u8f38\u51fa\u9700\u6c42\u9078\u64c7\u3002"
+          },
+          "source": {
+            "path": "docs/known-issues.md",
+            "quote": "NX Studio \u53ef\u80fd\u5bf9 SDR \u539f\u7247\u542f\u7528 HDR \u8c03\u6574"
+          }
+        },
+        {
+          "level": "note",
+          "title": {
+            "en": "Keep the NEF for the full frame",
+            "zh-Hans": "\u4fdd\u7559\u5168\u5e45\u9700\u8981\u4fdd\u5b58 NEF",
+            "zh-Hant": "\u4fdd\u7559\u5168\u5e45\u9700\u8981\u5132\u5b58 NEF"
+          },
+          "detail": {
+            "en": "JPEG and HEIF keep the crop. Reset the crop in a compatible editor to see the full NEF. High-speed modes suspend this option.",
+            "zh-Hans": "JPEG\uff0fHEIF \u4ecd\u6309\u6240\u9009\u753b\u5e45\u4fdd\u5b58\u3002\u8f6f\u4ef6\u53ef\u80fd\u5148\u663e\u793a\u88c1\u5207\u6784\u56fe\uff0c\u91cd\u7f6e\u88c1\u5207\u53ef\u67e5\u770b\u5168\u5e45\u3002\u9ad8\u901f\u6863\u6682\u505c\u6b64\u529f\u80fd\u3002",
+            "zh-Hant": "JPEG\uff0fHEIF \u4ecd\u6309\u6240\u9078\u756b\u5e45\u5132\u5b58\u3002\u8edf\u9ad4\u53ef\u80fd\u5148\u986f\u793a\u88c1\u526a\u69cb\u5716\uff0c\u91cd\u8a2d\u88c1\u526a\u53ef\u67e5\u770b\u5168\u5e45\u3002\u9ad8\u901f\u6a21\u5f0f\u66ab\u505c\u6b64\u529f\u80fd\u3002"
+          },
+          "source": {
+            "path": "docs/photo-crop.md",
+            "quote": "\u53ea\u4fdd\u7559\u914d\u5957 JPEG\uff0fHEIF \u65e0\u6cd5\u6062\u590d\u5168\u5e45"
+          }
+        },
+        {
+          "level": "note",
+          "title": {
+            "en": "NX Studio may stretch the initial preview",
+            "zh-Hans": "NX Studio \u521d\u59cb\u9884\u89c8\u53ef\u80fd\u62c9\u4f38",
+            "zh-Hant": "NX Studio \u521d\u59cb\u9810\u89bd\u53ef\u80fd\u62c9\u4f38"
+          },
+          "detail": {
+            "en": "With Uncropped RAW, the main preview may stretch a different aspect ratio to 3:2. The navigator keeps the original framing. Adjusting a RAW setting renders the full FX frame.",
+            "zh-Hans": "\u5f00\u542f\u201cRAW \u4e0d\u88c1\u5207\u201d\u540e\uff0c\u975e 3:2 \u6784\u56fe\u7684\u4e3b\u9884\u89c8\u53ef\u80fd\u88ab\u62c9\u6210 3:2\uff0c\u5bfc\u822a\u5c0f\u7a97\u4ecd\u4fdd\u7559\u539f\u6bd4\u4f8b\u3002\u8c03\u6574\u66dd\u5149\u7b49 RAW \u53c2\u6570\u540e\u53ef\u770b\u5230\u5b8c\u6574 FX \u753b\u9762\u3002",
+            "zh-Hant": "\u958b\u555f\u300cRAW \u4e0d\u88c1\u526a\u300d\u5f8c\uff0c\u975e 3:2 \u69cb\u5716\u7684\u4e3b\u9810\u89bd\u53ef\u80fd\u88ab\u62c9\u6210 3:2\uff0c\u5c0e\u89bd\u5c0f\u8996\u7a97\u4ecd\u4fdd\u7559\u539f\u6bd4\u4f8b\u3002\u8abf\u6574\u66dd\u5149\u7b49 RAW \u53c3\u6578\u5f8c\u53ef\u770b\u5230\u5b8c\u6574 FX \u756b\u9762\u3002"
+          },
+          "source": {
+            "path": "docs/known-issues.md",
+            "quote": "NX Studio \u521d\u59cb\u9884\u89c8\u53ef\u80fd\u62c9\u4f38"
+          }
+        },
+        {
+          "level": "note",
+          "title": {
+            "en": "An overlay can include more than the preview",
+            "zh-Hans": "\u56fe\u50cf\u53e0\u52a0\u7684\u9884\u89c8\u8303\u56f4\u53ef\u80fd\u5c0f\u4e8e\u6210\u7247",
+            "zh-Hant": "\u5f71\u50cf\u91cd\u758a\u7684\u9810\u89bd\u7bc4\u570d\u53ef\u80fd\u5c0f\u65bc\u6210\u54c1"
+          },
+          "detail": {
+            "en": "Pairing uses the RAW area. The preview shows the shared crop at the first image\u2019s aspect ratio. Saving can include the full FX frame. Standalone D-Lighting retains the shooting area.",
+            "zh-Hans": "\u4e0d\u88c1\u5207 NEF \u6309\u5b9e\u9645 RAW \u753b\u5e45\u914d\u5bf9\u3002\u9884\u89c8\u6309\u9996\u5f20\u6bd4\u4f8b\u663e\u793a\u5171\u540c\u533a\u57df\uff0c\u6210\u7247\u53ef\u4fdd\u7559 FX \u5168\u5e45\u3002\u5355\u9879 D-Lighting \u5219\u4fdd\u7559\u62cd\u6444\u753b\u5e45\u3002",
+            "zh-Hant": "\u4e0d\u88c1\u526a NEF \u4f9d\u5be6\u969b RAW \u756b\u5e45\u914d\u5c0d\u3002\u9810\u89bd\u6309\u9996\u5f35\u6bd4\u4f8b\u986f\u793a\u5171\u540c\u5340\u57df\uff0c\u6210\u54c1\u53ef\u4fdd\u7559 FX \u5168\u5e45\u3002\u55ae\u9805 D-Lighting \u5247\u4fdd\u7559\u62cd\u651d\u756b\u5e45\u3002"
+          },
+          "source": {
+            "path": "docs/known-issues.md",
+            "quote": "\u914d\u5bf9\u770b NEF \u7684\u5b9e\u9645\u753b\u5e45"
+          }
+        },
+        {
           "level": "note",
           "title": {
             "en": "HEIF support varies by app",
-            "zh-Hans": "HEIF 兼容性因软件而异",
-            "zh-Hant": "HEIF 相容性因軟體而異"
+            "zh-Hans": "HEIF \u517c\u5bb9\u6027\u56e0\u8f6f\u4ef6\u800c\u5f02",
+            "zh-Hant": "HEIF \u76f8\u5bb9\u6027\u56e0\u8edf\u9ad4\u800c\u7570"
           },
           "detail": {
             "en": "Confirmed in macOS Preview, iPhone Photos, Windows 11 Photos and the Xiaomi 13 Ultra gallery; other apps, devices and system versions may not read the files correctly.",
-            "zh-Hans": "已在 macOS 预览、iPhone 照片、Windows 11 照片和小米 13 Ultra 相册中确认；其他软件、设备和系统版本不保证能正常识别。",
-            "zh-Hant": "已在 macOS 預覽程式、iPhone 相片、Windows 11 相片與小米 13 Ultra 相簿中確認；其他軟體、裝置與系統版本不保證能正常識別。"
+            "zh-Hans": "\u5df2\u5728 macOS \u9884\u89c8\u3001iPhone \u7167\u7247\u3001Windows 11 \u7167\u7247\u548c\u5c0f\u7c73 13 Ultra \u76f8\u518c\u4e2d\u786e\u8ba4\uff1b\u5176\u4ed6\u8f6f\u4ef6\u3001\u8bbe\u5907\u548c\u7cfb\u7edf\u7248\u672c\u4e0d\u4fdd\u8bc1\u80fd\u6b63\u5e38\u8bc6\u522b\u3002",
+            "zh-Hant": "\u5df2\u5728 macOS \u9810\u89bd\u7a0b\u5f0f\u3001iPhone \u76f8\u7247\u3001Windows 11 \u76f8\u7247\u8207\u5c0f\u7c73 13 Ultra \u76f8\u7c3f\u4e2d\u78ba\u8a8d\uff1b\u5176\u4ed6\u8edf\u9ad4\u3001\u88dd\u7f6e\u8207\u7cfb\u7d71\u7248\u672c\u4e0d\u4fdd\u8b49\u80fd\u6b63\u5e38\u8b58\u5225\u3002"
           },
           "source": {
             "path": "docs/sdr-heif.md",
-            "quote": "HEIF 兼容性因软件而异"
+            "quote": "HEIF \u517c\u5bb9\u6027\u56e0\u8f6f\u4ef6\u800c\u5f02"
           }
         },
         {
           "level": "note",
           "title": {
             "en": "No HEIF at C15 to C120",
-            "zh-Hans": "C15 至 C120 不能拍 HEIF",
-            "zh-Hant": "C15 至 C120 無法拍攝 HEIF"
+            "zh-Hans": "C15 \u81f3 C120 \u4e0d\u80fd\u62cd HEIF",
+            "zh-Hant": "C15 \u81f3 C120 \u7121\u6cd5\u62cd\u651d HEIF"
           },
           "detail": {
-            "en": "These modes use JPEG for compressed photos and disable HEIF; an ordinary release mode restores the bank’s saved choice.",
-            "zh-Hans": "这些档位的压缩照片临时改用 JPEG，HEIF 禁用；回到普通释放模式即恢复该菜单库保存的选择。",
-            "zh-Hant": "這些檔位的壓縮相片暫時改用 JPEG，HEIF 停用；回到一般快門釋放模式即恢復該選單庫儲存的選擇。"
+            "en": "These modes use JPEG for compressed photos and disable HEIF; an ordinary release mode restores the bank\u2019s saved choice.",
+            "zh-Hans": "\u8fd9\u4e9b\u6863\u4f4d\u7684\u538b\u7f29\u7167\u7247\u4e34\u65f6\u6539\u7528 JPEG\uff0cHEIF \u7981\u7528\uff1b\u56de\u5230\u666e\u901a\u91ca\u653e\u6a21\u5f0f\u5373\u6062\u590d\u8be5\u83dc\u5355\u5e93\u4fdd\u5b58\u7684\u9009\u62e9\u3002",
+            "zh-Hant": "\u9019\u4e9b\u6a94\u4f4d\u7684\u58d3\u7e2e\u76f8\u7247\u66ab\u6642\u6539\u7528 JPEG\uff0cHEIF \u505c\u7528\uff1b\u56de\u5230\u4e00\u822c\u5feb\u9580\u91cb\u653e\u6a21\u5f0f\u5373\u6062\u5fa9\u8a72\u9078\u55ae\u5eab\u5132\u5b58\u7684\u9078\u64c7\u3002"
           },
           "source": {
             "path": "docs/sdr-heif.md",
-            "quote": "C15 至 C120 不能拍 HEIF"
+            "quote": "C15 \u81f3 C120 \u4e0d\u80fd\u62cd HEIF"
           }
         },
         {
           "level": "note",
           "title": {
             "en": "No added image areas in high-speed capture",
-            "zh-Hans": "高速画面捕捉中不能用新增画幅",
-            "zh-Hant": "高速畫面捕捉中無法使用新增畫幅"
+            "zh-Hans": "\u9ad8\u901f\u753b\u9762\u6355\u6349\u4e2d\u4e0d\u80fd\u7528\u65b0\u589e\u753b\u5e45",
+            "zh-Hant": "\u9ad8\u901f\u756b\u9762\u6355\u6349\u4e2d\u7121\u6cd5\u4f7f\u7528\u65b0\u589e\u756b\u5e45"
           },
           "detail": {
             "en": "C15/C30 offer only FX and DX; at C60/C120 Choose image area is unavailable, as on the stock camera.",
-            "zh-Hans": "C15/C30 只能选 FX 和 DX；C60/C120 与原厂一样不能选择图像区域。",
-            "zh-Hant": "C15/C30 只能選 FX 與 DX；C60/C120 與原廠一樣無法選擇影像區域。"
+            "zh-Hans": "C15/C30 \u53ea\u80fd\u9009 FX \u548c DX\uff1bC60/C120 \u4e0e\u539f\u5382\u4e00\u6837\u4e0d\u80fd\u9009\u62e9\u56fe\u50cf\u533a\u57df\u3002",
+            "zh-Hant": "C15/C30 \u53ea\u80fd\u9078 FX \u8207 DX\uff1bC60/C120 \u8207\u539f\u5ee0\u4e00\u6a23\u7121\u6cd5\u9078\u64c7\u5f71\u50cf\u5340\u57df\u3002"
           },
           "source": {
             "path": "docs/photo-crop.md",
-            "quote": "高速画面捕捉中不能用新增画幅"
+            "quote": "\u9ad8\u901f\u753b\u9762\u6355\u6349\u4e2d\u4e0d\u80fd\u7528\u65b0\u589e\u753b\u5e45"
           }
         },
         {
           "level": "note",
           "title": {
             "en": "Software may name the crop wrongly",
-            "zh-Hans": "软件显示的裁切名称可能不对",
-            "zh-Hant": "軟體顯示的裁切名稱可能不正確"
+            "zh-Hans": "\u8f6f\u4ef6\u663e\u793a\u7684\u88c1\u5207\u540d\u79f0\u53ef\u80fd\u4e0d\u5bf9",
+            "zh-Hant": "\u8edf\u9ad4\u986f\u793a\u7684\u88c1\u5207\u540d\u7a31\u53ef\u80fd\u4e0d\u6b63\u78ba"
           },
           "detail": {
             "en": "Pixel sizes are correct, but the metadata reuses stock crop codes: exiftool shows 4:3 as \"5:4 Crop\", 2.39:1 as \"3:2 Crop\" and 65:24 as \"2.8x Movie Crop\".",
-            "zh-Hans": "像素尺寸正确，但元数据借用原厂的裁切代码：exiftool 把 4:3 显示为“5:4 Crop”，2.39:1 显示为“3:2 Crop”，65:24 显示为“2.8x Movie Crop”。",
-            "zh-Hant": "像素尺寸正確，但中繼資料借用原廠的裁切代碼：exiftool 將 4:3 顯示為「5:4 Crop」，2.39:1 顯示為「3:2 Crop」，65:24 顯示為「2.8x Movie Crop」。"
+            "zh-Hans": "\u50cf\u7d20\u5c3a\u5bf8\u6b63\u786e\uff0c\u4f46\u5143\u6570\u636e\u501f\u7528\u539f\u5382\u7684\u88c1\u5207\u4ee3\u7801\uff1aexiftool \u628a 4:3 \u663e\u793a\u4e3a\u201c5:4 Crop\u201d\uff0c2.39:1 \u663e\u793a\u4e3a\u201c3:2 Crop\u201d\uff0c65:24 \u663e\u793a\u4e3a\u201c2.8x Movie Crop\u201d\u3002",
+            "zh-Hant": "\u50cf\u7d20\u5c3a\u5bf8\u6b63\u78ba\uff0c\u4f46\u4e2d\u7e7c\u8cc7\u6599\u501f\u7528\u539f\u5ee0\u7684\u88c1\u5207\u4ee3\u78bc\uff1aexiftool \u5c07 4:3 \u986f\u793a\u70ba\u300c5:4 Crop\u300d\uff0c2.39:1 \u986f\u793a\u70ba\u300c3:2 Crop\u300d\uff0c65:24 \u986f\u793a\u70ba\u300c2.8x Movie Crop\u300d\u3002"
           },
           "source": {
             "path": "docs/photo-crop.md",
             "quote": "2.8x Movie Crop"
+          }
+        },
+        {
+          "level": "note",
+          "title": {
+            "en": "HLG D-Lighting can take time",
+            "zh-Hans": "HLG \u5355\u9879 D-Lighting \u53ef\u80fd\u8f83\u6162",
+            "zh-Hant": "HLG \u55ae\u9805 D-Lighting \u53ef\u80fd\u8f03\u6162"
+          },
+          "detail": {
+            "en": "Standalone D-Lighting preserves HLG colour on HLG originals. Wait for the camera to finish saving.",
+            "zh-Hans": "\u5355\u72ec\u5bf9 HLG \u539f\u7247\u5e94\u7528 D-Lighting \u65f6\uff0c\u8f93\u51fa\u4fdd\u7559 HLG \u8272\u5f69\u3002\u8bf7\u7b49\u5199\u5165\u5b8c\u6210\u518d\u7ee7\u7eed\u64cd\u4f5c\u3002",
+            "zh-Hant": "\u5c0d HLG \u539f\u7247\u55ae\u7368\u5957\u7528 D-Lighting \u6642\uff0c\u8f38\u51fa\u4fdd\u7559 HLG \u8272\u5f69\u3002\u8acb\u7b49\u5beb\u5165\u5b8c\u6210\u518d\u7e7c\u7e8c\u64cd\u4f5c\u3002"
+          },
+          "source": {
+            "path": "docs/known-issues.md",
+            "quote": "HLG \u5355\u9879 D-Lighting \u5904\u7406\u53ef\u80fd\u8f83\u6162"
           }
         }
       ],
@@ -588,24 +700,24 @@
         {
           "title": {
             "en": "SDR HEIF guide",
-            "zh-Hans": "SDR HEIF 指南",
-            "zh-Hant": "SDR HEIF 指南"
+            "zh-Hans": "SDR HEIF \u6307\u5357",
+            "zh-Hant": "SDR HEIF \u6307\u5357"
           },
           "path": "docs/sdr-heif.md"
         },
         {
           "title": {
             "en": "Photo crop guide",
-            "zh-Hans": "照片裁切指南",
-            "zh-Hant": "相片裁切指南"
+            "zh-Hans": "\u7167\u7247\u88c1\u5207\u6307\u5357",
+            "zh-Hant": "\u76f8\u7247\u88c1\u5207\u6307\u5357"
           },
           "path": "docs/photo-crop.md"
         },
         {
           "title": {
             "en": "Pixel-shift guide",
-            "zh-Hans": "像素偏移指南",
-            "zh-Hant": "像素位移指南"
+            "zh-Hans": "\u50cf\u7d20\u504f\u79fb\u6307\u5357",
+            "zh-Hant": "\u50cf\u7d20\u4f4d\u79fb\u6307\u5357"
           },
           "path": "docs/pixelshift.md"
         }
@@ -613,33 +725,33 @@
       "guide": [
         {
           "en": "In the photo shooting menu open Tone mode, press right on SDR (or tap File format) and choose HEIF.",
-          "zh-Hans": "在照片拍摄菜单打开“色调模式”，在 SDR 行按右键（或点按“文件格式”），选择 HEIF。",
-          "zh-Hant": "在相片拍攝選單開啟「色調模式」，在 SDR 列按右鍵（或點按「檔案格式」），選擇 HEIF。"
+          "zh-Hans": "\u5728\u7167\u7247\u62cd\u6444\u83dc\u5355\u6253\u5f00\u201c\u8272\u8c03\u6a21\u5f0f\u201d\uff0c\u5728 SDR \u884c\u6309\u53f3\u952e\uff08\u6216\u70b9\u6309\u201c\u6587\u4ef6\u683c\u5f0f\u201d\uff09\uff0c\u9009\u62e9 HEIF\u3002",
+          "zh-Hant": "\u5728\u76f8\u7247\u62cd\u651d\u9078\u55ae\u958b\u555f\u300c\u8272\u8abf\u6a21\u5f0f\u300d\uff0c\u5728 SDR \u5217\u6309\u53f3\u9375\uff08\u6216\u9ede\u6309\u300c\u6a94\u6848\u683c\u5f0f\u300d\uff09\uff0c\u9078\u64c7 HEIF\u3002"
         },
         {
           "en": "Tone mode now reads SDR-H and photos are saved as 10-bit .HIF; choose JPEG again to return.",
-          "zh-Hans": "“色调模式”随即显示 SDR-H，照片保存为 10 位 .HIF；再选 JPEG 即可改回。",
-          "zh-Hant": "「色調模式」隨即顯示 SDR-H，相片儲存為 10 位元 .HIF；再選 JPEG 即可改回。"
+          "zh-Hans": "\u201c\u8272\u8c03\u6a21\u5f0f\u201d\u968f\u5373\u663e\u793a SDR-H\uff0c\u7167\u7247\u4fdd\u5b58\u4e3a 10 \u4f4d .HIF\uff1b\u518d\u9009 JPEG \u5373\u53ef\u6539\u56de\u3002",
+          "zh-Hant": "\u300c\u8272\u8abf\u6a21\u5f0f\u300d\u96a8\u5373\u986f\u793a SDR-H\uff0c\u76f8\u7247\u5132\u5b58\u70ba 10 \u4f4d\u5143 .HIF\uff1b\u518d\u9078 JPEG \u5373\u53ef\u6539\u56de\u3002"
         },
         {
-          "en": "4:3, 2.39:1 and 65:24 are added; choose them in the photo menu, the i menu or with an Fn button.",
-          "zh-Hans": "新增 4:3、2.39:1、65:24，照片菜单、i 菜单和 Fn 键均可选择。",
-          "zh-Hant": "新增 4:3、2.39:1、65:24，相片選單、i 選單與 Fn 按鈕皆可選擇。"
+          "en": "Choose a crop from the photo menu, i menu or an assigned Fn button.",
+          "zh-Hans": "\u4ece\u201c\u56fe\u50cf\u533a\u57df\u201d\u9009\u62e9\u753b\u5e45\u3002\u7167\u7247\u83dc\u5355\u3001i \u83dc\u5355\u548c\u6307\u5b9a\u7684 Fn \u952e\u5747\u53ef\u9009\u62e9\u3002",
+          "zh-Hant": "\u5f9e\u300c\u5f71\u50cf\u5340\u57df\u300d\u9078\u64c7\u756b\u5e45\u3002\u62cd\u651d\u9078\u55ae\u3001i \u9078\u55ae\u548c\u6307\u5b9a\u7684 Fn \u9375\u5747\u53ef\u9078\u64c7\u3002"
         },
         {
-          "en": "Live view shows the cropped frame. At L, 2.39:1 is 8256×3456 and 65:24 is 8256×3048; NEFs are cropped too.",
-          "zh-Hans": "取景显示裁切后的画面。L 尺寸下 2.39:1 为 8256×3456，65:24 为 8256×3048；NEF 同样裁切。",
-          "zh-Hant": "實時顯示呈現裁切後的畫面。L 尺寸下 2.39:1 為 8256×3456，65:24 為 8256×3048；NEF 同樣裁切。"
+          "en": "Turn on Uncropped RAW. The companion image keeps the crop. The NEF retains the full FX frame beyond it.",
+          "zh-Hans": "\u6253\u5f00\u201cRAW \u4e0d\u88c1\u5207\u201d\u3002\u914d\u5957\u7167\u7247\u4fdd\u7559\u6784\u56fe\uff0cNEF \u53ef\u6062\u590d\u753b\u6846\u5916\u7684 FX \u753b\u9762\u3002",
+          "zh-Hant": "\u958b\u555f\u300cRAW \u4e0d\u88c1\u526a\u300d\u3002\u914d\u5c0d\u7167\u7247\u4fdd\u7559\u69cb\u5716\uff0cNEF \u53ef\u6062\u5fa9\u756b\u6846\u5916\u7684 FX \u756b\u9762\u3002"
         },
         {
           "en": "In Pixel shift merge, OK ticks complete groups from either card.",
-          "zh-Hans": "在“像素变化合成”中按 OK 勾选两张卡上的完整组。",
-          "zh-Hant": "在「像素位移合成」中按 OK 勾選兩張記憶卡上的完整組。"
+          "zh-Hans": "\u5728\u201c\u50cf\u7d20\u53d8\u5316\u5408\u6210\u201d\u4e2d\u6309 OK \u52fe\u9009\u4e24\u5f20\u5361\u4e0a\u7684\u5b8c\u6574\u7ec4\u3002",
+          "zh-Hant": "\u5728\u300c\u50cf\u7d20\u4f4d\u79fb\u5408\u6210\u300d\u4e2d\u6309 OK \u52fe\u9078\u5169\u5f35\u8a18\u61b6\u5361\u4e0a\u7684\u5b8c\u6574\u7d44\u3002"
         },
         {
-          "en": "Merging writes an NEFX in the camera: 8256×5504 from 4 or 8 frames, 16512×11008 from 16 or 32.",
-          "zh-Hans": "选择合成后在机内生成 NEFX：4／8 张输出 8256×5504，16／32 张输出 16512×11008。",
-          "zh-Hant": "選擇合成後在機內產生 NEFX：4／8 張輸出 8256×5504，16／32 張輸出 16512×11008。"
+          "en": "Merging writes an NEFX in the camera: 8256\u00d75504 from 4 or 8 frames, 16512\u00d711008 from 16 or 32.",
+          "zh-Hans": "\u9009\u62e9\u5408\u6210\u540e\u5728\u673a\u5185\u751f\u6210 NEFX\uff1a4\uff0f8 \u5f20\u8f93\u51fa 8256\u00d75504\uff0c16\uff0f32 \u5f20\u8f93\u51fa 16512\u00d711008\u3002",
+          "zh-Hant": "\u9078\u64c7\u5408\u6210\u5f8c\u5728\u6a5f\u5167\u7522\u751f NEFX\uff1a4\uff0f8 \u5f35\u8f38\u51fa 8256\u00d75504\uff0c16\uff0f32 \u5f35\u8f38\u51fa 16512\u00d711008\u3002"
         }
       ]
     },
@@ -647,176 +759,198 @@
       "id": "raw-precapture",
       "name": {
         "en": "RAW Pre-capture",
-        "zh-Hans": "RAW 预拍摄",
-        "zh-Hant": "RAW 預拍攝"
+        "zh-Hans": "RAW \u9884\u62cd\u6444",
+        "zh-Hant": "RAW \u9810\u62cd\u651d"
       },
       "summary": {
-        "en": "C15/C30 high-speed capture also saves RAW",
-        "zh-Hans": "C15／C30 高速画面捕捉同时保存 RAW",
-        "zh-Hant": "C15／C30 高速畫面捕捉同時儲存 RAW"
+        "en": "HE or HE\u2605 RAW at C15, C30, C60 and C120",
+        "zh-Hans": "C15\u3001C30\u3001C60 \u548c C120 \u53ef\u4fdd\u5b58 HE\uff0fHE\u2605 RAW",
+        "zh-Hant": "C15\u3001C30\u3001C60 \u548c C120 \u53ef\u5132\u5b58 HE\uff0fHE\u2605 RAW"
       },
       "intro": {
-        "en": "C15/C30 high-speed frame capture can also save RAW (FX/DX, HE/HE★). Image quality uses the ordinary menu: RAW+JPEG, RAW or JPEG, and the remaining count follows the actual RAW and JPEG quality. Pre-capture has no lossless compression: C15/C30 disable the lossless option and record a saved lossless setting as HE★ until ordinary shooting restores it.",
-        "zh-Hans": "高速画面捕捉 C15／C30 可同时保存 RAW（FX／DX，HE／HE★）。画质使用普通画质菜单，可选 RAW+JPEG、RAW 或 JPEG，剩余张数按实际的 RAW 与 JPEG 画质计算。预拍不支持无损压缩：C15／C30 中无损选项禁用，保存的无损按 HE★ 记录，回到普通拍照即恢复。",
-        "zh-Hant": "高速畫面捕捉 C15／C30 可同時儲存 RAW（FX／DX，HE／HE★）。影像品質使用一般畫質選單，可選 RAW+JPEG、RAW 或 JPEG，剩餘張數依實際的 RAW 與 JPEG 畫質計算。預拍不支援無損壓縮：C15／C30 中無損壓縮選項停用，儲存的無損壓縮以 HE★ 記錄，回到一般拍攝即恢復。"
+        "en": "Half-press to buffer frames. Press fully to save the moments before the shutter release as well. Choose FX or DX at C15/C30. C60 uses DX and C120 keeps the FX field of view at S. The same image quality applies before and after release.",
+        "zh-Hans": "\u534a\u6309\u5feb\u95e8\u7f13\u5b58\u753b\u9762\uff0c\u5168\u6309\u65f6\u8fde\u540c\u5feb\u95e8\u524d\u7684\u77ac\u95f4\u4e00\u8d77\u4fdd\u5b58\u3002C15 \u548c C30 \u53ef\u9009 FX \u6216 DX\uff0cC60 \u56fa\u5b9a DX\uff0cC120 \u4fdd\u7559 FX \u89c6\u89d2\uff0c\u5c3a\u5bf8\u56fa\u5b9a\u4e3a S\u3002\u9884\u62cd\u5e27\u4e0e\u5168\u6309\u540e\u7684\u7167\u7247\u5171\u7528\u56fe\u50cf\u54c1\u8d28\u8bbe\u7f6e\u3002",
+        "zh-Hant": "\u534a\u6309\u5feb\u9580\u66ab\u5b58\u756b\u9762\uff0c\u5168\u6309\u6642\u4e00\u4f75\u5132\u5b58\u5feb\u9580\u524d\u7684\u77ac\u9593\u3002C15 \u548c C30 \u53ef\u9078 FX \u6216 DX\uff0cC60 \u56fa\u5b9a DX\uff0cC120 \u4fdd\u7559 FX \u8996\u89d2\uff0c\u5c3a\u5bf8\u56fa\u5b9a\u70ba S\u3002\u9810\u62cd\u8207\u5168\u6309\u5f8c\u7684\u7167\u7247\u5171\u7528\u5f71\u50cf\u54c1\u8cea\u8a2d\u5b9a\u3002"
       },
       "includes": [
         {
-          "en": "C15/C30 RAW pre-capture (FX/DX, HE/HE★)",
-          "zh-Hans": "C15／C30 RAW 预拍（FX／DX，HE／HE★）",
-          "zh-Hant": "C15／C30 RAW 預拍（FX／DX，HE／HE★）"
+          "en": "Up to 15, 30, 60 or 120 frames for one second of history",
+          "zh-Hans": "\u9884\u62cd 1 \u79d2\u65f6\u6700\u591a\u4fdd\u7559 15\u300130\u300160 \u6216 120 \u5f20",
+          "zh-Hant": "\u9810\u62cd 1 \u79d2\u6642\u6700\u591a\u4fdd\u7559 15\u300130\u300160 \u6216 120 \u5f35"
         },
         {
           "en": "Ordinary quality menu: RAW+JPEG, RAW or JPEG",
-          "zh-Hans": "普通画质菜单：RAW+JPEG、RAW 或 JPEG",
-          "zh-Hant": "一般畫質選單：RAW+JPEG、RAW 或 JPEG"
+          "zh-Hans": "\u666e\u901a\u753b\u8d28\u83dc\u5355\uff1aRAW+JPEG\u3001RAW \u6216 JPEG",
+          "zh-Hant": "\u4e00\u822c\u756b\u8cea\u9078\u55ae\uff1aRAW+JPEG\u3001RAW \u6216 JPEG"
         },
         {
           "en": "Remaining count follows the actual RAW/JPEG quality",
-          "zh-Hans": "剩余张数按实际 RAW／JPEG 画质计算",
-          "zh-Hant": "剩餘張數依實際 RAW／JPEG 畫質計算"
+          "zh-Hans": "\u5269\u4f59\u5f20\u6570\u6309\u5b9e\u9645 RAW\uff0fJPEG \u753b\u8d28\u8ba1\u7b97",
+          "zh-Hant": "\u5269\u9918\u5f35\u6578\u4f9d\u5be6\u969b RAW\uff0fJPEG \u756b\u8cea\u8a08\u7b97"
+        },
+        {
+          "en": "New NEFs include lens correction data and support individual in-camera processing",
+          "zh-Hans": "\u65b0\u7248\u9884\u62cd NEF \u652f\u6301\u673a\u5185\u5355\u5f20\u5904\u7406\uff0c\u5199\u5165\u955c\u5934\u6821\u6b63\u4fe1\u606f",
+          "zh-Hant": "\u65b0\u7248\u9810\u62cd NEF \u652f\u63f4\u6a5f\u5167\u55ae\u5f35\u8655\u7406\uff0c\u5beb\u5165\u93e1\u982d\u6821\u6b63\u8cc7\u8a0a"
         }
       ],
       "camera_entry": {
-        "en": "Release mode C15/C30 · Image quality · RAW recording",
-        "zh-Hans": "释放模式 C15/C30 · 图像品质 · RAW录制",
-        "zh-Hant": "快門釋放模式 C15/C30 · 影像品質 · RAW 記錄"
+        "en": "Release modes C15 to C120 \u00b7 Image quality \u00b7 RAW recording",
+        "zh-Hans": "\u91ca\u653e\u6a21\u5f0f C15 \u81f3 C120 \u00b7 \u56fe\u50cf\u54c1\u8d28 \u00b7 RAW\u5f55\u5236",
+        "zh-Hant": "\u5feb\u9580\u91cb\u653e\u6a21\u5f0f C15 \u81f3 C120 \u00b7 \u5f71\u50cf\u54c1\u8cea \u00b7 RAW \u8a18\u9304"
       },
       "limits": [
         {
           "level": "caution",
           "title": {
             "en": "Near-full cards still follow the JPEG plan",
-            "zh-Hans": "近满卡时仍按 JPEG 计划",
-            "zh-Hant": "記憶卡將滿時仍按 JPEG 規劃"
+            "zh-Hans": "\u8fd1\u6ee1\u5361\u65f6\u4ecd\u6309 JPEG \u8ba1\u5212",
+            "zh-Hant": "\u8a18\u61b6\u5361\u5c07\u6eff\u6642\u4ecd\u6309 JPEG \u898f\u5283"
           },
           "detail": {
             "en": "Admission, reservations and overflow keep the stock JPEG plan, so the count does not guarantee NEF capacity. Keep space on every destination card.",
-            "zh-Hans": "拍摄准入、预留与溢出换卡沿用原厂 JPEG 计划，显示张数不保证可写 NEF；请在每张目标卡留足空间。",
-            "zh-Hant": "拍攝許可、預留與溢出換卡沿用原廠 JPEG 規劃，顯示的張數不保證能寫入 NEF；請在每張目標記憶卡留足空間。"
+            "zh-Hans": "\u62cd\u6444\u51c6\u5165\u3001\u9884\u7559\u4e0e\u6ea2\u51fa\u6362\u5361\u6cbf\u7528\u539f\u5382 JPEG \u8ba1\u5212\uff0c\u663e\u793a\u5f20\u6570\u4e0d\u4fdd\u8bc1\u53ef\u5199 NEF\uff1b\u8bf7\u5728\u6bcf\u5f20\u76ee\u6807\u5361\u7559\u8db3\u7a7a\u95f4\u3002",
+            "zh-Hant": "\u62cd\u651d\u8a31\u53ef\u3001\u9810\u7559\u8207\u6ea2\u51fa\u63db\u5361\u6cbf\u7528\u539f\u5ee0 JPEG \u898f\u5283\uff0c\u986f\u793a\u7684\u5f35\u6578\u4e0d\u4fdd\u8b49\u80fd\u5beb\u5165 NEF\uff1b\u8acb\u5728\u6bcf\u5f35\u76ee\u6a19\u8a18\u61b6\u5361\u7559\u8db3\u7a7a\u9593\u3002"
           },
           "source": {
             "path": "docs/known-issues.md",
-            "quote": "近满卡处理仍按 JPEG 计划"
+            "quote": "\u8fd1\u6ee1\u5361\u5904\u7406\u4ecd\u6309 JPEG \u8ba1\u5212"
           }
         },
         {
           "level": "caution",
           "title": {
-            "en": "Stop file Z8PRESTP.BIN",
-            "zh-Hans": "停止文件 Z8PRESTP.BIN",
-            "zh-Hant": "停止檔 Z8PRESTP.BIN"
+            "en": "Check the burst after a write failure",
+            "zh-Hans": "\u5199\u5165\u5931\u8d25\u540e\u68c0\u67e5\u672c\u7ec4\u6587\u4ef6",
+            "zh-Hant": "\u5beb\u5165\u5931\u6557\u5f8c\u6aa2\u67e5\u672c\u7d44\u6a94\u6848"
           },
           "detail": {
-            "en": "Failed or over-budget NEF writes create it. While present, later frames fall back to JPEG; restarting does not clear it.",
-            "zh-Hans": "NEF 写入失败或超出处理预算时会创建该文件；存在期间后续帧回退 JPEG，重启不会清除。",
-            "zh-Hant": "NEF 寫入失敗或超出處理預算時會建立此檔；檔案存在期間，後續影像改存 JPEG，重新開機也不會清除。"
+            "en": "Later frames in that burst may be JPEG only. Wait for writes to finish and check both cards before retrying. Older stop files are ignored.",
+            "zh-Hans": "\u672c\u7ec4\u540e\u7eed\u5e27\u53ef\u80fd\u53ea\u4fdd\u5b58 JPEG\u3002\u7b49\u5199\u5165\u7ed3\u675f\u540e\u68c0\u67e5\u4e24\u5f20\u5361\uff0c\u518d\u5f00\u59cb\u65b0\u4e00\u7ec4\u3002\u65e0\u9700\u6e05\u9664\u65e7\u7248\u505c\u6b62\u6587\u4ef6\u3002",
+            "zh-Hant": "\u672c\u7d44\u5f8c\u7e8c\u5f71\u50cf\u53ef\u80fd\u53ea\u5132\u5b58 JPEG\u3002\u7b49\u5beb\u5165\u7d50\u675f\u5f8c\u6aa2\u67e5\u5169\u5f35\u5361\uff0c\u518d\u958b\u59cb\u65b0\u4e00\u7d44\u3002\u7121\u9700\u6e05\u9664\u820a\u7248\u505c\u6b62\u6a94\u3002"
           },
           "source": {
             "path": "docs/known-issues.md",
-            "quote": "重启不会清除它"
+            "quote": "\u540c\u4e00\u7cfb\u5217\u540e\u7eed\u5e27\u53ef\u80fd\u4ec5\u4fdd\u5b58 JPEG"
           }
         },
         {
           "level": "caution",
           "title": {
             "en": "No lossless pre-capture",
-            "zh-Hans": "预拍不支持无损",
-            "zh-Hant": "預拍不支援無損壓縮"
+            "zh-Hans": "\u9884\u62cd\u4e0d\u652f\u6301\u65e0\u635f\u538b\u7f29",
+            "zh-Hant": "\u9810\u62cd\u4e0d\u652f\u63f4\u7121\u640d\u58d3\u7e2e"
           },
           "detail": {
-            "en": "C15/C30 disable the lossless option; a saved lossless setting is recorded as HE★ and restored in ordinary shooting. C60/C120 RAW, HLG/HEIF and separately sized secondary JPEGs are not supported.",
-            "zh-Hans": "C15/C30 中无损选项禁用，保存的无损按 HE★ 记录，回到普通拍照即恢复。不支持 C60/C120 RAW、HLG/HEIF 及副卡独立 JPEG 尺寸。",
-            "zh-Hant": "C15/C30 中無損壓縮選項停用，儲存的無損壓縮以 HE★ 記錄，回到一般拍攝即恢復。不支援 C60/C120 RAW、HLG/HEIF 及副卡獨立 JPEG 尺寸。"
+            "en": "A saved lossless choice temporarily uses HE\u2605. HLG, HEIF and separate secondary JPEG sizes are unavailable.",
+            "zh-Hans": "\u666e\u901a\u62cd\u7167\u7684\u65e0\u635f\u8bbe\u7f6e\u6682\u6309 HE\u2605 \u8bb0\u5f55\uff0c\u9000\u51fa\u540e\u6062\u590d\u3002\u9ad8\u901f\u6863\u4e0d\u652f\u6301 HLG\u3001HEIF \u6216\u526f\u5361\u72ec\u7acb JPEG \u5c3a\u5bf8\u3002",
+            "zh-Hant": "\u4e00\u822c\u62cd\u651d\u7684\u7121\u640d\u8a2d\u5b9a\u66ab\u4ee5 HE\u2605 \u8a18\u9304\uff0c\u9000\u51fa\u5f8c\u6062\u5fa9\u3002\u9ad8\u901f\u6a21\u5f0f\u4e0d\u652f\u63f4 HLG\u3001HEIF \u6216\u526f\u5361\u7368\u7acb JPEG \u5c3a\u5bf8\u3002"
           },
           "source": {
             "path": "docs/known-issues.md",
-            "quote": "预拍支持 FX/DX、L、C15/C30、HE／HE★，不支持无损压缩"
+            "quote": "\u9884\u62cd\u4e0d\u652f\u6301\u65e0\u635f\u538b\u7f29"
+          }
+        },
+        {
+          "level": "caution",
+          "title": {
+            "en": "Some Adobe software may reject C120 NEFs",
+            "zh-Hans": "\u90e8\u5206 Adobe \u8f6f\u4ef6\u53ef\u80fd\u6253\u4e0d\u5f00 C120 NEF",
+            "zh-Hant": "\u90e8\u5206 Adobe \u8edf\u9ad4\u53ef\u80fd\u7121\u6cd5\u958b\u555f C120 NEF"
+          },
+          "detail": {
+            "en": "NX Studio 1.11.0 exported both HE and HE\u2605 samples at 4128\u00d72752. With Still-photo tools, you can also process one NEF at a time in the camera. Consider RAW+JPEG for important shoots.",
+            "zh-Hans": "NX Studio 1.11.0 \u53ef\u5c06 HE \u548c HE\u2605 \u6837\u7247\u5bfc\u51fa\u4e3a 4128\u00d72752\u3002\u642d\u914d\u7167\u7247\u5de5\u5177\u4e5f\u53ef\u5728\u673a\u5185\u5355\u5f20\u5904\u7406\u3002\u91cd\u8981\u62cd\u6444\u5efa\u8bae\u9009 RAW\uff0bJPEG\u3002",
+            "zh-Hant": "NX Studio 1.11.0 \u53ef\u5c07 HE \u548c HE\u2605 \u6a23\u7247\u532f\u51fa\u70ba 4128\u00d72752\u3002\u642d\u914d\u76f8\u7247\u5de5\u5177\u4e5f\u53ef\u5728\u76f8\u6a5f\u5167\u9010\u5f35\u8655\u7406\u3002\u91cd\u8981\u62cd\u651d\u5efa\u8b70\u9078 RAW\uff0bJPEG\u3002"
+          },
+          "source": {
+            "path": "docs/known-issues.md",
+            "quote": "C120 NEF \u5728\u90e8\u5206 Adobe \u8f6f\u4ef6\u4e2d\u53ef\u80fd\u65e0\u6cd5\u6253\u5f00"
           }
         },
         {
           "level": "note",
           "title": {
-            "en": "RAW write backlog shortens bursts",
-            "zh-Hans": "RAW 写卡积压会缩短连拍与预拍窗口",
-            "zh-Hant": "RAW 寫卡積壓會縮短連拍與預拍時間"
+            "en": "Include Still-photo tools for C120 processing",
+            "zh-Hans": "C120 \u5355\u5f20\u5904\u7406\u9700\u8981\u7167\u7247\u5de5\u5177",
+            "zh-Hant": "C120 \u55ae\u5f35\u8655\u7406\u9700\u8981\u7167\u7247\u5de5\u5177"
           },
           "detail": {
-            "en": "HE★ uses more buffer and card space than HE. At C30 FX RAW only, about 5–6 NEFs are written per second and the buffer fills after about 66 (HE★) or 134 (HE) frames.",
-            "zh-Hans": "HE★ 比 HE 占用更多缓冲与卡空间。C30 FX 仅 RAW 时写卡约每秒 5–6 张，缓冲在 HE★ 约 66 张、HE 约 134 张后写满。",
-            "zh-Hant": "HE★ 比 HE 佔用更多緩衝與記憶卡空間。C30 FX 僅 RAW 時寫入約每秒 5–6 張，緩衝在 HE★ 約 66 張、HE 約 134 張後寫滿。"
+            "en": "Recording C120 RAW only requires this group. Add Still-photo tools for in-camera processing of individual images at S (4128\u00d72752).",
+            "zh-Hans": "\u62cd\u6444 C120 RAW \u53ea\u9700\u9884\u62cd\u7ec4\u3002\u673a\u5185\u5355\u5f20\u5904\u7406\u8fd8\u9700\u7167\u7247\u5de5\u5177\uff0c\u8f93\u51fa\u56fa\u5b9a\u4e3a S\uff084128\u00d72752\uff09\u3002",
+            "zh-Hant": "\u62cd\u651d C120 RAW \u53ea\u9700\u9810\u62cd\u7d44\u3002\u6a5f\u5167\u55ae\u5f35\u8655\u7406\u9084\u9700\u76f8\u7247\u5de5\u5177\uff0c\u8f38\u51fa\u56fa\u5b9a\u70ba S\uff084128\u00d72752\uff09\u3002"
           },
           "source": {
             "path": "docs/known-issues.md",
-            "quote": "缓冲在 HE★ 约 66 张、HE 约 134 张后写满"
+            "quote": "C120 \u673a\u5185\u5904\u7406\u56fa\u5b9a\u4e3a S"
+          }
+        },
+        {
+          "level": "note",
+          "title": {
+            "en": "The buffer and the in-camera decode limit RAW bursts",
+            "zh-Hans": "\u7f13\u5b58\u548c\u673a\u5185\u89e3\u7801\u9650\u5236 RAW \u8fde\u62cd\u957f\u5ea6",
+            "zh-Hant": "\u7de9\u885d\u548c\u6a5f\u5167\u89e3\u78bc\u9650\u5236 RAW \u9023\u62cd\u9577\u5ea6"
+          },
+          "detail": {
+            "en": "History and burst frames share a buffer. Each preview needs an in-camera decode, even with a fast card. HE\u2605 occupies more space than HE.",
+            "zh-Hans": "\u9884\u62cd\u548c\u8fde\u62cd\u5171\u7528\u7f13\u5b58\u3002\u76f8\u673a\u8fd8\u8981\u9010\u5f20\u751f\u6210\u9884\u89c8\uff0c\u6362\u5feb\u5361\u4e5f\u65e0\u6cd5\u6d88\u9664\u673a\u5185\u89e3\u7801\u7b49\u5f85\u3002HE\u2605 \u6bd4 HE \u66f4\u5360\u7a7a\u95f4\u3002",
+            "zh-Hant": "\u9810\u62cd\u548c\u9023\u62cd\u5171\u7528\u7de9\u885d\u5340\u3002\u76f8\u6a5f\u9084\u8981\u9010\u5f35\u7522\u751f\u9810\u89bd\uff0c\u66f4\u5feb\u7684\u5361\u4e5f\u7121\u6cd5\u6d88\u9664\u6a5f\u5167\u89e3\u78bc\u7b49\u5019\u6642\u9593\u3002HE\u2605 \u6bd4 HE \u66f4\u4f54\u7a7a\u9593\u3002"
+          },
+          "source": {
+            "path": "docs/known-issues.md",
+            "quote": "RAW \u8fde\u62cd\u957f\u5ea6\u53d7\u7f13\u5b58\u548c\u673a\u5185\u89e3\u7801\u9650\u5236"
           }
         },
         {
           "level": "note",
           "title": {
             "en": "Pre-capture keeps its own formats and areas",
-            "zh-Hans": "预拍沿用自己的格式与画幅",
-            "zh-Hant": "預拍沿用自己的格式與畫幅"
+            "zh-Hans": "\u9884\u62cd\u6cbf\u7528\u81ea\u5df1\u7684\u683c\u5f0f\u4e0e\u753b\u5e45",
+            "zh-Hant": "\u9810\u62cd\u6cbf\u7528\u81ea\u5df1\u7684\u683c\u5f0f\u8207\u756b\u5e45"
           },
           "detail": {
-            "en": "With the photo tools installed, C15/C30 still write NEF/JPEG in FX or DX; C modes disable HEIF and the added image areas.",
-            "zh-Hans": "同时安装照片工具时，C15/C30 仍按 FX 或 DX 写 NEF／JPEG；C 档中 HEIF 与新增画幅禁用。",
-            "zh-Hant": "同時安裝相片工具時，C15/C30 仍依 FX 或 DX 寫入 NEF／JPEG；C 檔中 HEIF 與新增畫幅停用。"
+            "en": "C15/C30 use FX or DX, C60 uses DX and C120 uses S with FX coverage. HEIF, extra crops and Uncropped RAW are disabled.",
+            "zh-Hans": "C15\uff0fC30 \u4e3a FX \u6216 DX\uff0cC60 \u4e3a DX\uff0cC120 \u4e3a FX \u89c6\u89d2 S\u3002\u9ad8\u901f\u6863\u7981\u7528 HEIF\u3001\u65b0\u589e\u753b\u5e45\u548c RAW \u4e0d\u88c1\u5207\u3002",
+            "zh-Hant": "C15\uff0fC30 \u70ba FX \u6216 DX\uff0cC60 \u70ba DX\uff0cC120 \u70ba FX \u8996\u89d2 S\u3002\u9ad8\u901f\u6a21\u5f0f\u505c\u7528 HEIF\u3001\u65b0\u589e\u756b\u5e45\u548c RAW \u4e0d\u88c1\u526a\u3002"
           },
           "source": {
-            "path": "docs/raw-precapture.md",
-            "quote": "HLG/HEIF"
+            "path": "docs/known-issues.md",
+            "quote": "\u9884\u62cd\u6cbf\u7528\u81ea\u5df1\u7684\u683c\u5f0f\u4e0e\u753b\u5e45"
           }
         },
         {
           "level": "note",
           "title": {
-            "en": "No in-camera retouch of pre-capture NEFs",
-            "zh-Hans": "机内不能润饰预拍 NEF",
-            "zh-Hant": "機內無法潤飾預拍 NEF"
+            "en": "Older pre-capture NEFs in in-camera processing",
+            "zh-Hans": "\u65e9\u671f\u9884\u62cd NEF \u4e0d\u80fd\u673a\u5185\u5904\u7406",
+            "zh-Hant": "\u65e9\u671f\u9810\u62cd NEF \u7121\u6cd5\u6a5f\u5167\u8655\u7406"
           },
           "detail": {
-            "en": "Retouch › NEF (RAW) processing reports that the picture cannot be edited.",
-            "zh-Hans": "“润饰 › NEF (RAW) 处理”会提示无法编辑。",
-            "zh-Hant": "「潤飾 › NEF (RAW) 處理」會提示無法編輯。"
+            "en": "Process pre-capture NEFs recorded with v0.5.1 or earlier on a computer.",
+            "zh-Hans": "v0.5.1 \u53ca\u66f4\u65e9\u7248\u672c\u62cd\u6444\u7684\u9884\u62cd NEF \u8bf7\u5728\u7535\u8111\u4e0a\u5904\u7406\u3002",
+            "zh-Hant": "v0.5.1 \u53ca\u66f4\u65e9\u7248\u672c\u62cd\u651d\u7684\u9810\u62cd NEF \u8acb\u5728\u96fb\u8166\u4e0a\u8655\u7406\u3002"
           },
           "source": {
             "path": "docs/known-issues.md",
-            "quote": "机内不能润饰预拍 NEF"
-          }
-        },
-        {
-          "level": "note",
-          "title": {
-            "en": "Series playback of pre-capture bursts",
-            "zh-Hans": "预拍连拍的系列回放显示异常",
-            "zh-Hant": "預拍連拍的系列重播顯示異常"
-          },
-          "detail": {
-            "en": "Playback does not group pre-capture bursts as a series correctly.",
-            "zh-Hans": "回放时预拍连拍不能按系列正常显示。",
-            "zh-Hant": "重播時預拍連拍無法依系列正常顯示。"
-          },
-          "source": {
-            "path": "docs/known-issues.md",
-            "quote": "系列回放显示异常"
+            "quote": "v0.5.1 \u53ca\u66f4\u65e9\u7248\u672c\u62cd\u6444\u7684\u9884\u62cd NEF \u4ecd\u4e0d\u80fd\u673a\u5185\u5904\u7406"
           }
         },
         {
           "level": "note",
           "title": {
             "en": "Some NEF metadata is missing",
-            "zh-Hans": "NEF 缺少部分元数据",
-            "zh-Hant": "NEF 缺少部分中繼資料"
+            "zh-Hans": "NEF \u7f3a\u5c11\u90e8\u5206\u5143\u6570\u636e",
+            "zh-Hant": "NEF \u7f3a\u5c11\u90e8\u5206\u4e2d\u7e7c\u8cc7\u6599"
           },
           "detail": {
-            "en": "Lens-correction data and a few other blocks are absent, so apps such as Lightroom cannot apply the in-camera lens corrections.",
-            "zh-Hans": "镜头校正数据等部分原厂块缺失，Lightroom 等软件不能自动套用机内镜头校正。",
-            "zh-Hant": "鏡頭校正資料等部分原廠區塊缺失，Lightroom 等軟體無法自動套用機內鏡頭校正。"
+            "en": "The auxiliary map is neutral grey. Some custom tone curve information may be missing.",
+            "zh-Hans": "\u7070\u5ea6\u5b50\u56fe\u4e3a\u5747\u5300\u7070\u8272\uff0c\u90e8\u5206\u81ea\u5b9a\u4e49\u8272\u8c03\u66f2\u7ebf\u4fe1\u606f\u53ef\u80fd\u7f3a\u5931\u3002",
+            "zh-Hant": "\u7070\u968e\u5b50\u5716\u70ba\u5747\u52fb\u7070\u8272\uff0c\u90e8\u5206\u81ea\u8a02\u8272\u8abf\u66f2\u7dda\u8cc7\u8a0a\u53ef\u80fd\u7f3a\u5931\u3002"
           },
           "source": {
             "path": "docs/known-issues.md",
-            "quote": "部分元数据缺失"
+            "quote": "\u90e8\u5206\u5143\u6570\u636e\u4ecd\u7f3a\u5931"
           }
         }
       ],
@@ -824,35 +958,27 @@
         {
           "title": {
             "en": "RAW pre-capture guide",
-            "zh-Hans": "RAW 预拍指南",
-            "zh-Hant": "RAW 預拍指南"
+            "zh-Hans": "RAW \u9884\u62cd\u6307\u5357",
+            "zh-Hant": "RAW \u9810\u62cd\u6307\u5357"
           },
           "path": "docs/raw-precapture.md"
-        },
-        {
-          "title": {
-            "en": "Stop-file guide",
-            "zh-Hans": "停止文件指南",
-            "zh-Hant": "停止檔指南"
-          },
-          "path": "docs/stop-file.md"
         }
       ],
       "guide": [
         {
-          "en": "Choose C15 or C30. Image quality uses the ordinary menu: RAW+JPEG, RAW or JPEG; RAW recording HE or HE★.",
-          "zh-Hans": "选择 C15 或 C30，画质用普通画质菜单：RAW+JPEG、RAW 或 JPEG；RAW 记录选 HE／HE★。",
-          "zh-Hant": "選擇 C15 或 C30，影像品質使用一般畫質選單：RAW+JPEG、RAW 或 JPEG；RAW 記錄選 HE／HE★。"
+          "en": "Choose C15, C30, C60 or C120. Set RAW or RAW+JPEG and select HE or HE\u2605.",
+          "zh-Hans": "\u9009\u62e9 C15\u3001C30\u3001C60 \u6216 C120\u3002\u56fe\u50cf\u54c1\u8d28\u9009 RAW \u6216 RAW\uff0bJPEG\uff0cRAW \u5f55\u5236\u9009 HE \u6216 HE\u2605\u3002",
+          "zh-Hant": "\u9078\u64c7 C15\u3001C30\u3001C60 \u6216 C120\u3002\u5f71\u50cf\u54c1\u8cea\u9078 RAW \u6216 RAW\uff0bJPEG\uff0cRAW \u8a18\u9304\u9078 HE \u6216 HE\u2605\u3002"
         },
         {
-          "en": "Half-press to start buffering; frames keep cycling until the full press.",
-          "zh-Hans": "半按开始缓存，全按前画面持续循环更新。",
-          "zh-Hant": "半按開始緩衝，全按前畫面持續循環更新。"
+          "en": "At C120, half-press to keep the most recent frames in the buffer.",
+          "zh-Hans": "\u4ee5 C120 \u4e3a\u4f8b\u3002\u534a\u6309\u5feb\u95e8\uff0c\u7f13\u5b58\u4f1a\u6301\u7eed\u66f4\u65b0\uff0c\u4fdd\u7559\u6700\u8fd1\u7684\u753b\u9762\u3002",
+          "zh-Hant": "\u4ee5 C120 \u70ba\u4f8b\u3002\u534a\u6309\u5feb\u9580\uff0c\u7de9\u885d\u5340\u6703\u6301\u7e8c\u66f4\u65b0\uff0c\u4fdd\u7559\u6700\u8fd1\u7684\u756b\u9762\u3002"
         },
         {
-          "en": "A full press also saves the frames before it — up to 30 for 1 s at C30.",
-          "zh-Hans": "全按时连同之前的画面一起保存：C30 预拍 1 秒最多 30 张。",
-          "zh-Hant": "全按時連同先前的畫面一起儲存：C30 預拍 1 秒最多 30 張。"
+          "en": "Press fully to save history and subsequent frames. At C120, one second holds up to 120 frames at S.",
+          "zh-Hans": "\u5168\u6309\u65f6\u4fdd\u5b58\u9884\u62cd\u548c\u540e\u7eed\u753b\u9762\u3002C120 \u9884\u62cd 1 \u79d2\u6700\u591a\u4fdd\u7559 120 \u5f20\uff0c\u5c3a\u5bf8\u4e3a S\u3002",
+          "zh-Hant": "\u5168\u6309\u6642\u5132\u5b58\u9810\u62cd\u53ca\u5f8c\u7e8c\u756b\u9762\u3002C120 \u9810\u62cd 1 \u79d2\u6700\u591a\u4fdd\u7559 120 \u5f35\uff0c\u5c3a\u5bf8\u70ba S\u3002"
         }
       ]
     }

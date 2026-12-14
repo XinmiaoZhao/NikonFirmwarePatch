@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>../Builder/app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Backend/Backend.csproj" Condition="'$(CandidateRoot)'==''"/>
+    <ProjectReference Include="../Builder/Builder.csproj" Condition="'$(CandidateRoot)'==''"/>
+    <Reference Include="Z8.Builder" HintPath="$(CandidateRoot)\Z8.Builder.dll" Condition="'$(CandidateRoot)'!=''"/>
+    <Reference Include="Z8.Backend" HintPath="$(CandidateRoot)\Z8.Backend.dll" Condition="'$(CandidateRoot)'!=''"/>
+    <Compile Include="../Checks/Capture.cs" Link="Capture.cs"/>
+    <None Update="reference-values.json;independent.py" CopyToOutputDirectory="PreserveNewest"/>
+  </ItemGroup>
+</Project>

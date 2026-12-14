@@ -12,7 +12,7 @@
 
 - 普通单张拍摄与连拍。画质与尺寸选项和原厂 HLG 的 HEIF 相同，包括 RAW+HEIF；色彩空间可选 sRGB 或 Adobe RGB。
 - 间隔拍摄和照片拍摄菜单的延时视频可以在 SDR HEIF 下使用。
-- 在 C15、C30、C60、C120 中，SDR 压缩照片显示为 JPEG，HEIF 禁用。回到普通释放模式会恢复当前库保存的偏好。C15/C30 的 RAW 输出见[预拍指南](raw-precapture.md)。
+- 在 C15、C30、C60、C120 中，SDR 压缩照片显示为 JPEG，HEIF 禁用。回到普通释放模式会恢复当前库保存的偏好。四个高速档的 RAW 输出见[预拍指南](raw-precapture.md)。
 
 ### 使用步骤
 
@@ -27,7 +27,8 @@
 - 色彩空间沿用相机的 sRGB／Adobe RGB 设置，并写入对应标签。
 - 实拍的 sRGB 与 Adobe RGB HIF 均能在 macOS 预览、Windows 11 照片、iPhone 照片和小米相册中打开，颜色与同场 JPEG 一致，见下文“兼容性”。
 - 安装本组后，Adobe RGB 的 SDR JPEG（含 RAW+JPEG）嵌入 Nikon Adobe RGB ICC。原厂 JPEG 只写色彩空间标记，macOS 预览、小米相册等软件会把它当作 sRGB 显示；嵌入 ICC 后按 Adobe RGB 显示。sRGB JPEG 不变。
-- SDR HEIF 下的延时视频固定为 H.265 10 位，色调为 SDR。
+- SDR HEIF 下的延时视频固定为 H.265 10 位，色调为 SDR。即使画质选“仅 RAW”，间隔拍摄生成的视频也使用该格式。
+- 单张 NEF 处理按源片和输出格式选择色彩。对原生 HLG NEF 使用独立 D-Lighting 时，当前拍摄选项为 SDR HEIF 也会保留 HLG 色彩。
 
 ### 兼容性
 
@@ -47,6 +48,7 @@
 
 ### 已知问题
 
+- **NX Studio 可能对 SDR 原片启用 HDR 调整。** 用 RAW＋SDR HEIF 拍摄的两张 DX 不裁切 NEF 在 NX Studio 1.11.0 中出现了这种情况，导出的 TIFF 也偏亮。处理这类 SDR 原片时，在“调整”中取消勾选“使用HDR进行调整”后再导出。两张样片的亮度均恢复正常。原生 HLG 照片请按输出需求选择。
 - **选择 SDR HEIF 后，部分选项会变化。** 与原厂 HLG 一样，HDR 叠加和多重曝光禁用，延时视频固定为 H.265 10 位。改回 JPEG 即恢复。
 - **C15 至 C120 不能拍 HEIF。** 进入这些档位后压缩照片临时改用 JPEG，HEIF 禁用；回到普通释放模式会恢复当前菜单库保存的偏好。
 - **HEIF 兼容性因软件而异。** 上文“兼容性”列出的平台已确认；其他软件、设备和系统版本不保证能正常识别。
@@ -61,7 +63,7 @@
 
 - Ordinary single shots and continuous shooting. Quality and size choices are those of stock HLG HEIF, including RAW+HEIF; the colour space can be sRGB or Adobe RGB.
 - Interval timer shooting and the photo menu's time-lapse movie work with SDR HEIF.
-- C15, C30, C60 and C120 show JPEG for compressed SDR photos and disable HEIF. Returning to ordinary shooting restores the active bank’s saved preference. See [RAW pre-capture](raw-precapture.md) for C15/C30 NEF output.
+- C15, C30, C60 and C120 show JPEG for compressed SDR photos and disable HEIF. Returning to ordinary shooting restores the active bank’s saved preference. See [RAW pre-capture](raw-precapture.md) for NEF output at all four speeds.
 
 ### Steps
 
@@ -76,7 +78,8 @@
 - The colour space follows the camera's sRGB/Adobe RGB setting and is tagged accordingly.
 - sRGB and Adobe RGB HIFs shot on the camera open in macOS Preview, Windows 11 Photos, iPhone Photos and the Xiaomi gallery, with colours matching the same-scene JPEG; see Compatibility below.
 - With this group installed, Adobe RGB SDR JPEGs (including RAW+JPEG) embed the Nikon Adobe RGB ICC profile. Stock JPEGs carry only a colour-space tag, which apps such as macOS Preview and the Xiaomi gallery display as sRGB; with the profile they display Adobe RGB. sRGB JPEGs are unchanged.
-- Time-lapse movies under SDR HEIF are fixed to H.265 10-bit with SDR tone.
+- Time-lapse movies under SDR HEIF are fixed to H.265 10-bit with SDR tone. This also applies to interval-timer movies with RAW-only stills.
+- NEF processing uses the source and output format for colour. Standalone D-Lighting retains HLG colour from HLG NEFs even with SDR HEIF selected for shooting.
 
 ### Compatibility
 
@@ -96,6 +99,7 @@ These changes apply to SDR HEIF only; with HLG selected, HIFs keep the stock lay
 
 ### Known issues
 
+- **NX Studio may enable HDR editing for an SDR NEF.** This occurred in NX Studio 1.11.0 with two uncropped DX NEFs shot in RAW+SDR HEIF. The exported TIFFs also looked too bright. Turning off HDR editing in the Adjustments tab before exporting restored normal brightness on both SDR samples. For native HLG, choose the range appropriate to your output.
 - **Some options change with SDR HEIF.** As with stock HLG, HDR overlay and multiple exposure are disabled, and time-lapse movies are fixed to H.265 10-bit. Selecting JPEG restores them.
 - **C15 through C120 cannot shoot HEIF.** These modes use JPEG for compressed photos and disable HEIF; an ordinary release mode restores the active bank’s saved preference.
 - **HEIF support varies by application.** The platforms under Compatibility are confirmed; other applications, devices and system versions may not read the files correctly.

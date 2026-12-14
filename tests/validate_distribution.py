@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 sys.dont_write_bytecode=True
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-from z8patch.compiled import load
+from patches.z8patch.compiled import load
 from tools.check_release import CODE_FILES,MANIFEST,check_lut,check_release
 
 def need(ok,message):
@@ -29,7 +29,7 @@ def main():
             for n in SOURCE_FILES:
                 target=isolated/n;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes((ROOT/n).read_bytes())
             units=json.loads((ROOT/'resources/compiled.json').read_text())['units']
-            with patch('z8patch.compiled.ROOT',isolated):
+            with patch('patches.z8patch.compiled.ROOT',isolated):
                 for name,u in units.items():
                     path=isolated/u['resource']
                     reject(name+' missing asset, no fallback',lambda:load(name))
@@ -42,7 +42,7 @@ def main():
             need(result.returncode!=0 and 'Precompiled patch missing' in result.stderr and not out.exists(),'Missing prebuilt must stop CLI before output')
             rows.append(dict(test='missing asset CLI no compiler/no output',result='PASS'))
             # Compile from source without any prebuilt asset; exact code/symbol fingerprints are checked by load().
-            with patch('z8patch.compiled.ROOT',isolated):
+            with patch('patches.z8patch.compiled.ROOT',isolated):
                 for name in units:
                     code,_=load(name,'source','/usr/bin/clang')
                     need(code==(ROOT/units[name]['resource']).read_bytes(),'Source-only byte mismatch')

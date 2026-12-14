@@ -11,7 +11,7 @@ import sys
 sys.dont_write_bytecode=True
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from z8patch.compiled import SPECS,compile_unit
+from patches.z8patch.compiled import SPECS,compile_unit
 
 
 def main():

@@ -72,7 +72,8 @@ def verify_pair(original, candidate, features=None, *, expected_version=None, ex
          a[82389555:-16] == b[82389555:-16], 'Non-EG module or header changed')
     old, new = a[581844:82389555], b[581844:82389555]
     order=('video-recording','log-colour','still-photo-tools','raw-precapture')
-    recipes=json.loads((HERE/'resources/combinations.json').read_text())
+    catalog=(HERE/'resources/combinations.json').read_bytes()
+    recipes=json.loads(catalog)
     need(recipes['schema']==2,'Unsupported recipe schema')
     profiles=recipes['profiles']
     if features is None:
@@ -106,13 +107,16 @@ def verify_pair(original, candidate, features=None, *, expected_version=None, ex
         size = e['bytes']
         need(sha(new[start:start+size]) == e['new_sha256'], 'Output differs from reviewed feature patch bytes')
         spans.append((start,start+size))
-    spans += [(0xEB29FC,0xEB2A08),(0x14EAA90,0x14EAA98),(len(old)-11,len(old)-3),(len(old)-2,len(old))]
+    tag_text = identity.decode('ascii').replace('j','J').replace('q','Q')
+    about = 'Build ' + tag_text
+    need(new[0xa420be:0xa420da] == about.encode('utf-16le'), 'About NFP build identity mismatch')
+    spans += [(0xa420be,0xa420da),(0xEB29FC,0xEB2A08),(0x14EAA90,0x14EAA98),(len(old)-11,len(old)-3),(len(old)-2,len(old))]
     end = 0
     for lo,hi in sorted(spans):
         need(end <= lo and old[end:lo] == new[end:lo], 'Overlapping edits or change outside declared windows')
         end = hi
     need(old[end:] == new[end:], 'Unlisted final change')
-    from z8patch.contract import verify_contract
+    from patches.z8patch.contract import verify_contract
     contract=verify_contract(old,new,features)
     return dict(status='PASS',composition_contract=contract, input_sha256=sha(original), output_sha256=sha(candidate),
                 output_identity=identity.decode(), features=sorted(features), patch_matches_reviewed_profile=True,

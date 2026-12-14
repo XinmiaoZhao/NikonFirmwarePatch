@@ -101,6 +101,8 @@ def main():
         for i, item in enumerate(row['includes']):
             localized(item, f'{fid}.includes[{i}]')
         need(row['limits'], fid + ': no limits listed')
+        levels = [item['level'] for item in row['limits']]
+        need(levels == sorted(levels, key=lambda level: level != 'caution'), fid + ': put cautions before notes')
         for i, limit in enumerate(row['limits']):
             where = f'{fid}.limits[{i}]'
             need(limit['level'] in ('caution', 'note'), where + ': level')
@@ -112,6 +114,9 @@ def main():
             checked['limits'] += 1
             checked['quotes'] += 1
         need(row['docs'], fid + ': no documents')
+        # Both desktop clients append their own localized 'All known issues' link.
+        links = [doc['path'] for doc in row['docs']] + ['docs/known-issues.md']
+        need(len(links) == len(set(links)), fid + ': duplicate documentation link')
         for i, doc in enumerate(row['docs']):
             localized(doc['title'], f'{fid}.docs[{i}].title')
             need((ROOT / doc['path']).is_file(), f'{fid}.docs[{i}]: missing ' + doc['path'])

@@ -6,7 +6,11 @@
 
 ## 版本适用范围
 
-当前版本与上一公开版 **v0.2.0** 都保留 `Z8PRESTP.BIN`，格式和存在性检查相同。下文正文按当前版本说明。
+**v0.5.2 已停用此文件。** 新版不创建、不读取 `Z8PRESTP.BIN`。若 NEF 写入失败，当前系列后续帧可能仅保存 JPEG。停止连拍并等待写入结束，检查两张卡的空间及文件，再开始新一组。无需删除旧文件来恢复新版的 RAW 写入。
+
+**For v0.5.2** the stop file is obsolete. A failed NEF can affect the rest of that burst. Wait for writes to finish and check both cards before retrying. Older releases can still act on the file.
+
+下文保留 v0.5.1 及更早版本的诊断说明。文中的“当前版本”指旧版实现。
 
 **当前版本中，数据库拒绝登记或锁失败只尝试 JPEG 回退，不创建停止文件，后续帧仍可尝试 NEF。** 实际 NEF 写入失败、写后找不到文件或超出时间预算，仍可能创建原因码 **3／4／6** 的停止文件。
 
@@ -114,7 +118,7 @@ v0.2.0 的后备路径直接写 `.NE_`，完成后再改名为 `.NEF`：原因�
 
 ## 核查依据
 
-当前实现见[预拍源码](../z8precapture/firmware.c)：`stopped()` 检查文件存在，`stop_file()` 写入记录，`stock_nef()` 产生原因码 3／4／6，`flow()` 处理登记拒绝回退。正式构建不包含直接临时 NEF 写入的后备路径。
+当前实现见[预拍源码](https://github.com/XinmiaoZhao/NikonFirmwarePatch/blob/v0.5.1/z8precapture/firmware.c)：`stopped()` 检查文件存在，`stop_file()` 写入记录，`stock_nef()` 产生原因码 3／4／6，`flow()` 处理登记拒绝回退。正式构建不包含直接临时 NEF 写入的后备路径。
 
 上一公开版的差异以 [v0.2.0 源码](https://github.com/XinmiaoZhao/NikonFirmwarePatch/blob/v0.2.0/z8precapture/firmware.c)为准。同名停止文件没有固件版本字段，应结合实际安装版本和文件来源判断。
 

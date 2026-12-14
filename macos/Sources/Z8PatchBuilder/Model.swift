@@ -140,7 +140,7 @@ final class BuilderModel {
     }
 
     /// The README example identity of this release.
-    static let defaultVersion = "04.08"
+    static let defaultVersion = "04.09"
 
     var versionValid: Bool { version.range(of: #"^[0-9]{2}\.[0-9]{2}$"#, options: .regularExpression) != nil }
     var tagValid: Bool { tag.range(of: #"^[a-z][0-9]$"#, options: .regularExpression) != nil }
@@ -163,7 +163,7 @@ final class BuilderModel {
         return "Z8-\(versionValid ? version : "NN.NN").\(tag)" + (parts.isEmpty ? "" : "-" + parts.joined(separator: "+"))
     }
 
-    /// First free name: `Z8-04.08.p0-video`, then `… 2`, `… 3`; never an existing folder.
+    /// First free name: `Z8-04.09.p0-video`, then `… 2`, `… 3`; never an existing folder.
     func refreshOutputName() {
         let base = baseFolderName
         guard let parent = outputParent else { outputFolderName = base; return }
@@ -382,7 +382,7 @@ final class BuilderModel {
     }
 
     func mockInvalidInput() {
-        let url = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Downloads/Z_8_0408.bin")
+        let url = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Downloads/Z_8_0409.bin")
         input = .checked(InputInfo(url: url, bytes: toolkit.input.bytes,
                                    sha256: "73a151f7ce1f033a5eaadb44cfcf5e37c74bc250addc7841061a3a606fc4bab5",
                                    sizeOK: true, hashOK: false, toolkitCheck: .notRun))

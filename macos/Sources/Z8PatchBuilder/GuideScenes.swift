@@ -665,7 +665,7 @@ struct GuideScene: View {
                     cursor: stepped(t, [(0, 0), (8.6, 5)], glide: 0.8), press: flash(t, 11.0), rail: 0,
                     scroll: stepped(t, [(0, 0), (8.6, 1)], glide: 0.8))
         } else if t < 16 {
-            let r = 1.5 + (2.39 - 1.5) * prog(t, 12.4, 13.4) + (65.0 / 24 - 2.39) * prog(t, 14.4, 15.2)
+            let r = 1.5 + (2.39 - 1.5) * prog(t, 12.25, 13.05) + (65.0 / 24 - 2.39) * prog(t, 13.15, 13.95)
             let crop = r < 1.95 ? ("FX · 8256×5504", "FX") : r < 2.55 ? ("2.39:1 · 8256×3456", "2.39") : ("65:24 · 8256×3048", "XPan")
             cropView(ratio: r, label: crop.0, badge: crop.1)
         } else if t < 20 {
@@ -709,14 +709,18 @@ struct GuideScene: View {
         let W = Cam.w, H = Cam.h
         let cw = ratio >= 1.5 ? W : H * CGFloat(ratio)
         let ch = ratio >= 1.5 ? W / CGFloat(ratio) : H
+        let reveal = prog(t, 14.25, 15.35)
+        let uncropped = CamText("Uncropped RAW", "RAW不裁切", "RAW不裁剪")(lang)
         return ZStack(alignment: .topLeading) {
             Landscape(trueAspect: 1.5)
             Path { p in
                 p.addRect(CGRect(x: 0, y: 0, width: W, height: H))
                 p.addRect(CGRect(x: (W - cw) / 2, y: (H - ch) / 2, width: cw, height: ch))
             }
-            .fill(Color.black.opacity(0.72), style: FillStyle(eoFill: true))
-            Rectangle().strokeBorder(Cam.yellow, lineWidth: 2.5).frame(width: cw, height: ch)
+            .fill(Color.black.opacity(0.72 * (1 - reveal)), style: FillStyle(eoFill: true))
+            Rectangle()
+                .strokeBorder(Cam.yellow, style: StrokeStyle(lineWidth: 2.5, dash: t >= 14.25 ? [7, 5] : []))
+                .frame(width: cw, height: ch)
                 .position(x: W / 2, y: H / 2)
                 .opacity(prog(t, 12.2, 12.6))
             VStack(alignment: .leading) {
@@ -724,6 +728,8 @@ struct GuideScene: View {
                     Text(verbatim: label)
                         .font(.system(size: 16, weight: .semibold, design: .monospaced))
                         .foregroundStyle(Cam.yellow)
+                        .padding(.horizontal, 5).padding(.vertical, 2)
+                        .background(Color.black.opacity(0.55 * reveal))
                     Spacer()
                     Text(verbatim: badge).font(.system(size: 13, weight: .bold).width(.condensed)).foregroundStyle(Cam.text)
                         .frame(width: 40, height: 24)
@@ -731,23 +737,24 @@ struct GuideScene: View {
                     Chip(text: "HEIF")
                 }
                 Spacer()
+                HStack(spacing: 6) {
+                    Chip(text: uncropped, accent: true)
+                    Chip(text: "NEF   FX · 8256×5504")
+                }
+                .opacity(prog(t, 14.1, 14.55))
             }
             .padding(10)
         }
         .frame(width: W, height: H)
     }
 
-    // RAW pre-capture: C30 · RAW · HE★ and DX → half-press buffering → full press keeps earlier frames.
-    @ViewBuilder private var precapture: some View {
-        precaptureView(press: 8.0)
-    }
-
-    private func precaptureView(press: Double) -> some View {
-        let dx = prog(t, 2.4, 3.2)
+    // Keep the original landscape and shutter timeline. Only C60 uses a fixed DX crop.
+    private var precapture: some View {
+        let dx = prog(t, 1.20, 1.65) * (1 - prog(t, 2.15, 2.70))
+        let speed = t < 0.60 ? "C15" : t < 1.20 ? "C30" : t < 2.15 ? "C60" : "C120"
+        let cw = Cam.w * (1 - CGFloat(dx) / 3), ch = Cam.h * (1 - CGFloat(dx) / 3)
         return ZStack(alignment: .topLeading) {
             Landscape(trueAspect: 1.5)
-            // DX crop: darken outside the 2/3 central area.
-            let cw = Cam.w * (1 - CGFloat(dx) / 3), ch = Cam.h * (1 - CGFloat(dx) / 3)
             Path { p in
                 p.addRect(CGRect(x: 0, y: 0, width: Cam.w, height: Cam.h))
                 p.addRect(CGRect(x: (Cam.w - cw) / 2, y: (Cam.h - ch) / 2, width: cw, height: ch))
@@ -756,14 +763,18 @@ struct GuideScene: View {
             Rectangle().strokeBorder(Cam.yellow, lineWidth: 2.5).frame(width: cw, height: ch)
                 .position(x: Cam.w / 2, y: Cam.h / 2).opacity(dx)
             HStack(spacing: 6) {
-                if t > 0.4 { Chip(text: "C30", accent: t < 1.0) }
-                if t > 1.0 { Chip(text: "RAW", accent: t < 1.6) }
-                if t > 1.6 { Chip(text: "HE★", accent: t < 2.3) }
-                Chip(text: dx > 0.5 ? "DX" : "FX", accent: dx > 0.1 && t < 3.6)
+                Chip(text: speed, accent: t < 2.7)
+                Chip(text: "RAW")
+                Chip(text: "HE★", accent: t >= 2.7 && t < 3.1)
+                Chip(text: t < 1.2 ? "FX / DX" : t < 2.15 ? "DX" : "FX")
+                Chip(text: t < 2.15 ? "L" : "S", accent: t >= 3.1 && t < 4)
+                if t >= 2.15 {
+                    Chip(text: "4128×2752").opacity(prog(t, 2.55, 3.2))
+                }
                 Spacer()
             }
             .padding(10)
-            if t >= 4 { timeline(press: press) }
+            if t >= 4 { timeline(press: 8) }
         }
         .frame(width: Cam.w, height: Cam.h)
     }

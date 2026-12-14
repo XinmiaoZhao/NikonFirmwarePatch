@@ -1,0 +1,222 @@
+{
+  "videoMenu": [
+    "VIDEO RECORDING MENU",
+    "视频拍摄菜单",
+    "短片記錄選單"
+  ],
+  "photoMenu": [
+    "PHOTO SHOOTING MENU",
+    "照片拍摄菜单",
+    "相片拍攝選單"
+  ],
+  "storageFolder": [
+    "Storage folder",
+    "存储文件夹",
+    "儲存檔案夾"
+  ],
+  "fileNaming": [
+    "File naming",
+    "文件命名",
+    "檔案名稱"
+  ],
+  "destination": [
+    "Destination",
+    "目标位置",
+    "儲存目的地"
+  ],
+  "videoFileType": [
+    "Video file type",
+    "视频文件类型",
+    "短片檔案類型"
+  ],
+  "frameSize": [
+    "Frame size/frame rate",
+    "画面尺寸/帧频",
+    "畫面大小/每秒幅數"
+  ],
+  "qualityNRAW": [
+    "Video quality (N-RAW)",
+    "视频品质(N-RAW)",
+    "短片品質(N-RAW)"
+  ],
+  "nraw": [
+    "N-RAW 12-bit (NEV)",
+    "N-RAW 12位(NEV)",
+    "N-RAW 12-bit(NEV)"
+  ],
+  "proresRAW": [
+    "ProRes RAW HQ 12-bit (MOV)",
+    "ProRes RAW HQ 12位(MOV)",
+    "ProRes RAW HQ 12-bit(MOV)"
+  ],
+  "h265_10": [
+    "H.265 10-bit (MOV)",
+    "H.265 10位(MOV)",
+    "H.265 10-bit(MOV)"
+  ],
+  "h265_8": [
+    "H.265 8-bit (MOV)",
+    "H.265 8位(MOV)",
+    "H.265 8-bit(MOV)"
+  ],
+  "h264": [
+    "H.264 8-bit (MP4)",
+    "H.264 8位(MP4)",
+    "H.264 8-bit(MP4)"
+  ],
+  "highQuality": [
+    "High quality",
+    "高品质",
+    "高品質"
+  ],
+  "normal": [
+    "Normal",
+    "标准",
+    "標準"
+  ],
+  "off": [
+    "Off",
+    "关闭",
+    "關閉"
+  ],
+  "viewAssist": [
+    "VIEW ASSIST",
+    "色彩显示辅助",
+    "顯示輔助"
+  ],
+  "primarySlot": [
+    "Primary slot selection",
+    "主插槽选择",
+    "主插槽選擇"
+  ],
+  "secondarySlot": [
+    "Secondary slot function",
+    "第二插槽的功能",
+    "副插槽功能"
+  ],
+  "imageArea": [
+    "Image area",
+    "图像区域",
+    "影像區域"
+  ],
+  "chooseImageArea": [
+    "Choose image area",
+    "选择图像区域",
+    "選擇影像區域"
+  ],
+  "toneMode": [
+    "Tone mode",
+    "色调模式",
+    "色調模式"
+  ],
+  "qualitySettings": [
+    "Image quality settings",
+    "图像品质设定",
+    "影像品質設定"
+  ],
+  "sizeSettings": [
+    "Image size settings",
+    "图像尺寸设定",
+    "影像大小設定"
+  ],
+  "rawRecording": [
+    "RAW recording",
+    "RAW录制",
+    "RAW 記錄"
+  ],
+  "ok": [
+    "OK",
+    "确定",
+    "OK"
+  ],
+  "cancel": [
+    "Cancel",
+    "取消",
+    "取消"
+  ],
+  "nraw32": [
+    "N-RAW 12-bit 3:2 (NEV)",
+    "N-RAW 12位 3:2(NEV)",
+    "N-RAW 12-bit 3:2(NEV)"
+  ],
+  "prores422": [
+    "ProRes 422 10-bit (MOV)",
+    "ProRes 422 10位(MOV)",
+    "ProRes 422 10-bit(MOV)"
+  ],
+  "fine": [
+    "Fine",
+    "精细",
+    "精細"
+  ],
+  "basic": [
+    "Basic",
+    "基本",
+    "基本"
+  ],
+  "qualityProRes": [
+    "Video quality (ProRes)",
+    "视频品质(ProRes)",
+    "短片品質(ProRes)"
+  ],
+  "qualityH265": [
+    "Video quality (H.265)",
+    "视频品质(H.265)",
+    "短片品質(H.265)"
+  ],
+  "desqueeze": [
+    "Anamorphic desqueeze",
+    "变形镜头还原显示",
+    "變形鏡頭拉伸顯示"
+  ],
+  "logSettings": [
+    "Log settings",
+    "Log设定",
+    "Log設定"
+  ],
+  "sdrFileFormat": [
+    "SDR file format",
+    "SDR文件格式",
+    "SDR檔案格式"
+  ],
+  "fileFormat": [
+    "File format",
+    "文件格式",
+    "檔案格式"
+  ],
+  "psMerge": [
+    "Pixel shift merge",
+    "像素变化合成",
+    "像素位移合成"
+  ],
+  "psAll": [
+    "Select all unmerged",
+    "选择全部未合成",
+    "選擇全部未合成"
+  ],
+  "psNew": [
+    "new",
+    "未合成",
+    "未合成"
+  ],
+  "psMerged": [
+    "merged",
+    "已合成",
+    "已合成"
+  ],
+  "psShots": [
+    " shots ",
+    "张",
+    "張"
+  ],
+  "psSelected": [
+    "Merge selected ({0})",
+    "合成所选组 ({0})",
+    "合成所選組 ({0})"
+  ],
+  "uncroppedRaw": [
+    "Uncropped RAW",
+    "RAW不裁切",
+    "RAW不裁剪"
+  ]
+}

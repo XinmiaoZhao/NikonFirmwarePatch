@@ -9,7 +9,7 @@ import sys
 sys.dont_write_bytecode=True
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from z8prores.package import Package,require_official_input
+from patches.z8prores.package import Package,require_official_input
 from features import FEATURES,compose
 
 def format_catalog(catalog):
