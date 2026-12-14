@@ -6,7 +6,7 @@ import XCTest
 ///   Z8_STOCK        original Z_8_0311.bin (read only)
 ///   Z8_CLI_PYTHON   a separate interpreter with capstone 5.0.7 for the command-line reference
 ///   Z8_CLI_TOOLKIT  the extracted toolkit ZIP the app was built from
-/// Every one of the 15 selections is built through the app's pipeline and through patch.py on the
+/// Every selection is built through the app's pipeline and through patch.py on the
 /// command line; the firmware and checksum files must be byte-identical.
 final class BuildIntegrationTests: XCTestCase {
     struct Env: Sendable {
@@ -80,17 +80,18 @@ final class BuildIntegrationTests: XCTestCase {
         return (row, problems)
     }
 
-    func testAllFifteenSelectionsMatchCommandLine() async throws {
+    func testAllSelectionsMatchCommandLine() async throws {
         let env = try env()
         let dir = try scratch("all")
         // Each selection runs two builds of about 9 s and peaks near 1.5 GB per Python process;
         // up to six selections at a time, at most half the cores.
         let width = max(1, min(6, ProcessInfo.processInfo.activeProcessorCount / 2))
+        let selectionCount = (1 << FeatureID.allCases.count) - 1
         var results: [Int: (row: String, problems: [String])] = [:]
         try await withThrowingTaskGroup(of: (Int, (row: String, problems: [String])).self) { group in
             var next = 1
             func submit() {
-                guard next < 16 else { return }
+                guard next <= selectionCount else { return }
                 let mask = next
                 next += 1
                 group.addTask { (mask, try await self.checkSelection(env, dir, mask: mask)) }
@@ -102,7 +103,7 @@ final class BuildIntegrationTests: XCTestCase {
             }
         }
         var rows: [String] = []
-        for mask in 1..<16 {
+        for mask in 1...selectionCount {
             let result = try XCTUnwrap(results[mask], "selection \(mask) did not finish")
             for problem in result.problems { XCTFail(problem) }
             rows.append(result.row)
@@ -112,7 +113,7 @@ final class BuildIntegrationTests: XCTestCase {
             try report.write(toFile: path, atomically: true, encoding: .utf8)
         }
         print(report)
-        XCTAssertEqual(Set(rows.map { $0.split(separator: " ")[1] }).count, 15, "Every selection must give distinct bytes")
+        XCTAssertEqual(Set(rows.map { $0.split(separator: " ")[1] }).count, selectionCount, "Every selection must give distinct bytes")
     }
 
     func testRejectsModifiedAndPatchedInputs() async throws {

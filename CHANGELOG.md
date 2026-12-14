@@ -1,5 +1,17 @@
 # 更新日志 / Changelog
 
+## Unreleased / 未发布
+
+### 新增
+
+- **录制时长解锁。** 新增可独立选择的 `recording-limit` 功能组，将普通视频录制的 125 分钟上限提升到固件已有的 99 小时 59 分 59 秒容量计算上限，并同步调整录像超时。命令行交互菜单现提供五项功能，31 种非空组合均通过离线构建与封装核验；已实机确认连续录制可超过 125 分钟。
+
+### English
+
+**Added**
+
+- **Recording limit.** Add `recording-limit` as an independently selectable feature group. It raises the 125-minute limit for ordinary video recording to the firmware's existing 99 hours, 59 minutes and 59 seconds storage-duration ceiling and adjusts the recorder timeout. The interactive CLI now offers five features, and all 31 nonempty combinations pass offline build and package verification. A camera test confirmed continuous recording can continue beyond 125 minutes.
+
 ## [v0.5.1](https://github.com/XinmiaoZhao/NikonFirmwarePatch/releases/tag/v0.5.1) — N-RAW 3:2 修复 / N-RAW 3:2 fixes
 
 2026-11-23 发布。以下变化相对于 v0.5.0，只涉及视频录制组；不含视频录制的 7 种组合与 v0.5.0 逐字节相同。

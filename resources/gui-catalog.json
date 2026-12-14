@@ -855,6 +855,82 @@
           "zh-Hant": "全按時連同先前的畫面一起儲存：C30 預拍 1 秒最多 30 張。"
         }
       ]
+    },
+    {
+      "id": "recording-limit",
+      "name": {
+        "en": "Recording Limit",
+        "zh-Hans": "录制时长解锁",
+        "zh-Hant": "錄製時長解鎖"
+      },
+      "summary": {
+        "en": "Lift the 125-minute limit for ordinary video recording",
+        "zh-Hans": "解除普通视频录制的 125 分钟上限",
+        "zh-Hant": "解除一般短片錄製的 125 分鐘上限"
+      },
+      "intro": {
+        "en": "Ordinary video recording uses the original storage-duration ceiling of 99 hours, 59 minutes and 59 seconds. The patch also adjusts the recording timeout.",
+        "zh-Hans": "普通视频录制采用原厂容量计算的 99 小时 59 分 59 秒上限。补丁同时调整录制超时。",
+        "zh-Hant": "一般短片錄製採用原廠容量計算的 99 小時 59 分 59 秒上限。補丁同時調整錄製逾時。"
+      },
+      "includes": [
+        {
+          "en": "Available recording time and recorder timeout",
+          "zh-Hans": "剩余录制时长和录像超时",
+          "zh-Hant": "剩餘錄製時長和錄影逾時"
+        }
+      ],
+      "camera_entry": {
+        "en": "Ordinary video recording",
+        "zh-Hans": "普通视频录制",
+        "zh-Hant": "一般短片錄製"
+      },
+      "limits": [
+        {
+          "level": "caution",
+          "title": {
+            "en": "Recording duration still depends on conditions",
+            "zh-Hans": "录制时长仍受条件限制",
+            "zh-Hant": "錄製時長仍受條件限制"
+          },
+          "detail": {
+            "en": "Storage, power, temperature and recording mode can limit actual recording time.",
+            "zh-Hans": "实际时长仍取决于存储空间、供电、温度和录制模式。",
+            "zh-Hant": "實際時長仍取決於儲存空間、供電、溫度和錄製模式。"
+          },
+          "source": {
+            "path": "docs/feature-groups.md",
+            "quote": "实际时长仍取决于存储空间、供电、温度和录制模式"
+          }
+        }
+      ],
+      "docs": [
+        {
+          "title": {
+            "en": "Recording limit and validation",
+            "zh-Hans": "录制时长与验证",
+            "zh-Hant": "錄製時長與驗證"
+          },
+          "path": "docs/feature-groups.md"
+        }
+      ],
+      "guide": [
+        {
+          "en": "After installing this feature, switch the camera to video mode.",
+          "zh-Hans": "安装此功能后，将相机切换到视频模式。",
+          "zh-Hant": "安裝此功能後，將相機切換到短片模式。"
+        },
+        {
+          "en": "Press the movie-record button to start recording.",
+          "zh-Hans": "按视频录制按钮开始录制。",
+          "zh-Hant": "按短片記錄按鍵開始錄製。"
+        },
+        {
+          "en": "For a camera test, confirm the take continues past 2:05:00 and plays back after you stop recording.",
+          "zh-Hans": "实机验证时，确认录像能超过 2 小时 5 分钟，并在停止后正常回放。",
+          "zh-Hant": "實機驗證時，確認錄影能超過 2 小時 5 分鐘，並在停止後正常重播。"
+        }
+      ]
     }
   ]
 }

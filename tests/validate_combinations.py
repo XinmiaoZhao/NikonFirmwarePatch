@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""All 15 feature selections and integrity failures using an external stock fixture."""
+"""All feature selections and integrity failures using an external stock fixture."""
 import argparse,binascii,concurrent.futures,itertools,json,os,subprocess,sys,tempfile
 from pathlib import Path
 sys.dont_write_bytecode=True
@@ -45,7 +45,7 @@ def main():
         except (ValueError,KeyError):rows.append(dict(test=name,result='REJECTED'))
         else:raise RuntimeError('Accepted negative control: '+name)
     try:
-        selections=[[f for f,on in zip(FEATURES,bits) if on] for bits in itertools.product((False,True),repeat=4)][1:]
+        selections=[[f for f,on in zip(FEATURES,bits) if on] for bits in itertools.product((False,True),repeat=len(FEATURES))][1:]
         pool=concurrent.futures.ProcessPoolExecutor(a.jobs,initializer=load_stock,initargs=(str(a.stock),)) if a.jobs>1 else None
         try:
             if pool is None:WORK.update(original=original,pkg=pkg);results=map(check_selection,selections)
@@ -91,6 +91,6 @@ def main():
     except Exception as exc:
         failures.append(str(exc));raise
     finally:
-        a.report.write_text(json.dumps(dict(status='FAIL' if failures else 'PASS',scope='15 offline build/envelope checks and explicit negative controls; no camera or CPU execution',tests=rows,failures=failures,checker_sha256=sha(Path(__file__).read_bytes()),input_sha256=sha(original)),indent=2)+'\n')
+        a.report.write_text(json.dumps(dict(status='FAIL' if failures else 'PASS',scope='Offline build/envelope checks for every feature selection and explicit negative controls',tests=rows,failures=failures,checker_sha256=sha(Path(__file__).read_bytes()),input_sha256=sha(original)),indent=2)+'\n')
 
 if __name__=='__main__':main()

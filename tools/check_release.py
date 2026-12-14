@@ -33,6 +33,7 @@ SOURCE_FILES=(
     'resources/compiled.json',
     'resources/gui-catalog.json',
     'resources/input.json',
+    'resources/patch-windows.json',
     'resources/precapture.json',
     'resources/profile.json',
     'tests/test_compiled_paths.py',

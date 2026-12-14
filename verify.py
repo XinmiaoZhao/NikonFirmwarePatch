@@ -9,6 +9,13 @@ import re
 import struct
 
 HERE = Path(__file__).resolve().parent
+FEATURE_HOOKS = {
+    'video-recording': 0x62E150,
+    'log-colour': 0xFBA508,
+    'still-photo-tools': 0x40EC8D24-0x40160000,
+    'raw-precapture': 0xE0FE90,
+    'recording-limit': 0x5C9D94,
+}
 
 
 def need(ok, message):
@@ -71,17 +78,16 @@ def verify_pair(original, candidate, features=None, *, expected_version=None, ex
     need(a[:112] == b[:112] and a[128:581844] == b[128:581844] and
          a[82389555:-16] == b[82389555:-16], 'Non-EG module or header changed')
     old, new = a[581844:82389555], b[581844:82389555]
-    order=('video-recording','log-colour','still-photo-tools','raw-precapture')
     recipes=json.loads((HERE/'resources/combinations.json').read_text())
-    need(recipes['schema']==2,'Unsupported recipe schema')
-    profiles=recipes['profiles']
+    need(recipes['schema']==3,'Unsupported recipe schema')
     if features is None:
-        features=[]
-        for name,offset in [('video-recording',0x62E150),('log-colour',0xFBA508),('still-photo-tools',0x40EC8D24-0x40160000),('raw-precapture',0xE0FE90)]:
-            if old[offset:offset+4]!=new[offset:offset+4]:features.append(name)
-    need(features and len(features)==len(set(features)) and set(features)<=set(order),'Invalid feature selection')
-    features=[f for f in order if f in features]
-    profile=profiles['+'.join(features)]
+        features = [name for name, offset in FEATURE_HOOKS.items() if old[offset:offset+4]!=new[offset:offset+4]]
+    need(features and len(features)==len(set(features)) and set(features)<=set(FEATURE_HOOKS),'Invalid feature selection')
+    features=[f for f in FEATURE_HOOKS if f in features]
+    profile=recipes['profiles']['+'.join(features)]
+    windows=json.loads((HERE/'resources/patch-windows.json').read_text())
+    need(windows['schema']==1,'Unsupported patch-window schema')
+    windows=windows['patches']
     identity=new[0x14EAA90:0x14EAA98]
     old_identity=old[0x14EAA90:0x14EAA98]
     if expected_version is not None:
@@ -97,7 +103,7 @@ def verify_pair(original, candidate, features=None, *, expected_version=None, ex
     need(b[112:128] == module.ljust(16,b'\0'), 'Output directory EG name mismatch')
     expected={}
     for index in profile['patches']:
-        e=recipes['patches'][index]
+        e=windows[index]
         start,size=int(e['offset'],16),e['bytes']
         need(sha(old[start:start+size])==e['old_sha256'],'Input patch bytes differ')
         need(start not in expected,'Duplicate reviewed patch start')
@@ -126,7 +132,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('original',type=Path)
     ap.add_argument('candidate',type=Path)
-    ap.add_argument('--features', nargs='+', choices=('video-recording','log-colour','still-photo-tools','raw-precapture'), help='Expected new features; otherwise detect changed entry hooks')
+    ap.add_argument('--features', nargs='+', choices=tuple(FEATURE_HOOKS), help='Expected features; otherwise detect their firmware edits')
     ap.add_argument('--version', help='Expected output version NN.NN; otherwise check identity consistency only')
     ap.add_argument('--tag', help='Expected output tag; requires --version; default p0 when --version is set')
     a = ap.parse_args()

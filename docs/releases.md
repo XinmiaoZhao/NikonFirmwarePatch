@@ -25,7 +25,7 @@ toolkit ZIP 只收构建和核验固件需要的文件：`patch.py`、`verify.py
 
 输入为完整原厂 C 3.11，99,051,117 字节，SHA-256 `d67413c2ede6b9ce8887175f20700bd9fbad2a973a4820968c45503d15d80d96`。
 
-`resources/compiled.json` 绑定代码长度、哈希、符号、编译参数及源文件哈希；`resources/combinations.json` 记录 15 种组合的修改范围。manifest 保存来源提交、功能选择、输出身份与文件哈希。
+`resources/compiled.json` 绑定代码长度、哈希、符号、编译参数及源文件哈希。当前源码的 `resources/combinations.json` 为 31 种组合索引 `resources/patch-windows.json` 中的修改范围。manifest 保存来源提交、功能选择、输出身份与文件哈希。
 
 `verify.py` 独立解封装，检查原始输入、声明窗口、未修改字节、其他模块、身份和校验值。传入 `--features --version --tag` 可同时核对期望的组合与身份。不同组合或不同内容使用不同固件身份。Z8 支持降级与同版本重刷。
 
@@ -46,7 +46,7 @@ python tests/validate_combinations.py --stock /path/to/Z_8_0311.bin --report /pa
 python tests/validate_prebuilt_cli.py --stock /path/to/Z_8_0311.bin --report /path/to/prebuilt-cli-report.json
 ```
 
-最后两项要用预编译单元，所以在解开的 toolkit 目录里运行；Git 检出不带机器码。`validate_combinations.py` 并行检查 15 种组合，`--jobs` 默认最多 6 个，每个进程约占 1.5 GB 内存，报告顺序与逐个检查时相同。
+最后两项要用预编译单元，所以在解开的 toolkit 目录里运行；Git 检出不带机器码。`validate_combinations.py` 并行检查 31 种组合，`--jobs` 默认最多 6 个，每个进程约占 1.5 GB 内存，报告顺序与逐个检查时相同。
 
 `build_release.py` 同时生成工具包和 F LUT 两个 ZIP 及 `SHA256SUMS.txt`。Mac app 按 [macos/README.md](../macos/README.md) 从这个工具包 ZIP 构建，签名公证后把它输出的 DMG 校验行并入同一份 `SHA256SUMS.txt`。发布工具只纳入明确列出的已提交文件。独立检查器核对成员、源码字节、代码及来源，额外固件、缺失文件和错误身份会被拒绝。附件保持不可变，修订发布新版本。
 
@@ -58,8 +58,8 @@ python tests/validate_prebuilt_cli.py --stock /path/to/Z_8_0311.bin --report /pa
 
 ## English
 
-The four groups ship in v0.5.1. A release has four assets: the command-line toolkit ZIP; the F LUT ZIP with the `.cube`, its identity record, numerical checks, [guide](../luts/README.md) and license; the signed and notarized [Mac app](macos-app.md) disk image, which bundles the runtime files of the same toolkit; and `SHA256SUMS.txt` covering the other three. `build_release.py` writes both ZIPs and the checksum file; the app is built from that toolkit ZIP as described in [macos/README.md](../macos/README.md), and its DMG checksum line is added to the same file.
+The published v0.5.1 toolkit ships four feature groups. A release has four assets: the command-line toolkit ZIP; the F LUT ZIP with the `.cube`, its identity record, numerical checks, [guide](../luts/README.md) and license; the signed and notarized [Mac app](macos-app.md) disk image, which bundles the runtime files of the same toolkit; and `SHA256SUMS.txt` covering the other three. `build_release.py` writes both ZIPs and the checksum file; the app is built from that toolkit ZIP as described in [macos/README.md](../macos/README.md), and its DMG checksum line is added to the same file.
 
 The toolkit ZIP carries what builds and verifies firmware: `patch.py`, `verify.py`, feature source, recipes and icons, tests and checkers, the license, changelog and text guides, plus twenty matching compiled patch units. Other tracked files stay in the repository and in GitHub’s source archive of the tag: screenshots, the colour report with its figures, data and plotting scripts, the optional F LUT (offered as its own download), earlier validation pages, repository configuration, publisher-only tools, and the macOS app source (the app ships as its own disk image). `tools/check_release.py` assigns every tracked file to one of the two lists, and the release tool refuses unassigned files. Original/full modified firmware, camera media, runtimes and compilers are not distributed.
 
-Source checkouts use explicit source compilation or the toolkit of the same release. Independent verification checks the exact input, declared edits, untouched bytes, other modules and identities. Release assets are built from a clean reviewed commit and retain that identity. Windows firmware jobs verify the published toolkit digest and source commit, then build from its extracted files on Python 3.12 and 3.13.
+Source checkouts use explicit source compilation or the toolkit of the same release. In the current source, `resources/combinations.json` indexes the reviewed edits in `resources/patch-windows.json` for all 31 combinations. Independent verification checks the exact input, declared edits, untouched bytes, other modules and identities. Release assets are built from a clean reviewed commit and retain that identity. Windows firmware jobs verify the published toolkit digest and source commit, then build from its extracted files on Python 3.12 and 3.13.

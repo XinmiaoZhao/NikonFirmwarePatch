@@ -51,6 +51,7 @@ struct FeatureGuide {
         .logColour: (12, [(0, 4), (4, 8), (8, 12)]),
         .stillPhotoTools: (24, [(0, 4), (4, 8), (8, 12), (12, 16), (16, 20), (20, 24)]),
         .rawPrecapture: (12, [(0, 4), (4, 8), (8, 12)]),
+        .recordingLimit: (12, [(0, 4), (4, 8), (8, 12)]),
     ]
 
     static func of(_ id: FeatureID) -> FeatureGuide {
@@ -485,7 +486,26 @@ struct GuideScene: View {
         case .logColour: log
         case .stillPhotoTools: photo
         case .rawPrecapture: precapture
+        case .recordingLimit: recordingLimit
         }
+    }
+
+    private var recordingLimit: some View {
+        Landscape(trueAspect: 1.5)
+            .overlay(alignment: .topTrailing) {
+                HStack(spacing: 8) {
+                    Image(systemName: t < 4 ? "circle" : "record.circle.fill")
+                        .foregroundStyle(t < 4 ? Color.white : Color.red)
+                    Text(verbatim: t < 4 ? "00:00:00" : t < 8 ? "00:00:01" : "02:05:01")
+                        .monospacedDigit()
+                }
+                .font(.system(size: 20, weight: .semibold))
+                .foregroundStyle(.white)
+                .padding(8)
+                .background(.black.opacity(0.75))
+                .padding(12)
+                .accessibilityHidden(true)
+            }
     }
 
     // Video recording: file type N-RAW 3:2 → its own frame size list → 4.1K 3:2 live view →

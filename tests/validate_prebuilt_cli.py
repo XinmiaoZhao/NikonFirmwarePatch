@@ -34,7 +34,8 @@ def main():
     expected = json.loads((ROOT / 'resources/input.json').read_text(encoding='utf-8'))
     if stock.stat().st_size != expected['bytes'] or digest(stock) != expected['sha256']:
         raise ValueError('Stock fixture does not match the supported input')
-    env = dict(os.environ, PATH='', PYTHONUTF8='1', PYTHONDONTWRITEBYTECODE='1')
+    # Exercise the host's default console and file encodings; output JSON and manifests stay encoding-safe.
+    env = dict(os.environ, PATH='', PYTHONIOENCODING='ascii', PYTHONUTF8='0', PYTHONDONTWRITEBYTECODE='1')
     report = {'status': 'FAIL', 'python': sys.version, 'platform': platform.platform(),
               'input_sha256': expected['sha256'], 'compiler_on_path': False, 'tests': [],
               'scope': 'Real host prebuilt CLI and independent verification; no camera operations'}
@@ -53,21 +54,24 @@ def main():
         with tempfile.TemporaryDirectory(prefix='nikon-prebuilt-cli-') as directory:
             for label, features, version in (
                     ('video-photo', ['video-recording', 'still-photo-tools'], '00.01'),
-                    ('all', ['video-recording', 'log-colour', 'still-photo-tools', 'raw-precapture'], args.all_version)):
-                check = json.loads(run(ROOT / 'patch.py', stock, '--features', *features, '--check'))
-                if check['status'] != 'COMPATIBLE':
+                    ('all', ['video-recording', 'log-colour', 'still-photo-tools', 'raw-precapture', 'recording-limit'], args.all_version),
+                    ('recording-limit', ['recording-limit'], '00.03'),
+                    ('video-recording-limit', ['video-recording', 'recording-limit'], '00.04')):
+                selection = ['--features', *features]
+                check = json.loads(run(ROOT / 'patch.py', stock, *selection, '--check'))
+                if check['status'] != 'COMPATIBLE' or check['features'] != features:
                     raise ValueError('Input compatibility check failed')
                 output = Path(directory) / label
-                run(ROOT / 'patch.py', stock, '--features', *features, '--version', version,
+                run(ROOT / 'patch.py', stock, *selection, '--version', version,
                     '--tag', 'p0', '--output', output)
                 firmware = output / ('Z_8_' + version.replace('.', '') + '.bin')
-                verified_text = run(ROOT / 'verify.py', stock, firmware, '--features', *features,
+                verified_text = run(ROOT / 'verify.py', stock, firmware,
                                     '--version', version, '--tag', 'p0')
                 verified = json.loads(verified_text)
-                if verified['status'] != 'PASS':
+                if verified['status'] != 'PASS' or verified['features'] != sorted(features):
                     raise ValueError('Independent verification failed')
                 manifest = json.loads((output / 'manifest.json').read_text(encoding='utf-8'))
-                if manifest['output_sha256'] != digest(firmware):
+                if manifest['output_sha256'] != digest(firmware) or manifest['features'] != features:
                     raise ValueError('Output readback mismatch')
                 if label == 'all' and args.all_sha256 and manifest['output_sha256'] != args.all_sha256:
                     raise ValueError('Full-selection firmware differs from the supplied regression reference')

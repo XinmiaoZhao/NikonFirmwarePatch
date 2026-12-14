@@ -1,5 +1,5 @@
 {
-  "about": "Pinned runtime for the macOS app. stdlib lists the pure-Python modules kept from CPython; all extension modules are built into python-build-standalone. Derived by tracing --check, all 15 builds, verify.py, source mode and negative controls with -X importtime, plus a small margin.",
+  "about": "Pinned runtime for the macOS app. stdlib lists the pure-Python modules kept from CPython; all extension modules are built into python-build-standalone. Derived by tracing --check, all 31 builds, verify.py, source mode and negative controls with -X importtime, plus a small margin.",
   "python": {
     "version": "3.12.16",
     "release": "20261026",

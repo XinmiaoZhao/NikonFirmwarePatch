@@ -18,7 +18,7 @@
 
 ## 简体中文
 
-Nikon Z8 C 3.11 实验补丁的离线构建工具。提供四组可独立选择的功能，并可一次构建任意组合。本版为 **v0.5.1**，修复 v0.5.0 中 N-RAW 4.1K 3:2 的取景冻结、录制中触屏对焦卡顿和取景器回放花屏，见[更新日志](CHANGELOG.md)。v0.5.0 新增了 N-RAW 4.1K 3:2（最高 120p）、SDR HEIF 和三种照片裁切比例，功能介绍视频见 [B 站](https://www.bilibili.com/video/BV1siygzeEDW/)。[下载工具包与校验清单](https://github.com/XinmiaoZhao/NikonFirmwarePatch/releases/tag/v0.5.1)。
+Nikon Z8 C 3.11 实验补丁的离线构建工具。当前源码提供五组可独立选择的功能，并可一次构建任意组合。本版为 **v0.5.1**，修复 v0.5.0 中 N-RAW 4.1K 3:2 的取景冻结、录制中触屏对焦卡顿和取景器回放花屏，见[更新日志](CHANGELOG.md)。v0.5.0 新增了 N-RAW 4.1K 3:2（最高 120p）、SDR HEIF 和三种照片裁切比例，功能介绍视频见 [B 站](https://www.bilibili.com/video/BV1siygzeEDW/)。[下载工具包与校验清单](https://github.com/XinmiaoZhao/NikonFirmwarePatch/releases/tag/v0.5.1)。
 
 **使用风险。** 这是实验固件，构建或安装可能造成数据丢失、卡损坏或相机故障。离线检查不等于实机安全保证，请勿用于不可替代的工作。无担保及责任条款见 [LICENSE](LICENSE) 和 [NOTICE](NOTICE.md)。
 
@@ -28,10 +28,11 @@ Nikon Z8 C 3.11 实验补丁的离线构建工具。提供四组可独立选择�
 | `log-colour` | Log 菜单选择 N-Log／BT.2020、S-Log3／S-Gamut3.Cine、Log3G10／REDWideGamutRGB，含标签、图标和显示辅助 |
 | `still-photo-tools` | SDR HEIF（10 位 `.HIF`）、4:3／2.39:1／65:24 照片裁切、机内像素位移合成 |
 | `raw-precapture` | C15/C30 RAW 预拍（FX/DX，HE／HE★，画质沿用普通菜单） |
+| `recording-limit` | 解锁普通视频录制的 125 分钟上限 |
 
 N-RAW 3:2 是单独的视频文件类型，ProRes 与 H.265 仍为 16:9；反挤压可关闭。SDR HEIF 与新增画幅用于普通照片。SDR HEIF 的写法针对 macOS、iPhone、Windows 11 照片和小米相册做了适配，见 [SDR HEIF 兼容性](docs/sdr-heif.md#兼容性)；新增画幅在照片菜单、i 菜单和指定的 Fn 键中均可选择。C15 至 C120 的压缩照片使用 JPEG，C15/C30 预拍沿用原有 FX/DX 和 NEF／JPEG 输出。像素位移合成需要完整的 FX 无损 NEF 组，预拍输出不适用。Log 录像使用经实拍标定的矩阵与常量 Cpxs；S-Log3 沿用原厂截零，Log3G10 录像不含 RED 的 F 映射。刷入其他固件之前，请先把照片的图像区域改回 FX。
 
-四组有 15 种非空组合。v0.4.0 的 `framing / video-quality / photo-tools` 和更早的 `prores / precapture / pixelshift / opengate-nraw` 都不被当前 CLI 接受，也不会静默换成新组；新旧组的对应见[四组说明](docs/feature-groups.md)。需要复现旧包时使用对应旧发布源码与工具包。
+五组有 31 种非空组合。v0.4.0 的 `framing / video-quality / photo-tools` 和更早的 `prores / precapture / pixelshift / opengate-nraw` 都不被当前 CLI 接受，也不会静默换成新组；新旧组的对应见[功能组说明](docs/feature-groups.md)。需要复现旧包时使用对应旧发布源码与工具包。
 
 ### 获取固件与工具包
 
@@ -91,7 +92,7 @@ python patch.py Z_8_0311.bin --features video-recording log-colour still-photo-t
 # v0.5.1 四组全选、版本 04.08、tag p0：build/all/Z_8_0408.bin 的 SHA-256
 # 73a151f7ce1f033a5eaadb44cfcf5e37c74bc250addc7841061a3a606fc4bab5
 
-# 交互选择四组；预编译工具包默认不调用编译器。
+# 交互选择功能组；预编译工具包默认不调用编译器。
 python patch.py Z_8_0311.bin --interactive --version 04.08 --tag p0 --output build/chosen
 ```
 
@@ -109,7 +110,7 @@ python verify.py Z_8_0311.bin build/all/Z_8_0408.bin --features video-recording 
 
 ### 功能说明与验证
 
-- [四组结构与迁移](docs/feature-groups.md)
+- [功能组与迁移](docs/feature-groups.md)
 - [N-RAW 3:2 与 N-RAW 四档](docs/opengate-nraw.md)、[反挤压](docs/anamorphic.md)
 - [ProRes](docs/prores.md)、[H.265](docs/h265.md)
 - [Log 设置与后期流程](docs/log-colour.md)、[色彩报告：中文](docs/log-colour-report.md)／[English](docs/log-colour-report.en.md)、[后期 F LUT](luts/README.md)
@@ -141,10 +142,11 @@ This offline toolkit builds experimental patches for the original Nikon Z8 C 3.1
 | `log-colour` | N-Log / BT.2020, S-Log3 / S-Gamut3.Cine or Log3G10 / REDWideGamutRGB, with labels, icons and view assist |
 | `still-photo-tools` | SDR HEIF (10-bit `.HIF`), 4:3 / 2.39:1 / 65:24 still crops and in-camera pixel-shift merge |
 | `raw-precapture` | C15/C30 RAW pre-capture in FX/DX with HE/HE★, using the ordinary quality menu |
+| `recording-limit` | Lifts the 125-minute limit for ordinary video recording |
 
 N-RAW 3:2 is a separate movie file type; ProRes and H.265 stay 16:9, and desqueeze can be turned off. SDR HEIF and the added image areas apply to ordinary photos. SDR HEIF is written to display correctly in macOS, iPhone, Windows 11 Photos and the Xiaomi gallery; see [SDR HEIF compatibility](docs/sdr-heif.md#compatibility). The added areas are available in the photo menu, the i menu and an assigned Fn button. C15 through C120 use JPEG for compressed photos, and C15/C30 pre-capture keeps its FX/DX and NEF/JPEG output. Pixel-shift merging requires a complete group of lossless FX NEFs, which excludes pre-capture output. Log recording uses camera-calibrated matrices and constant chroma compensation (Cpxs). S-Log3 retains stock clipping at zero; Log3G10 recording omits RED’s F mapping. Return the photo image area to FX before installing other firmware.
 
-There are 15 nonempty combinations. The current CLI rejects the v0.4.0 names `framing / video-quality / photo-tools` and the earlier `prores / precapture / pixelshift / opengate-nraw` rather than substituting new groups; [the group guide](docs/feature-groups.md#english) maps old groups to new ones. To reproduce an earlier package, use that release’s source and toolkit.
+There are 31 nonempty combinations. The current CLI rejects the v0.4.0 names `framing / video-quality / photo-tools` and the earlier `prores / precapture / pixelshift / opengate-nraw` rather than substituting new groups; [the group guide](docs/feature-groups.md#english) maps old groups to new ones. To reproduce an earlier package, use that release’s source and toolkit.
 
 ### Get the firmware and toolkit
 
@@ -222,7 +224,7 @@ The version format is `NN.NN`; the internal tag is one lowercase letter followed
 
 ### Feature guides and verification
 
-- [Four feature groups and migration](docs/feature-groups.md)
+- [Feature groups and migration](docs/feature-groups.md)
 - [N-RAW 3:2 and N-RAW tiers](docs/opengate-nraw.md#english) and [desqueeze](docs/anamorphic.md)
 - [ProRes](docs/prores.md) and [H.265](docs/h265.md)
 - [Log settings and grading workflow](docs/log-colour.md#english), colour report in [Chinese](docs/log-colour-report.md) or [English](docs/log-colour-report.en.md), and [F LUT for post](luts/README.md)

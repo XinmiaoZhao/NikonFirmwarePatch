@@ -523,7 +523,7 @@ struct CombinationFooter: View {
                 Text(lang.t("No feature group selected")).foregroundStyle(.secondary)
             } else {
                 Image(systemName: "checkmark.seal.fill").foregroundStyle(.green)
-                Text(lang.t("\(model.selected.count) of 4 selected"))
+                Text(lang.t("\(model.selected.count) of \(FeatureID.allCases.count) selected"))
                     .foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)

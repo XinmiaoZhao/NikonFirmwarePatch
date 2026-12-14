@@ -1,7 +1,8 @@
-"""Compose four feature groups against one exact original C3.11 payload."""
+"""Compose feature groups against one exact original C3.11 payload."""
 import binascii
 import json
 import re
+import struct
 from pathlib import Path
 from z8prores.package import require, sha
 from z8prores.patcher import public_words
@@ -9,7 +10,7 @@ from z8prores.menu import Image
 from z8patch.compiled import load
 from z8patch.shared import Strings, VideoMenu, loader
 
-FEATURES = ('video-recording','log-colour','still-photo-tools','raw-precapture')
+FEATURES = ('video-recording','log-colour','still-photo-tools','raw-precapture','recording-limit')
 ROOT = Path(__file__).resolve().parent
 STOCK_SHA = 'f85e0138e2f5e660ece8560de62e0d12cb795e0e14983e50f20b61dce906c46c'
 
@@ -24,8 +25,12 @@ def compatibility(eg, features):
     chosen = selected_features(features)
     require(len(eg)==81807711 and sha(eg)==STOCK_SHA, 'Incompatible input: exact original C3.11 EG required')
     recipes=json.loads((ROOT/'resources/combinations.json').read_text())
+    require(recipes['schema']==3, 'Unsupported recipe schema')
     profile=dict(recipes['profiles']['+'.join(chosen)])
-    profile['patches']=[recipes['patches'][i] for i in profile['patches']]
+    windows=json.loads((ROOT/'resources/patch-windows.json').read_text())
+    require(windows['schema']==1, 'Unsupported patch-window schema')
+    windows=windows['patches']
+    profile['patches']=[windows[i] for i in profile['patches']]
     return {'composition':profile}, eg[0x14EAA90:0x14EAA98].decode()
 
 
@@ -152,7 +157,18 @@ def compose(eg, features, compiler='clang', code_source='prebuilt', *, check_rec
         code,entries=unit('shared')
         detail['menu']=menu.emit(img,modules,code,entries,callbacks)
     else:detail['menu']=None
-    detail['loader']=loader(img,modules + (['still-photo-tools'] if photo else []))
+    detail['loader']=loader(img,modules + (['still-photo-tools'] if photo else [])) if img.edits else None
+    if 'recording-limit' in chosen:
+        # The storage-duration calculator already saturates at 99:59:59 (0x40CA1C08).
+        maximum_ms = 359_999_000
+        for offset, duration, expected, purpose in (
+            (0x5C9D94, maximum_ms, '081c8e52480ea072', 'recording limit: available duration'),
+            (0x5C9F78, maximum_ms + 1000, '08998e52480ea072', 'recording limit: recorder timeout'),
+        ):
+            # MOVZ/MOVK W8 load the duration in milliseconds.
+            words = struct.pack('<II', 0x52800008 | ((duration & 0xFFFF) << 5),
+                                0x72A00008 | ((duration >> 16) << 5))
+            img.put(offset, words, purpose, expect=bytes.fromhex(expected))
     rows = [dict(offset=hex(e['offset']),bytes=len(e['new']),purpose=e['purpose'],
                  old_sha256=sha(e['old']),new_sha256=sha(e['new'])) for e in sorted(img.edits,key=lambda r:r['offset'])]
     if check_recipe:
